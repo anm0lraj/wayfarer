@@ -45,23 +45,20 @@ describe('sample timetable', () => {
     expect(searchTransit('bus', 'udaipur', 'jodhpur', DATE).length).toBeGreaterThan(0)
     expect(searchTransit('train', 'delhi', 'manali', DATE)).toEqual([])
     expect(searchTransit('bus', 'delhi', 'manali', DATE).length).toBeGreaterThan(0)
-    expect(searchTransit('train', 'bali', 'surabaya', DATE)).toEqual([])
-    expect(searchTransit('bus', 'manali', 'bali', DATE)).toEqual([])
+    expect(searchTransit('train', 'goa', 'kasol', DATE)).toEqual([])
+    expect(searchTransit('bus', 'manali', 'goa', DATE)).toEqual([])
   })
 
-  it('covers Bali by bus and ferry, and Surabaya–Yogyakarta by train', () => {
-    for (const to of ['surabaya', 'yogyakarta']) {
-      const [s] = searchTransit('bus', 'bali', to, DATE)
-      expect(s?.note).toMatch(/ferry/)
-    }
-    expect(searchTransit('train', 'surabaya', 'yogyakarta', DATE).length).toBeGreaterThan(0)
+  it('says when a bus ends short of the town', () => {
+    const [s] = searchTransit('bus', 'delhi', 'kasol', DATE)
+    expect(s?.note).toMatch(/Bhuntar/)
   })
 
-  it('stamps each end with its own UTC offset', () => {
-    const [s] = searchTransit('bus', 'bali', 'surabaya', DATE)
-    // 17:00 in Bali (+08:00) plus 11 h is 04:00 Bali time the next morning, which reads 03:00 in Surabaya (+07:00).
-    expect(s?.departAt).toBe('2026-10-12T17:00:00+08:00')
-    expect(s?.arriveAt).toBe('2026-10-13T03:00:00+07:00')
+  it('rolls an overnight service into the next morning', () => {
+    const [s] = searchTransit('bus', 'delhi', 'manali', DATE)
+    // 18:00 plus 14 h is 08:00 the next day, both ends in India (+05:30).
+    expect(s?.departAt).toBe('2026-10-12T18:00:00+05:30')
+    expect(s?.arriveAt).toBe('2026-10-13T08:00:00+05:30')
   })
 
   it('shiftStamp rolls over midnight and changes offset', () => {

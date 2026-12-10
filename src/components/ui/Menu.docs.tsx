@@ -38,8 +38,8 @@ export default defineDoc({
       description: 'Open it with the button, then use the arrow keys. Delete is a danger item; Move is disabled here.',
       render: () => (
         <Cell label="trigger: icon button">
-          <Menu trigger={<Button variant="ghost" size="icon" aria-label="More actions for Uluwatu Temple"><MoreHorizontal aria-hidden className="size-5" /></Button>}>
-            <MenuLabel>Uluwatu Temple</MenuLabel>
+          <Menu trigger={<Button variant="ghost" size="icon" aria-label="More actions for Basilica of Bom Jesus"><MoreHorizontal aria-hidden className="size-5" /></Button>}>
+            <MenuLabel>Basilica of Bom Jesus</MenuLabel>
             <MenuItem icon={<Pencil className="size-4" />} onSelect={() => toast({ title: 'Edit' })}>Edit</MenuItem>
             <MenuItem icon={<Copy className="size-4" />} onSelect={() => toast({ title: 'Duplicated' })}>Duplicate</MenuItem>
             <MenuItem disabled onSelect={() => {}}>Move to another day</MenuItem>
@@ -58,7 +58,7 @@ export default defineDoc({
     pointer: 'Items are 44 px tall.',
   },
   guidance: {
-    do: ['Use for secondary actions on an item; keep the main action visible.', 'Give the trigger a specific aria-label (“More actions for Uluwatu Temple”).', 'Follow a destructive item with an Undo toast.'],
+    do: ['Use for secondary actions on an item; keep the main action visible.', 'Give the trigger a specific aria-label (“More actions for Basilica of Bom Jesus”).', 'Follow a destructive item with an Undo toast.'],
     dont: ['Don’t hide the only way to do something in a menu.', 'Don’t put form fields in a menu (use a sheet).'],
   },
 })

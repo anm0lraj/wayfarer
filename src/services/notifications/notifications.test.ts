@@ -22,7 +22,7 @@ function fakeBrowserNotification(permission: NotificationPermission) {
 const channel = (over: Partial<PushChannel> = {}): PushChannel => ({
   available: true, register: vi.fn(async () => true), unregister: vi.fn(async () => undefined), isRegistered: vi.fn(async () => false), sendTest: vi.fn(async () => 'sent' as const), ...over,
 })
-const reminder = { type: 'trip_countdown' as const, tripId: 'trip-bali', title: 'Soon', body: 'Pack', deepLink: '/trips/trip-bali', key: 'k1', scheduledFor: '2026-10-05T00:00:00.000Z' }
+const reminder = { type: 'trip_countdown' as const, tripId: 'trip-goa', title: 'Soon', body: 'Pack', deepLink: '/trips/trip-goa', key: 'k1', scheduledFor: '2026-10-05T00:00:00.000Z' }
 
 beforeEach(async () => {
   shown.length = 0

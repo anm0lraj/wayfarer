@@ -3,15 +3,15 @@ import { searchTransit } from '@/data/transit'
 import { bookingSchema } from '@/types'
 import { parseTransitParams, sortServices, transitBookingInput, transitDefaults } from './transit'
 
-const bali = { destinationIds: ['bali'], startDate: '2026-10-12', travellers: { group: 'couple' as const, count: 2 } }
+const goa = { destinationIds: ['goa'], startDate: '2026-10-12', travellers: { group: 'couple' as const, count: 2 } }
 const jaipur = { destinationIds: ['jaipur'], startDate: '2026-03-06', travellers: { group: 'friends' as const, count: 4 } }
-const parse = (qs: string, trip = bali) => parseTransitParams(new URLSearchParams(qs), trip)
+const parse = (qs: string, trip = goa) => parseTransitParams(new URLSearchParams(qs), trip)
 
 describe('transit search URL', () => {
   it('defaults to the trip’s first destination, from where trips there usually start', () => {
-    expect(transitDefaults(bali)).toEqual({ from: 'surabaya', to: 'bali', date: '2026-10-12', travellers: 2 })
+    expect(transitDefaults(goa)).toEqual({ from: 'mumbai', to: 'goa', date: '2026-10-12', travellers: 2 })
     expect(transitDefaults(jaipur)).toMatchObject({ from: 'delhi', to: 'jaipur', date: '2026-03-06', travellers: 4 })
-    expect(parse('')).toEqual({ from: 'surabaya', to: 'bali', date: '2026-10-12', travellers: 2, sort: 'departure' })
+    expect(parse('')).toEqual({ from: 'mumbai', to: 'goa', date: '2026-10-12', travellers: 2, sort: 'departure' })
   })
 
   it('reads from, to, date, travellers and sort', () => {
@@ -25,7 +25,7 @@ describe('transit search URL', () => {
   })
 
   it('falls back to a known city for a destination the timetable has not heard of', () => {
-    const d = transitDefaults({ ...bali, destinationIds: ['atlantis'] })
+    const d = transitDefaults({ ...goa, destinationIds: ['atlantis'] })
     expect(d.to).not.toBe(d.from)
   })
 })

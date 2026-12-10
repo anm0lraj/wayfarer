@@ -9,7 +9,7 @@ describe('fetchPriority', () => {
   // First in the file: React warns about an unknown prop only once per page load.
   it('passes the hint on a card image without React complaining', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    const { container } = render(<ImageCard src="/a.jpg" alt="" title="Bali" priority />)
+    const { container } = render(<ImageCard src="/a.jpg" alt="" title="Goa" priority />)
     expect(container.querySelector('img')).toHaveAttribute('fetchpriority', 'high')
     expect(error).not.toHaveBeenCalled()
   })

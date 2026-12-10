@@ -49,7 +49,7 @@ describe('the server says what the app says', () => {
 
   it('works out a trip’s state and a wall-clock instant like the app', () => {
     for (const trip of seed.trips) for (const now of instants(trip.startDate)) expect(effectiveState(trip, now)).toBe(computeTripState(trip, now))
-    expect(new Date(zonedMs('2026-10-13', '09:30', 'Asia/Makassar')).toISOString()).toBe(zonedIso('2026-10-13', '09:30', 'Asia/Makassar'))
+    expect(new Date(zonedMs('2026-10-13', '09:30', 'Asia/Kolkata')).toISOString()).toBe(zonedIso('2026-10-13', '09:30', 'Asia/Kolkata'))
   })
 })
 

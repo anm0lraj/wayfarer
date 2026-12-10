@@ -25,11 +25,11 @@ afterEach(async () => { await settle() })
 
 describe('photos in activity details', () => {
   it('show a found photo with “Photo by … on Unsplash”, both linked with the referral parameters', async () => {
-    const item = await itineraryRepo.addItem('trip-bali', 'day-1', {
-      title: 'Coffee', startTime: '16:00', durationMin: 45, category: 'food', customLocation: { name: 'Revolver Espresso', point: { lat: -8.68, lng: 115.16 } },
-      autoPhoto: { query: 'Revolver Espresso, Bali', photo: { url: 'https://images.unsplash.com/photo-1?ixid=a&w=1280&fm=webp&q=60', width: 1280, height: 853, alt: 'A cafe counter', credit } },
+    const item = await itineraryRepo.addItem('trip-goa', 'day-1', {
+      title: 'Coffee', startTime: '16:00', durationMin: 45, category: 'food', customLocation: { name: 'Bodega Café', point: { lat: 15.5, lng: 73.8 } },
+      autoPhoto: { query: 'Bodega Café, Goa', photo: { url: 'https://images.unsplash.com/photo-1?ixid=a&w=1280&fm=webp&q=60', width: 1280, height: 853, alt: 'A cafe counter', credit } },
     })
-    renderApp(`/trips/trip-bali/itinerary/items/${item.id}`)
+    renderApp(`/trips/trip-goa/itinerary/items/${item.id}`)
     const dialog = await screen.findByRole('dialog', { name: 'Coffee' })
     const img = within(dialog).getByRole('img', { name: 'A cafe counter' })
     expect(img.getAttribute('srcset')).toContain('w=640')
@@ -43,16 +43,16 @@ describe('photos in activity details', () => {
   })
 
   it('show a catalogue stop’s photo with its Commons credit', async () => {
-    renderApp('/trips/trip-bali/itinerary/items/item-d2-5')
-    const dialog = await screen.findByRole('dialog', { name: 'Kecak fire dance at Uluwatu' })
+    renderApp('/trips/trip-goa/itinerary/items/item-d2-5')
+    const dialog = await screen.findByRole('dialog', { name: 'Mandovi river sunset cruise' })
     expect(await within(dialog).findByRole('link', { name: 'Wikimedia Commons' })).toHaveAttribute('href', 'https://commons.wikimedia.org/')
   })
 
   it('a custom stop added in the app gets its photo in the background (demo adapter)', async () => {
-    const item = await itineraryRepo.addItem('trip-bali', 'day-1', {
-      title: 'Rice terraces', startTime: '16:00', durationMin: 60, category: 'sightseeing', customLocation: { name: 'Tegallalang Rice Terrace', point: { lat: -8.43, lng: 115.28 } },
+    const item = await itineraryRepo.addItem('trip-goa', 'day-1', {
+      title: 'Temple visit', startTime: '16:00', durationMin: 60, category: 'sightseeing', customLocation: { name: 'Shri Mangueshi Temple', point: { lat: 15.5, lng: 73.8 } },
     })
-    renderApp('/trips/trip-bali/itinerary/day/1')
-    await waitFor(async () => expect((await db.items.get(item.id))!.autoPhoto?.photo?.url).toBe('/photos/p-tegallalang-1280.webp'))
+    renderApp('/trips/trip-goa/itinerary/day/1')
+    await waitFor(async () => expect((await db.items.get(item.id))!.autoPhoto?.photo?.url).toBe('/photos/p-mangueshi-1280.webp'))
   })
 })

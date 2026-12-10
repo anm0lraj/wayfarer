@@ -18,7 +18,7 @@ import { useTrips, type TripWithState } from '@/data/queries/trips'
 import { currentDayNumber } from '@/features/trips/tripState'
 import { countdownLabel, dateInTimezone } from '@/lib/dates'
 import { useNow } from '@/lib/hooks/useNow'
-import type { Memory } from '@/types'
+import type { Destination, Memory } from '@/types'
 import { CARD_SIZES, responsiveImage } from '@/lib/photos/responsive'
 import { cn } from '@/lib/cn'
 
@@ -77,6 +77,9 @@ function PromptList({ rows }: { rows: PromptRow[] }) {
     </Card>
   )
 }
+
+/** Trending destinations first (catalogue order otherwise), so Home opens on the popular ones, not the alphabet. */
+const trendingFirst = (list: Destination[]) => [...list].sort((a, b) => Number(b.tags.includes('trending')) - Number(a.tags.includes('trending')))
 
 export default function HomeRoute() {
   const now = useNow()
@@ -180,7 +183,7 @@ export default function HomeRoute() {
           <Section title="Explore" description="Places travellers can’t stop talking about" to="/explore">
             {destinations.isPending && <SkeletonGroup label="Loading destinations" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><Skeleton className="aspect-[4/3]" /><Skeleton className="aspect-[4/3]" /></SkeletonGroup>}
             {destinations.isError && <ErrorState onRetry={() => void destinations.refetch()} />}
-            {destinations.data && <CardRow>{destinations.data.slice(0, 6).map((d, i) => <li key={d.id}><DestinationCard destination={d} priority={i === 0 && upcoming.length === 0} /></li>)}</CardRow>}
+            {destinations.data && <CardRow>{trendingFirst(destinations.data).slice(0, 6).map((d, i) => <li key={d.id}><DestinationCard destination={d} priority={i === 0 && upcoming.length === 0} /></li>)}</CardRow>}
           </Section>
 
           <Section title="Inspiration" description="Real trips by real travellers. Borrow a plan and make it yours." to="/explore/itineraries">

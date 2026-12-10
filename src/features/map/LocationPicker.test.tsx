@@ -10,14 +10,14 @@ import type { CustomLocation } from '@/types'
 import { LocationPicker } from './LocationPicker'
 
 const near = { lat: -8.65, lng: 115.2 }
-const petitenget: GeocodeResult = { id: 'a', name: 'Petitenget Beach', address: 'Seminyak, Bali, Indonesia', point: { lat: -8.6742, lng: 115.1566 } }
-const monkeyForest: GeocodeResult = { id: 'b', name: 'Monkey Forest', address: 'Ubud, Bali, Indonesia', point: { lat: -8.5188, lng: 115.2588 } }
+const petitenget: GeocodeResult = { id: 'a', name: 'Petitenget Beach', address: 'Candolim, Goa, India', point: { lat: -8.6742, lng: 115.1566 } }
+const monkeyForest: GeocodeResult = { id: 'b', name: 'Monkey Forest', address: 'Ubud, Goa, India', point: { lat: -8.5188, lng: 115.2588 } }
 
 function stubGeocoder(overrides: Partial<GeocodingService> = {}) {
   return {
     attribution: 'Test attribution',
     search: vi.fn<GeocodingService['search']>(async () => [petitenget, monkeyForest]),
-    reverse: vi.fn<GeocodingService['reverse']>(async (point) => ({ id: 'r', name: 'Warung Sari', address: 'Ubud, Bali', point })),
+    reverse: vi.fn<GeocodingService['reverse']>(async (point) => ({ id: 'r', name: 'Warung Sari', address: 'Ubud, Goa', point })),
     ...overrides,
   }
 }
@@ -72,15 +72,15 @@ describe('LocationPicker: search', () => {
     const { geocoding, changes } = setup()
     await userEvent.type(searchBox(), 'petit')
     const list = await screen.findByRole('listbox', { name: 'Matching places' })
-    expect(within(list).getAllByRole('option').map((o) => o.textContent)).toEqual(['Petitenget BeachSeminyak, Bali, Indonesia', 'Monkey ForestUbud, Bali, Indonesia'])
+    expect(within(list).getAllByRole('option').map((o) => o.textContent)).toEqual(['Petitenget BeachCandolim, Goa, India', 'Monkey ForestUbud, Goa, India'])
     expect(screen.getByText('Test attribution')).toBeInTheDocument()
     expect(geocoding.search).toHaveBeenCalledTimes(1) // typed five letters, asked once
     expect(geocoding.search).toHaveBeenCalledWith('petit', near, expect.any(AbortSignal))
     await userEvent.click(within(list).getByRole('option', { name: /Petitenget Beach/ }))
-    expect(changes).toEqual([{ name: 'Petitenget Beach', address: 'Seminyak, Bali, Indonesia', point: petitenget.point }])
+    expect(changes).toEqual([{ name: 'Petitenget Beach', address: 'Candolim, Goa, India', point: petitenget.point }])
     const card = screen.getByRole('group', { name: 'Chosen location' })
     expect(card).toHaveTextContent('Petitenget Beach')
-    expect(card).toHaveTextContent('Seminyak, Bali, Indonesia')
+    expect(card).toHaveTextContent('Candolim, Goa, India')
     expect(card).toHaveTextContent('-8.67420, 115.15660')
   })
 
@@ -88,7 +88,7 @@ describe('LocationPicker: search', () => {
     const onSubmit = vi.fn()
     const { changes } = setup({ onSubmit })
     const box = searchBox()
-    await userEvent.type(box, 'bali')
+    await userEvent.type(box, 'goa')
     await screen.findByRole('listbox')
     expect(box).toHaveAttribute('aria-expanded', 'true')
     await userEvent.keyboard('{ArrowDown}')
@@ -105,7 +105,7 @@ describe('LocationPicker: search', () => {
 
   it('Enter with nothing highlighted takes the first match, and Escape closes the list only', async () => {
     const { changes } = setup()
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     await screen.findByRole('listbox')
     await userEvent.keyboard('{Escape}')
     expect(searchBox()).toHaveAttribute('aria-expanded', 'false')
@@ -135,11 +135,11 @@ describe('LocationPicker: search', () => {
 
   it('answers the same search again from the cache', async () => {
     const { geocoding } = setup()
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     await screen.findByRole('listbox')
     await userEvent.click(screen.getAllByRole('option')[0]!)
     await userEvent.click(screen.getByRole('button', { name: 'Clear location' }))
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     await screen.findByRole('listbox')
     expect(geocoding.search).toHaveBeenCalledTimes(1)
   })
@@ -147,7 +147,7 @@ describe('LocationPicker: search', () => {
   it('shows a skeleton while searching', async () => {
     let finish: ((r: GeocodeResult[]) => void) | undefined
     setup({ geocoding: stubGeocoder({ search: () => new Promise((resolve) => { finish = resolve }) }) })
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     expect(await screen.findByRole('status', { name: 'Searching places' })).toBeInTheDocument()
     await waitFor(() => expect(finish).toBeDefined()) // the request goes out after the pause; the skeleton is there meanwhile
     expect(screen.getByRole('status', { name: 'Searching places' })).toBeInTheDocument()
@@ -210,7 +210,7 @@ describe('LocationPicker: when there is nothing to choose', () => {
 describe('LocationPicker: the chosen place', () => {
   it('moves focus to the card after choosing, and back to the search field after Clear', async () => {
     const { changes } = setup()
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     await userEvent.click(await screen.findByRole('option', { name: /Petitenget Beach/ }))
     await waitFor(() => expect(screen.getByRole('group', { name: 'Chosen location' })).toHaveFocus())
     await userEvent.click(screen.getByRole('button', { name: 'Clear location' }))
@@ -221,7 +221,7 @@ describe('LocationPicker: the chosen place', () => {
 
   it('never asks for the device location, through search, the map or coordinates', async () => {
     setup()
-    await userEvent.type(searchBox(), 'bali')
+    await userEvent.type(searchBox(), 'goa')
     await userEvent.click(await screen.findByRole('option', { name: /Petitenget Beach/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Adjust on map' }))
     await screen.findByRole('dialog', { name: 'Choose on map' })
@@ -298,12 +298,12 @@ describe('LocationPicker: choosing on the map', () => {
     const name = await within(dialog).findByLabelText('Place name')
     await waitFor(() => expect(name).toHaveValue('Warung Sari'))
     expect(geocoding.reverse).toHaveBeenCalledWith(spot, expect.any(AbortSignal))
-    expect(within(dialog).getByText('Ubud, Bali')).toBeInTheDocument()
+    expect(within(dialog).getByText('Ubud, Goa')).toBeInTheDocument()
     expect(within(dialog).getByText('-8.51000, 115.26000')).toBeInTheDocument()
     await userEvent.clear(name)
     await userEvent.type(name, 'Sunset warung')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Use this location' }))
-    expect(changes).toEqual([{ name: 'Sunset warung', address: 'Ubud, Bali', point: spot }])
+    expect(changes).toEqual([{ name: 'Sunset warung', address: 'Ubud, Goa', point: spot }])
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Choose on map' })).not.toBeInTheDocument())
     await waitFor(() => expect(screen.getByRole('group', { name: 'Chosen location' })).toHaveFocus())
   })
@@ -354,7 +354,7 @@ describe('LocationPicker: choosing on the map', () => {
   })
 
   it('Adjust on map opens on the chosen place with its pin, and Cancel changes nothing', async () => {
-    const { fake, changes } = setup({ initial: { name: 'Petitenget Beach', address: 'Seminyak', point: petitenget.point } })
+    const { fake, changes } = setup({ initial: { name: 'Petitenget Beach', address: 'Candolim', point: petitenget.point } })
     await userEvent.click(screen.getByRole('button', { name: 'Adjust on map' }))
     const dialog = await screen.findByRole('dialog', { name: 'Choose on map' })
     await waitFor(() => expect(fake.state.picked).toEqual(petitenget.point))

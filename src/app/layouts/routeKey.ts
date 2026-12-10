@@ -12,7 +12,7 @@ const TAB_LABEL: Record<string, string> = {
   itinerary: 'Itinerary', map: 'Map', bookings: 'Bookings', memories: 'Memories', checklist: 'Checklist', share: 'Share', live: 'Live trip', stories: 'Story', ai: 'Assistant',
 }
 
-/** "Itinerary · 5 Days in Bali" for trip tabs; the bare heading elsewhere. */
+/** "Itinerary · 5 Days in Goa" for trip tabs; the bare heading elsewhere. */
 export function titleFor(pathname: string, heading: string | null): string {
   const seg = pathname.split('/').filter(Boolean)
   const tab = seg[0] === 'trips' && seg[1] && seg[1] !== 'new' ? TAB_LABEL[seg[2] ?? ''] : undefined

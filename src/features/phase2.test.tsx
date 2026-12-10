@@ -21,77 +21,79 @@ describe('Home', () => {
     renderApp('/')
     expect(await screen.findByRole('heading', { name: /Good (morning|afternoon|evening), Anmol/ })).toBeInTheDocument()
     const upcoming = await screen.findByRole('region', { name: 'Upcoming trips' })
-    expect(await within(upcoming).findByText('5 Days in Bali')).toBeInTheDocument()
-    expect(within(upcoming).queryByText('Goa Weekend')).not.toBeInTheDocument() // completed trips aren't "upcoming"
+    expect(await within(upcoming).findByText('5 Days in Goa')).toBeInTheDocument()
+    expect(within(upcoming).queryByText('Jaipur Weekend')).not.toBeInTheDocument() // completed trips aren't "upcoming"
     expect(await within(upcoming).findByRole('progressbar', { name: 'Planning 50% complete' })).toBeInTheDocument()
     const cont = screen.getByRole('region', { name: 'Continue planning' })
     expect(await within(cont).findByText('Add accommodation')).toBeInTheDocument()
-    expect(await within(screen.getByRole('region', { name: 'Explore' })).findByText('Bali')).toBeInTheDocument()
-    expect(await within(screen.getByRole('region', { name: 'Inspiration' })).findByText('7 Days in Japan — Food & Culture')).toBeInTheDocument()
-    expect(await within(screen.getByRole('region', { name: 'Memories' })).findByText('Sunset at Baga Beach')).toBeInTheDocument()
+    expect(await within(screen.getByRole('region', { name: 'Explore' })).findByText('Goa')).toBeInTheDocument()
+    expect(await within(screen.getByRole('region', { name: 'Inspiration' })).findByText('7 Days in Kerala — Food & Hills')).toBeInTheDocument()
+    expect(await within(screen.getByRole('region', { name: 'Memories' })).findByText('Courtyard of the City Palace')).toBeInTheDocument()
   })
 
   it('offers post-trip steps, not planning prompts, for finished trips', async () => {
-    useClockStore.setState({ simulatedNow: '2026-10-20T10:00:00+08:00' }) // after Bali; Goa ended earlier
+    useClockStore.setState({ simulatedNow: '2026-10-20T10:00:00+05:30' }) // after Goa; Jaipur ended earlier
     renderApp('/')
     const after = await screen.findByRole('region', { name: 'After your trip' })
-    expect(await within(after).findAllByText('5 Days in Bali')).toHaveLength(2)
-    expect(within(after).getAllByRole('link', { name: /Share this trip/ })[0]).toHaveAttribute('href', '/trips/trip-bali/share')
-    expect(within(after).getAllByRole('link', { name: /Add memories/ })[0]).toHaveAttribute('href', '/trips/trip-bali/memories/new')
+    expect(await within(after).findAllByText('5 Days in Goa')).toHaveLength(2)
+    expect(within(after).getAllByRole('link', { name: /Share this trip/ })[0]).toHaveAttribute('href', '/trips/trip-goa/share')
+    expect(within(after).getAllByRole('link', { name: /Add memories/ })[0]).toHaveAttribute('href', '/trips/trip-goa/memories/new')
     expect(screen.queryByRole('region', { name: 'Continue planning' })).not.toBeInTheDocument()
   })
 
   it('shows a live banner while a trip is active', async () => {
-    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+08:00' })
+    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+05:30' })
     renderApp('/')
-    expect(await screen.findByText(/You’re on 5 Days in Bali — Day 2/)).toBeInTheDocument()
+    expect(await screen.findByText(/You’re on 5 Days in Goa — Day 2/)).toBeInTheDocument()
   })
 })
 
 describe('Explore', () => {
   it('filters by search text and category, and handles no results', async () => {
-    renderApp('/explore?q=bal')
-    expect(await screen.findByRole('link', { name: /Bali/ })).toBeInTheDocument()
+    renderApp('/explore?q=varan')
+    expect(await screen.findByRole('link', { name: /Varanasi/ })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Goa/ })).not.toBeInTheDocument()
   })
   it('filters by category from the URL', async () => {
     renderApp('/explore?category=mountains')
     expect(await screen.findByRole('link', { name: /Manali/ })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /Bali/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Goa/ })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Mountains', pressed: true })).toBeInTheDocument()
   })
   it('shows an empty state with a way out', async () => {
     renderApp('/explore?q=zzzz')
     expect(await screen.findByText('No destinations match “zzzz”')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
-    expect(await screen.findByRole('link', { name: /Bali/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Goa/ })).toBeInTheDocument()
   })
 })
 
 describe('Destination page', () => {
   it('shows recommendations; Save toggles and persists; Add to trip creates an itinerary item with undo', async () => {
-    const router = renderApp('/explore/bali')
-    expect(await screen.findByRole('heading', { name: 'Bali', level: 1 })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Plan a Trip' })).toHaveAttribute('href', '/trips/new/destination?destination=bali')
+    const router = renderApp('/explore/goa')
+    expect(await screen.findByRole('heading', { name: 'Goa', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Plan a Trip' })).toHaveAttribute('href', '/trips/new/destination?destination=goa')
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Save Uluwatu Temple' }))
-    expect(await screen.findByRole('button', { name: 'Remove Uluwatu Temple from saved' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(await screen.findByRole('button', { name: 'Save Basilica of Bom Jesus' }))
+    expect(await screen.findByRole('button', { name: 'Remove Basilica of Bom Jesus from saved' })).toHaveAttribute('aria-pressed', 'true')
     expect(await db.savedPlaces.count()).toBe(1)
 
     await userEvent.click(screen.getAllByRole('button', { name: 'Add to trip' })[0]!)
     const dialog = await screen.findByRole('dialog', { name: 'Add to trip' })
-    expect(await within(dialog).findByLabelText(/5 Days in Bali/)).toBeChecked()
+    expect(await within(dialog).findByLabelText(/5 Days in Goa/)).toBeChecked()
     const before = await db.items.count()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Add to itinerary' }))
     await waitFor(async () => expect(await db.items.count()).toBe(before + 1))
     const undo = await screen.findByRole('button', { name: 'Undo' })
     await userEvent.click(undo)
     await waitFor(async () => expect(await db.items.count()).toBe(before))
-    expect(router.state.location.pathname).toBe('/explore/bali')
+    expect(router.state.location.pathname).toBe('/explore/goa')
   })
 
   it('has an honest empty state for a destination without places', async () => {
-    renderApp('/explore/paris')
+    const goa = (await db.destinations.get('goa'))!
+    await db.destinations.put({ ...goa, id: 'new-town', name: 'New Town' })
+    renderApp('/explore/new-town')
     expect(await screen.findByText('Recommendations are coming soon')).toBeInTheDocument()
   })
 
@@ -105,9 +107,9 @@ describe('Trips list', () => {
   it('groups trips into upcoming, past and archived tabs', async () => {
     renderApp('/trips')
     expect(await screen.findByRole('tab', { name: 'Upcoming (1)' })).toBeInTheDocument()
-    expect(await screen.findByText('5 Days in Bali')).toBeInTheDocument()
+    expect(await screen.findByText('5 Days in Goa')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('tab', { name: 'Past (1)' }))
-    expect(await screen.findByText('Goa Weekend')).toBeInTheDocument()
+    expect(await screen.findByText('Jaipur Weekend')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('tab', { name: 'Archived (0)' }))
     expect(await screen.findByText('Nothing archived')).toBeInTheDocument()
   })
@@ -164,10 +166,10 @@ describe('Create trip', () => {
   }, 30000)
 
   it('pre-fills the destination from the destination page and skips to dates', async () => {
-    const router = renderApp('/trips/new/destination?destination=bali')
+    const router = renderApp('/trips/new/destination?destination=goa')
     expect(await screen.findByRole('heading', { name: 'When are you travelling?' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/trips/new/dates')
-    expect(useTripDraft.getState().draft.destinationIds).toEqual(['bali'])
+    expect(useTripDraft.getState().draft.destinationIds).toEqual(['goa'])
   })
 
   it('keeps the draft across a reload', async () => {
@@ -189,60 +191,60 @@ describe('Create trip', () => {
 
 describe('Trip overview', () => {
   it('shows the planning panel, costs, day summaries and a demo-booking disclaimer', async () => {
-    renderApp('/trips/trip-bali')
+    renderApp('/trips/trip-goa')
     expect(await screen.findByRole('heading', { name: 'Planning 50% complete' })).toBeInTheDocument()
     expect(screen.getAllByText('Add accommodation').length).toBeGreaterThan(0) // task list and bookings card
-    expect(screen.getByText(/Day 3 · Ubud: terraces & temples/)).toBeInTheDocument()
+    expect(screen.getByText(/Day 3 · Ponda: temples & spices/)).toBeInTheDocument()
     expect(screen.getByText('Estimated cost')).toBeInTheDocument()
     expect(screen.getByText(/nothing is booked/)).toBeInTheDocument()
   })
 
   it('adapts to trip state: live and completed', async () => {
-    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+08:00' })
-    renderApp('/trips/trip-bali')
+    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+05:30' })
+    renderApp('/trips/trip-goa')
     expect(await screen.findByRole('link', { name: /Open Live Trip/ })).toBeInTheDocument()
   })
 
   it('shows the completed recap for a past trip', async () => {
-    renderApp('/trips/trip-goa')
+    renderApp('/trips/trip-jaipur')
     expect(await screen.findByText('Turn your memories into a shareable trip?')).toBeInTheDocument()
   })
 
   it('marks a trip as ready (it then counts down as Upcoming), with undo, and back to planning', async () => {
-    renderApp('/trips/trip-bali') // planning; 1 Oct is 11 days before departure
+    renderApp('/trips/trip-goa') // planning; 1 Oct is 11 days before departure
     const mark = await screen.findByRole('button', { name: 'Mark as ready' })
     expect(screen.queryByText('Upcoming')).not.toBeInTheDocument()
     await userEvent.click(mark)
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))?.state).toBe('ready'))
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('ready'))
     expect(await screen.findByRole('button', { name: 'Back to planning' })).toBeInTheDocument()
     expect(screen.getAllByText('Upcoming').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Open trip checklist' })).toBeInTheDocument()
 
     await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
     // The Undo write runs after the archive's refetch of every query; on a loaded CI runner that can pass the 1 s default.
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))?.state).toBe('planning'), { timeout: 5000 })
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('planning'), { timeout: 5000 })
     expect(await screen.findByRole('button', { name: 'Mark as ready' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Mark as ready' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Back to planning' }))
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))?.state).toBe('planning'))
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('planning'))
     expect(await screen.findByRole('button', { name: 'Mark as ready' })).toBeInTheDocument()
   })
 
   it('archives with undo and deletes only after confirmation', async () => {
-    const router = renderApp('/trips/trip-bali')
+    const router = renderApp('/trips/trip-goa')
     await userEvent.click(await screen.findByRole('button', { name: 'Archive trip' }))
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))?.state).toBe('archived'))
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('archived'))
     await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
     // The Undo write runs after the archive's refetch of every query; on a loaded CI runner that can pass the 1 s default.
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))?.state).toBe('planning'), { timeout: 5000 })
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('planning'), { timeout: 5000 })
 
-    router.navigate('/trips/trip-bali')
+    router.navigate('/trips/trip-goa')
     await userEvent.click(await screen.findByRole('button', { name: 'Delete trip' }))
     const dialog = await screen.findByRole('dialog', { name: 'Delete this trip?' })
-    expect(await db.trips.get('trip-bali')).toBeDefined() // nothing deleted yet
+    expect(await db.trips.get('trip-goa')).toBeDefined() // nothing deleted yet
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete permanently' }))
-    await waitFor(async () => expect(await db.trips.get('trip-bali')).toBeUndefined())
+    await waitFor(async () => expect(await db.trips.get('trip-goa')).toBeUndefined())
     await waitFor(() => expect(router.state.location.pathname).toBe('/trips'))
   })
 })

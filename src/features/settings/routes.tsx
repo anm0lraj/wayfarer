@@ -27,12 +27,12 @@ const themes: { value: ThemePreference; label: string }[] = [
   { value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' },
 ]
 
-// Demo dates for the "5 Days in Bali" trip (12–16 Oct 2026, Asia/Makassar, UTC+8).
+// Demo dates for the "5 Days in Goa" trip (12–16 Oct 2026, Asia/Kolkata, UTC+5:30).
 const presets = [
-  { label: '7 days before', iso: '2026-10-05T09:00:00+08:00' },
-  { label: 'Day 1, 08:30', iso: '2026-10-12T08:30:00+08:00' },
-  { label: 'Day 2, 10:00', iso: '2026-10-13T10:00:00+08:00' },
-  { label: 'Day after trip', iso: '2026-10-17T09:00:00+08:00' },
+  { label: '7 days before', iso: '2026-10-05T09:00:00+05:30' },
+  { label: 'Day 1, 08:30', iso: '2026-10-12T08:30:00+05:30' },
+  { label: 'Day 2, 10:00', iso: '2026-10-13T10:00:00+05:30' },
+  { label: 'Day after trip', iso: '2026-10-17T09:00:00+05:30' },
 ]
 
 /** Whether changes are reaching the server, and if not why: the one place to look when something does not appear online. */

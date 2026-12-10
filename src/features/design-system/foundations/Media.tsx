@@ -77,7 +77,7 @@ export function ImageryPage() {
       </Block>
       <Block title="Captions on pictures" id="img-scrim">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <ImageCard src={img('p-sanur-beach')} alt="" title="Sanur Beach" subtitle="Calm water, sunrise walks" />
+          <ImageCard src={img('p-sinquerim')} alt="" title="Sinquerim Beach" subtitle="Calm water, slow mornings" />
           <ImageCard src={img('j-fushimi')} alt="" title="Fushimi Inari" subtitle="Thousands of vermilion gates" />
         </div>
         <Rules items={[

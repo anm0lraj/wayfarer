@@ -199,7 +199,7 @@ export function AddMemory() {
         </label>
       )}
 
-      {kind !== 'text' && <Input label="Caption (optional)" value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Sunset at Seminyak Beach" />}
+      {kind !== 'text' && <Input label="Caption (optional)" value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Sunset at Candolim Beach" />}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="mem-item" className="text-sm font-medium">Activity</label>

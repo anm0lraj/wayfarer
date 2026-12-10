@@ -40,12 +40,12 @@ afterEach(() => {
 describe('GET /api/place-photos', () => {
   it('searches Unsplash with the key on the server and answers with a credited, hotlinked photo', async () => {
     const fetchMock = stubFetch(() => results(photo()))
-    const res = await get('name=Tegallalang%20Rice%20Terrace&area=Bali')
+    const res = await get('name=Fontainhas%20Latin%20Quarter&area=Goa')
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toBe('private, max-age=86400')
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(url).toMatch(/^https:\/\/api\.unsplash\.com\/search\/photos\?/)
-    expect(new URL(url).searchParams.get('query')).toBe('Tegallalang Rice Terrace Bali')
+    expect(new URL(url).searchParams.get('query')).toBe('Fontainhas Latin Quarter Goa')
     expect(new URL(url).searchParams.get('orientation')).toBe('landscape')
     expect((init.headers as Record<string, string>).Authorization).toBe('Client-ID test-key')
 
@@ -82,15 +82,15 @@ describe('GET /api/place-photos', () => {
 
   it('remembers an answer so the same place costs one Unsplash request', async () => {
     const fetchMock = stubFetch(() => results(photo()))
-    await get('name=Tegallalang&area=Bali')
-    await get('name=tegallalang&area=bali')
+    await get('name=Fontainhas&area=Goa')
+    await get('name=fontainhas&area=goa')
     expect(fetchMock).toHaveBeenCalledOnce()
   })
 
   it('answers 503 without a key, so the app keeps its illustration, and never calls Unsplash', async () => {
     vi.stubEnv('UNSPLASH_ACCESS_KEY', '')
     const fetchMock = stubFetch(() => results(photo()))
-    const res = await get('name=Tegallalang')
+    const res = await get('name=Fontainhas')
     expect(res.status).toBe(503)
     expect(await res.json()).toEqual({ error: 'not_configured' })
     expect(fetchMock).not.toHaveBeenCalled()
@@ -108,29 +108,29 @@ describe('GET /api/place-photos', () => {
     [401, 502, 'provider_auth'], [403, 502, 'provider_auth'], [429, 503, 'rate_limited'], [500, 502, 'provider_error'], [503, 502, 'provider_error'],
   ])('turns an Unsplash %i into %i %s without leaking details', async (status, ours, code) => {
     stubFetch(() => new Response('Rate Limit Exceeded / OAuth error', { status }))
-    const res = await get('name=Tegallalang')
+    const res = await get('name=Fontainhas')
     expect(res.status).toBe(ours)
     expect(await res.json()).toEqual({ error: code })
   })
 
   it('answers 504 when Unsplash cannot be reached', async () => {
     stubFetch(() => { throw new TypeError('fetch failed') })
-    expect((await get('name=Tegallalang')).status).toBe(504)
+    expect((await get('name=Fontainhas')).status).toBe(504)
   })
 
   it('needs a signed-in caller wherever Firebase is configured', async () => {
     vi.stubEnv('VITE_FIREBASE_API_KEY', 'web-key')
     const fetchMock = stubFetch((url) => (url.includes('accounts:lookup') ? Response.json({ users: [{ localId: 'u1' }] }) : results(photo())))
-    expect((await get('name=Tegallalang')).status).toBe(401)
+    expect((await get('name=Fontainhas')).status).toBe(401)
     expect(fetchMock).not.toHaveBeenCalled()
-    expect((await get('name=Tegallalang', { Authorization: 'Bearer id-token' })).status).toBe(200)
+    expect((await get('name=Fontainhas', { Authorization: 'Bearer id-token' })).status).toBe(200)
     expect(fetchMock.mock.calls.map((c) => String(c[0]))[0]).toContain('accounts:lookup')
   })
 
   it('is closed on Vercel when Firebase is not configured', async () => {
     vi.stubEnv('VERCEL', '1')
     stubFetch(() => results(photo()))
-    expect((await get('name=Tegallalang')).status).toBe(503)
+    expect((await get('name=Fontainhas')).status).toBe(503)
   })
 })
 

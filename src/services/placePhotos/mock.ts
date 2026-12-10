@@ -2,17 +2,14 @@ import type { PlacePhotoQuery, PlacePhotoResult, PlacePhotoService } from './typ
 
 /**
  * Words in a place's name → a photo already in the self-hosted catalogue. Covers the places the demo geocoder offers
- * (Tegallalang, Petitenget, Fontainhas, Tsukiji, Senso-ji, Shibuya…), so the demo shows a real photo for a custom stop.
+ * (Fontainhas, Chapora, Gateway of India, Charminar…), so the demo shows a real photo for a custom stop.
  */
 const KEYWORDS: Array<[string, string]> = [
-  ['tegallalang', 'p-tegallalang'], ['tanah lot', 'p-tanah-lot'], ['uluwatu temple', 'p-uluwatu-temple'], ['tirta empul', 'p-tirta-empul'],
-  ['monkey forest', 'p-monkey-forest'], ['campuhan', 'p-campuhan'], ['sidemen', 'p-sidemen'], ['jimbaran', 'p-jimbaran-bay'],
-  ['sanur', 'p-sanur-beach'], ['seminyak beach', 'p-seminyak-beach'], ['petitenget', 'p-seminyak-beach'], ['batu bolong', 'p-batu-bolong'],
-  ['nyang nyang', 'p-nyang-nyang'], ['tukad cepung', 'p-tukad-cepung'], ['kecak', 'p-kecak'],
-  ['baga', 'g-baga'], ['fontainhas', 'g-fontainhas'], ['aguada', 'g-fort-aguada'], ['palolem', 'g-palolem'],
-  ['senso-ji', 'j-senso-ji'], ['senso ji', 'j-senso-ji'], ['sensoji', 'j-senso-ji'], ['shibuya', 'j-shibuya'], ['tsukiji', 'j-tsukiji'],
-  ['fushimi', 'j-fushimi'], ['kinkaku', 'j-kinkaku'], ['arashiyama', 'j-arashiyama'], ['gion', 'j-gion'], ['meiji', 'j-meiji'],
-  ['nishiki', 'j-nishiki'], ['yanaka', 'j-yanaka'],
+  ['baga', 'g-baga'], ['fontainhas', 'g-fontainhas'], ['aguada', 'g-fort-aguada'], ['palolem', 'g-palolem'], ['chapora', 'p-chapora-fort'],
+  ['bom jesus', 'p-bom-jesus'], ['candolim', 'p-candolim-beach'], ['mangueshi', 'p-mangueshi'], ['divar', 'p-divar'], ['sinquerim', 'p-sinquerim'],
+  ['gateway of india', 'mumbai-gateway'], ['marine drive', 'mumbai-marine-drive'], ['hawa mahal', 'jaipur'], ['amer fort', 'jaipur-amber-fort'],
+  ['amber fort', 'jaipur-amber-fort'], ['humayun', 'delhi-humayun'], ['charminar', 'hyderabad-charminar'], ['victoria memorial', 'kolkata-victoria'],
+  ['marina beach', 'chennai-marina'], ['mysore palace', 'mysore-palace'], ['fort kochi', 'kochi-fishing-nets'], ['city palace udaipur', 'udaipur-city-palace'],
 ]
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

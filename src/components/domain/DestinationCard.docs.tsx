@@ -26,7 +26,7 @@ export default defineDoc({
       render: () => (
         <>
           <Cell label="4/3"><div className="w-64"><DestinationCard destination={demoDestination} /></div></Cell>
-          <Cell label="3/4"><div className="w-48"><DestinationCard destination={{ ...demoDestination, id: 'japan', name: 'Japan', region: undefined, country: 'Japan', heroImage: img('japan') }} ratio="3/4" /></div></Cell>
+          <Cell label="3/4"><div className="w-48"><DestinationCard destination={{ ...demoDestination, id: 'kochi', name: 'Kochi', region: undefined, country: 'India', heroImage: img('kochi') }} ratio="3/4" /></div></Cell>
           <Cell label="hover" force="hover"><div className="w-64"><DestinationCard destination={{ ...demoDestination, id: 'goa', name: 'Goa', region: undefined, country: 'India', heroImage: img('goa') }} /></div></Cell>
           <Cell label="focus-visible" force="focus"><div className="w-64"><DestinationCard destination={{ ...demoDestination, id: 'jaipur', name: 'Jaipur', region: 'Rajasthan', country: 'India', heroImage: img('jaipur') }} /></div></Cell>
         </>
@@ -35,7 +35,7 @@ export default defineDoc({
   ],
   a11y: {
     aria: ['One link; the name, region and budget are its text', 'Photo alt="" (the name says it)'],
-    announces: '“Bali, Lesser Sunda Islands, from ₹4,500/day, link”.',
+    announces: '“Goa, Konkan coast, from ₹4,500/day, link”.',
     pointer: 'Lift + zoom on hover with a fine pointer.',
     motion: 'Off with reduced motion.',
   },

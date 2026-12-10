@@ -50,11 +50,11 @@ beforeEach(async () => {
   await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-wayfarer/databases/(default)/documents', { method: 'DELETE' })
   // The owner's trip, with one activity.
   await onDevice('owner')
-  await setDoc(doc(people.owner.db, 'trips/t1'), { id: 't1', ownerId: people.owner.uid, title: 'Bali', state: 'planning', createdAt: T0, updatedAt: T0, members: { [people.owner.uid]: 'owner' } })
+  await setDoc(doc(people.owner.db, 'trips/t1'), { id: 't1', ownerId: people.owner.uid, title: 'Goa', state: 'planning', createdAt: T0, updatedAt: T0, members: { [people.owner.uid]: 'owner' } })
   await setDoc(doc(people.owner.db, 'trips/t1/items/i1'), { id: 'i1', tripId: 't1', title: 'Temple', createdAt: T0, updatedAt: T0 })
 })
 
-const invite = () => sendInvite({ tripId: 't1', tripTitle: 'Bali', email: 'Inv.Amy@Example.com ', role: 'editor' }, { uid: people.owner.uid, name: 'Owner' })
+const invite = () => sendInvite({ tripId: 't1', tripTitle: 'Goa', email: 'Inv.Amy@Example.com ', role: 'editor' }, { uid: people.owner.uid, name: 'Owner' })
 
 describe('inviting someone to a trip', () => {
   it('the owner sends an invitation by email; it is stored in a normal form and listed for the owner', async () => {
@@ -66,7 +66,7 @@ describe('inviting someone to a trip', () => {
   it('the invited person sees it; someone with a different email does not', async () => {
     await invite()
     current.db = people.amy.db
-    expect(await listMyInvites('inv.amy@example.com')).toMatchObject([{ tripTitle: 'Bali', inviterName: 'Owner', role: 'editor' }])
+    expect(await listMyInvites('inv.amy@example.com')).toMatchObject([{ tripTitle: 'Goa', inviterName: 'Owner', role: 'editor' }])
     current.db = people.zed.db
     await expect(listMyInvites('inv.amy@example.com')).rejects.toThrow() // not zed's to read
     expect(await listMyInvites('inv.zed@example.com')).toHaveLength(0)
@@ -84,7 +84,7 @@ describe('inviting someone to a trip', () => {
 
     // Their device downloads the trip and its contents.
     expect(await pullFromFirestore(people.amy.uid)).toBeGreaterThan(0)
-    expect(await db.trips.get('t1')).toMatchObject({ title: 'Bali' })
+    expect(await db.trips.get('t1')).toMatchObject({ title: 'Goa' })
     expect(await db.items.get('i1')).toMatchObject({ title: 'Temple' })
     expect(await db.collaborators.get(`collab_${people.amy.uid}`)).toMatchObject({ role: 'editor' })
   })

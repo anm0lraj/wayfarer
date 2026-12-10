@@ -6,7 +6,7 @@ export interface MapMarker {
   /** Visible number (1, 2, 3…) for itinerary stops; omit for plain pins. */
   label?: string
   kind: 'hotel' | 'attraction' | 'restaurant' | 'activity' | 'airport' | 'transport' | 'itinerary'
-  /** Screen-reader text, e.g. "Stop 2: Uluwatu Temple". */
+  /** Screen-reader text, e.g. "Stop 2: Basilica of Bom Jesus". */
   ariaLabel: string
   selected?: boolean
 }

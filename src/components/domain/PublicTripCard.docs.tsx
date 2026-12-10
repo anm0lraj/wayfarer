@@ -27,7 +27,7 @@ export default defineDoc({
         <>
           <Cell label="default"><div className="w-72"><PublicTripCard trip={demoPublicTrip} /></div></Cell>
           <Cell label="no budget, h2"><div className="w-72"><PublicTripCard headingLevel={2} trip={{ ...demoPublicTrip, slug: 'ds-goa', title: '3-Day Goa Budget Trip', ownerName: 'Rahul', durationDays: 3, coverImage: img('pub-goa'), saveCount: 87, budgetRange: [{ amount: 0, currency: 'INR' }, { amount: 0, currency: 'INR' }] }} /></div></Cell>
-          <Cell label="hover" force="hover"><div className="w-72"><PublicTripCard trip={{ ...demoPublicTrip, slug: 'ds-ubud', title: 'Slow Days in Ubud', coverImage: img('pub-ubud-slow') }} /></div></Cell>
+          <Cell label="hover" force="hover"><div className="w-72"><PublicTripCard trip={{ ...demoPublicTrip, slug: 'ds-pondy', title: 'Slow Days in Pondicherry', coverImage: img('pub-pondy-slow') }} /></div></Cell>
         </>
       ),
     },

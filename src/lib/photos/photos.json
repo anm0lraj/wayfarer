@@ -1,21 +1,351 @@
 {
-  "bali": {
-    "file": "File:Bali, Rice fields, Rice terraces in East Bali, Indonesia.jpg",
-    "title": "Bali, Rice fields, Rice terraces in East Bali, Indonesia",
-    "author": "Vyacheslav Argenberg",
-    "licence": "CC BY 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bali,_Rice_fields,_Rice_terraces_in_East_Bali,_Indonesia.jpg",
+  "ahmedabad": {
+    "file": "File:Hriday Kunj at Sabarmati Ashram (63648).jpg",
+    "title": "Hriday Kunj at Sabarmati Ashram (63648)",
+    "author": "Nizil Shah",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hriday_Kunj_at_Sabarmati_Ashram_(63648).jpg",
     "width": 1280,
     "height": 800
   },
-  "bali-cover": {
-    "file": "File:Padang Padang Beach Bali.jpg",
-    "title": "Padang Padang Beach Bali",
-    "author": "TMFalkner",
+  "ahmedabad-adalaj": {
+    "file": "File:Adalaj Stepwell-Adalaj Ahmedabad-Gujarat-O0A0201.jpg",
+    "title": "Adalaj Stepwell-Adalaj Ahmedabad-Gujarat-O0A0201",
+    "author": "Shivajidesai29",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Padang_Padang_Beach_Bali.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Adalaj_Stepwell-Adalaj_Ahmedabad-Gujarat-O0A0201.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ahmedabad-heritage-walk": {
+    "file": "File:Starting point of Ahmedabad Heritage (Morning) Walk.jpg",
+    "title": "Starting point of Ahmedabad Heritage (Morning) Walk",
+    "author": "Sree1959",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Starting_point_of_Ahmedabad_Heritage_(Morning)_Walk.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "ahmedabad-sabarmati": {
+    "file": "File:Statue of Gandhi at Sabarmati Ashram.jpg",
+    "title": "Statue of Gandhi at Sabarmati Ashram",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Gandhi_at_Sabarmati_Ashram.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ahmedabad-sidi-saiyyed": {
+    "file": "File:Sidi saiyad jali ahmedabad.jpg",
+    "title": "Sidi saiyad jali ahmedabad",
+    "author": "Amarjitchaudhary",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sidi_saiyad_jali_ahmedabad.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "alibaug": {
+    "file": "File:Alibag Beach in November.JPG",
+    "title": "Alibag Beach in November",
+    "author": "Sobarwiki",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Alibag_Beach_in_November.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "alibaug-beach": {
+    "file": "File:Alibaug Beach in Maharashtra.jpg",
+    "title": "Alibaug Beach in Maharashtra",
+    "author": "Abhiroshu",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alibaug_Beach_in_Maharashtra.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "alibaug-kashid": {
+    "file": "File:Kashid beach.jpg",
+    "title": "Kashid beach",
+    "author": "Luckyanu6",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashid_beach.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "alibaug-kolaba-fort": {
+    "file": "File:Alibaug Fort South CauseWay.JPG",
+    "title": "Alibaug Fort South CauseWay",
+    "author": "Paapu07",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alibaug_Fort_South_CauseWay.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "alibaug-murud-janjira": {
+    "file": "File:Murud Janjira from afar.jpg",
+    "title": "Murud Janjira from afar",
+    "author": "Nagesh Kamath",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Murud_Janjira_from_afar.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bengaluru": {
+    "file": "File:Vidhana Soudha, front (01).jpg",
+    "title": "Vidhana Soudha, front (01)",
+    "author": "Moheen Reeyad",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vidhana_Soudha,_front_(01).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bengaluru-cubbon": {
+    "file": "File:Cubbon Park 2.jpg",
+    "title": "Cubbon Park 2",
+    "author": "Quantumtunneling",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cubbon_Park_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bengaluru-lalbagh": {
+    "file": "File:Lalbagh botanical garden, bengaluru, India 2.jpg",
+    "title": "Lalbagh botanical garden, bengaluru, India 2",
+    "author": "Indurema",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lalbagh_botanical_garden,_bengaluru,_India_2.jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "bengaluru-palace": {
+    "file": "File:BANGALORE PALACE.jpg",
+    "title": "BANGALORE PALACE",
+    "author": "Basavaraj M",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BANGALORE_PALACE.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bengaluru-tipu": {
+    "file": "File:Tipu sultans palace.jpg",
+    "title": "Tipu sultans palace",
+    "author": "SMit224",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tipu_sultans_palace.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bikaner": {
+    "file": "File:20191211 Junagarh Fort, Bikaner, India 1547 8077 DxO.jpg",
+    "title": "20191211 Junagarh Fort, Bikaner, India 1547 8077 DxO",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191211_Junagarh_Fort,_Bikaner,_India_1547_8077_DxO.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bikaner-camel-centre": {
+    "file": "File:Camels at Camel Research Farm, Bikaner.jpg",
+    "title": "Camels at Camel Research Farm, Bikaner",
+    "author": "Sandra Cohen-Rose and Colin Rose from Montreal, Canada",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Camels_at_Camel_Research_Farm,_Bikaner.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bikaner-junagarh": {
+    "file": "File:20191212 Junagarh Fort, Bikaner, India 1524 8206.jpg",
+    "title": "20191212 Junagarh Fort, Bikaner, India 1524 8206",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191212_Junagarh_Fort,_Bikaner,_India_1524_8206.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bikaner-karni-mata": {
+    "file": "File:Karni Mata Temple Bikaner 1.jpg",
+    "title": "Karni Mata Temple Bikaner 1",
+    "author": "Schwiki",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Karni_Mata_Temple_Bikaner_1.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "bikaner-lalgarh": {
+    "file": "File:Lalgarh palace in Bikaner during sunset.jpg",
+    "title": "Lalgarh palace in Bikaner during sunset",
+    "author": "Mahesh Karnapu",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lalgarh_palace_in_Bikaner_during_sunset.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chandigarh": {
+    "file": "File:Chandigarh Rock Garden 4.jpg",
+    "title": "Chandigarh Rock Garden 4",
+    "author": "Ijon",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandigarh_Rock_Garden_4.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chandigarh-capitol": {
+    "file": "File:Assembly Building Chandigarh.jpg",
+    "title": "Assembly Building Chandigarh",
+    "author": "Shanmugamp7",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Assembly_Building_Chandigarh.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chandigarh-rock-garden": {
+    "file": "File:Rock Garden, Chandigarh 114.jpg",
+    "title": "Rock Garden, Chandigarh 114",
+    "author": "Antanana",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Garden,_Chandigarh_114.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chandigarh-rose-garden": {
+    "file": "File:Rose Garden ,Chandigarh,India.jpg",
+    "title": "Rose Garden ,Chandigarh,India",
+    "author": "Harvinder Chandigarh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rose_Garden_,Chandigarh,India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chandigarh-sukhna": {
+    "file": "File:Sukhna Lake Chandigarh Evening.jpg",
+    "title": "Sukhna Lake Chandigarh Evening",
+    "author": "Navneet Sharma",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sukhna_Lake_Chandigarh_Evening.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chennai": {
+    "file": "File:Light-House-Marina-Chennai-India.jpg",
+    "title": "Light-House-Marina-Chennai-India",
+    "author": "N. Vivekananthamoorthy",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Light-House-Marina-Chennai-India.jpg",
+    "width": 1280,
+    "height": 726
+  },
+  "chennai-fort-st-george": {
+    "file": "File:Fort St. George, Chennai 2.jpg",
+    "title": "Fort St. George, Chennai 2",
+    "author": "L.vivian.richard at English Wikipedia",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_St._George,_Chennai_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chennai-kapaleeshwarar": {
+    "file": "File:Chennai, Arulmigu Kapaleeswarar, templi interni 01.jpg",
+    "title": "Chennai, Arulmigu Kapaleeswarar, templi interni 01",
+    "author": "Sailko",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chennai,_Arulmigu_Kapaleeswarar,_templi_interni_01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chennai-marina": {
+    "file": "File:Marina Beach in Chennai.jpg",
+    "title": "Marina Beach in Chennai",
+    "author": "Dey.sandip",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Beach_in_Chennai.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "chennai-san-thome": {
+    "file": "File:Interior of San Thome Basilica.jpg",
+    "title": "Interior of San Thome Basilica",
+    "author": "Joe Ravi",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_San_Thome_Basilica.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "coimbatore": {
+    "file": "File:The Western ghats of Manchester of South India.jpg",
+    "title": "The Western ghats of Manchester of South India",
+    "author": "Hari dhandapani",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Western_ghats_of_Manchester_of_South_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "coimbatore-adiyogi": {
+    "file": "File:Adiyogi Shiva steel burst 2018.jpg",
+    "title": "Adiyogi Shiva steel burst 2018",
+    "author": "Prabhuthiru57",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adiyogi_Shiva_steel_burst_2018.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "coimbatore-car-museum": {
+    "file": "File:1956 Plymouth Plaza, Gedee Car Museum, Coimbatore, IND (1).jpg",
+    "title": "1956 Plymouth Plaza, Gedee Car Museum, Coimbatore, IND (1)",
+    "author": "SnapMeUp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1956_Plymouth_Plaza,_Gedee_Car_Museum,_Coimbatore,_IND_(1).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "coimbatore-kovai-kutralam": {
+    "file": "File:Siruvani Falls bathing area.jpg",
+    "title": "Siruvani Falls bathing area",
+    "author": "VasuVR",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Siruvani_Falls_bathing_area.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "coimbatore-marudamalai": {
+    "file": "File:Marudamalai lord muruga temple coimbatore tamilnadu - panoramio.jpg",
+    "title": "Marudamalai lord muruga temple coimbatore tamilnadu - panoramio",
+    "author": "rajaraman sundaram",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marudamalai_lord_muruga_temple_coimbatore_tamilnadu_-_panoramio.jpg",
     "width": 1280,
     "height": 800
   },
@@ -26,6 +356,96 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb_in_Delhi-Front_view.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "delhi-humayun": {
+    "file": "File:20191205 Grobowiec Humajuna w Delhi 1055 6794.jpg",
+    "title": "20191205 Grobowiec Humajuna w Delhi 1055 6794",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191205_Grobowiec_Humajuna_w_Delhi_1055_6794.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "delhi-lodhi-garden": {
+    "file": "File:A street at Lodhi Gardens, Delhi.jpg",
+    "title": "A street at Lodhi Gardens, Delhi",
+    "author": "Slyronit",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_street_at_Lodhi_Gardens,_Delhi.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "delhi-qutub-minar": {
+    "file": "File:View of Qutub Minar (1).jpg",
+    "title": "View of Qutub Minar (1)",
+    "author": "Syed Sajidul Islam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Qutub_Minar_(1).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "delhi-red-fort": {
+    "file": "File:20191203 Naubat Khana, Red Fort, Delhi 0456 6348 DxO.jpg",
+    "title": "20191203 Naubat Khana, Red Fort, Delhi 0456 6348 DxO",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191203_Naubat_Khana,_Red_Fort,_Delhi_0456_6348_DxO.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "dharamshala": {
+    "file": "File:Dharamshala Stadium, Himachal Pradesh, India (2017).jpg",
+    "title": "Dharamshala Stadium, Himachal Pradesh, India (2017)",
+    "author": "Aapar singh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dharamshala_Stadium,_Himachal_Pradesh,_India_(2017).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "dharamshala-kangra-fort": {
+    "file": "File:Model of Kangra Fort.jpg",
+    "title": "Model of Kangra Fort",
+    "author": "Brahmavadini",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Model_of_Kangra_Fort.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "dharamshala-norbulingka": {
+    "file": "File:Norbulingka Institute Dharamshala.jpg",
+    "title": "Norbulingka Institute Dharamshala",
+    "author": "Sridhar Rao",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Norbulingka_Institute_Dharamshala.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "dharamshala-stadium": {
+    "file": "File:Dharamshala Cricket Stadium Landscape.jpg",
+    "title": "Dharamshala Cricket Stadium Landscape",
+    "author": "TheSereneRebel",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dharamshala_Cricket_Stadium_Landscape.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "dharamshala-tea-garden": {
+    "file": "File:Tea Gardens Dharamshala.jpg",
+    "title": "Tea Gardens Dharamshala",
+    "author": "UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_Gardens_Dharamshala.jpg",
     "width": 1280,
     "height": 800
   },
@@ -89,46 +509,6 @@
     "width": 1280,
     "height": 800
   },
-  "goa-1": {
-    "file": "File:Baga beach sun set view with aura.jpg",
-    "title": "Baga beach sun set view with aura",
-    "author": "Gayatri Priyadarshini",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Baga_beach_sun_set_view_with_aura.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "goa-2": {
-    "file": "File:Fish Curry Rice Thali (25910628531).jpg",
-    "title": "Fish Curry Rice Thali (25910628531)",
-    "author": "goanfishcurryrice3",
-    "licence": "CC BY-SA 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Fish_Curry_Rice_Thali_(25910628531).jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "goa-3": {
-    "file": "File:Aguada sunset.jpg",
-    "title": "Aguada sunset",
-    "author": "Kako D5600",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Aguada_sunset.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "goa-4": {
-    "file": "File:Streets of Fontainhas, Panaji (02).jpg",
-    "title": "Streets of Fontainhas, Panaji (02)",
-    "author": "iMahesh",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Streets_of_Fontainhas,_Panaji_(02).jpg",
-    "width": 1280,
-    "height": 800
-  },
   "goa-cover": {
     "file": "File:Agonda beach - panoramio.jpg",
     "title": "Agonda beach - panoramio",
@@ -139,87 +519,267 @@
     "width": 1280,
     "height": 800
   },
-  "h-coral-resort1": {
-    "file": "File:-bali resort. Tanning at the beach (6288105043).jpg",
-    "title": "-bali resort. Tanning at the beach (6288105043)",
-    "author": "Jadi from Iran",
+  "gokarna": {
+    "file": "File:PXL 20260103 101009613 People and Beach Om Beach Gokarna, Karnataka 27.jpg",
+    "title": "PXL 20260103 101009613 People and Beach Om Beach Gokarna, Karnataka 27",
+    "author": "Sourabh.biswas003",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PXL_20260103_101009613_People_and_Beach_Om_Beach_Gokarna,_Karnataka_27.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "gokarna-beach-trek": {
+    "file": "File:PXL 20260103 054657562.MP Paradise beach gokarna Paradise Beach Trail, Gokarna, Karnataka 581326 05.jpg",
+    "title": "PXL 20260103 054657562.MP Paradise beach gokarna Paradise Beach Trail, Gokarna, Karnataka 581326 05",
+    "author": "Sourabh.biswas003",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PXL_20260103_054657562.MP_Paradise_beach_gokarna_Paradise_Beach_Trail,_Gokarna,_Karnataka_581326_05.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "gokarna-kudle": {
+    "file": "File:Strawberry Farms, Kudle Beach, Gokarna 03.jpg",
+    "title": "Strawberry Farms, Kudle Beach, Gokarna 03",
+    "author": "Devender Goyal",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Strawberry_Farms,_Kudle_Beach,_Gokarna_03.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "gokarna-mahabaleshwar": {
+    "file": "File:KW23-0759-Gokarna-AdiGokarna-DeityL-BackWall 3D.jpg",
+    "title": "KW23-0759-Gokarna-AdiGokarna-DeityL-BackWall 3D",
+    "author": "VasuVR",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KW23-0759-Gokarna-AdiGokarna-DeityL-BackWall_3D.jpg",
+    "width": 1280,
+    "height": 781
+  },
+  "gokarna-om-beach": {
+    "file": "File:PXL 20260103 101009613 People and Beach Om Beach Gokarna, Karnataka 20.jpg",
+    "title": "PXL 20260103 101009613 People and Beach Om Beach Gokarna, Karnataka 20",
+    "author": "Sourabh.biswas003",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PXL_20260103_101009613_People_and_Beach_Om_Beach_Gokarna,_Karnataka_20.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "gurugram": {
+    "file": "File:Culture Gully, Kingdom of Dreams, Gurgaon 7.jpg",
+    "title": "Culture Gully, Kingdom of Dreams, Gurgaon 7",
+    "author": "Slyronit",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Culture_Gully,_Kingdom_of_Dreams,_Gurgaon_7.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "gurugram-aravalli": {
+    "file": "File:Aravalli BiodivPark Gurgaon DSC9031 we bulbul.JPG",
+    "title": "Aravalli BiodivPark Gurgaon DSC9031 we bulbul",
+    "author": "T. R. Shankar Raman",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aravalli_BiodivPark_Gurgaon_DSC9031_we_bulbul.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "gurugram-damdama": {
+    "file": "File:Haryana Tourism restaurant on Damdama Lake.JPG",
+    "title": "Haryana Tourism restaurant on Damdama Lake",
+    "author": "Ekabhishek",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haryana_Tourism_restaurant_on_Damdama_Lake.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "gurugram-museo-camera": {
+    "file": "File:Museo Camera in Gurugram, Haryana.jpg",
+    "title": "Museo Camera in Gurugram, Haryana",
+    "author": "Kuldeepburjbhalaike",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Camera_in_Gurugram,_Haryana.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "gurugram-sultanpur": {
+    "file": "File:Ferruginous Duck (Aythya nyroca).jpg",
+    "title": "Ferruginous Duck (Aythya nyroca)",
+    "author": "Rodrick rajive lal",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferruginous_Duck_(Aythya_nyroca).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "guwahati": {
+    "file": "File:Bank of Brahmaputra river-Guwahati 2.jpg",
+    "title": "Bank of Brahmaputra river-Guwahati 2",
+    "author": "ThePerfectYellow",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bank_of_Brahmaputra_river-Guwahati_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "guwahati-cruise": {
+    "file": "File:Brahmaputra River bed in Guwahati city 30.jpg",
+    "title": "Brahmaputra River bed in Guwahati city 30",
+    "author": "Pinakpani",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brahmaputra_River_bed_in_Guwahati_city_30.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "guwahati-kamakhya": {
+    "file": "File:Kamakhya Temple, Guwahati.jpg",
+    "title": "Kamakhya Temple, Guwahati",
+    "author": "Kunal Dalui",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple,_Guwahati.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "guwahati-pobitora": {
+    "file": "File:Pobitora Wildlife Sanctuary, Assam.jpg",
+    "title": "Pobitora Wildlife Sanctuary, Assam",
+    "author": "BhuyanBhaskar",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pobitora_Wildlife_Sanctuary,_Assam.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "guwahati-umananda": {
+    "file": "File:Peacock Island or Umananda Island in the Brahmaputra River in Guwahati 14.jpg",
+    "title": "Peacock Island or Umananda Island in the Brahmaputra River in Guwahati 14",
+    "author": "Pinakpani",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peacock_Island_or_Umananda_Island_in_the_Brahmaputra_River_in_Guwahati_14.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "h-candolim-garden1": {
+    "file": "File:Portuguese Colonial Architecture - Panaji - Goa - India - 01.JPG",
+    "title": "Portuguese Colonial Architecture - Panaji - Goa - India - 01",
+    "author": "Adam Jones Adam63",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portuguese_Colonial_Architecture_-_Panaji_-_Goa_-_India_-_01.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "h-candolim-garden2": {
+    "file": "File:The casino looked much better from my hotel room (27794630122).jpg",
+    "title": "The casino looked much better from my hotel room (27794630122)",
+    "author": "shankar s. from Poona (pune), India, India",
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:-bali_resort._Tanning_at_the_beach_(6288105043).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_casino_looked_much_better_from_my_hotel_room_(27794630122).jpg",
     "width": 1280,
-    "height": 770
+    "height": 800
+  },
+  "h-candolim-garden3": {
+    "file": "File:Swimming Pool - Delta Residency,Goa - panoramio.jpg",
+    "title": "Swimming Pool - Delta Residency,Goa - panoramio",
+    "author": "Ali Rizvi",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Swimming_Pool_-_Delta_Residency,Goa_-_panoramio.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "h-casa-homestay1": {
+    "file": "File:Old Vasco da Gama residence in Fontainhas, Panaji.jpg",
+    "title": "Old Vasco da Gama residence in Fontainhas, Panaji",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Vasco_da_Gama_residence_in_Fontainhas,_Panaji.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "h-casa-homestay2": {
+    "file": "File:Bawali Rajbari 6, Heritage Hotel.jpg",
+    "title": "Bawali Rajbari 6, Heritage Hotel",
+    "author": "Rangan Datta Wiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bawali_Rajbari_6,_Heritage_Hotel.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "h-casa-homestay3": {
+    "file": "File:Malampuzha Garden Swimming Pool Board.JPG",
+    "title": "Malampuzha Garden Swimming Pool Board",
+    "author": "Ranjithsiji",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malampuzha_Garden_Swimming_Pool_Board.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "h-coral-resort1": {
+    "file": "File:Cola Beach Bay South Goa Jan19 DSC06186.jpg",
+    "title": "Cola Beach Bay South Goa Jan19 DSC06186",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cola_Beach_Bay_South_Goa_Jan19_DSC06186.jpg",
+    "width": 1280,
+    "height": 800
   },
   "h-coral-resort2": {
-    "file": "File:Beach house (26648024363).jpg",
-    "title": "Beach house (26648024363)",
-    "author": "Matthew Trudeau Photography from Murrells inlet , USA",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Beach_house_(26648024363).jpg",
+    "file": "File:USVI IMG 5201 - Bright modern bedroom with a white vaulted ceiling a colorful zigzag rug and a four-poster bed.jpg",
+    "title": "USVI IMG 5201 - Bright modern bedroom with a white vaulted ceiling a colorful zigzag rug and a four-poster bed",
+    "author": "Category:Government of the United States Virgin Islands",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+    "source": "https://commons.wikimedia.org/wiki/File:USVI_IMG_5201_-_Bright_modern_bedroom_with_a_white_vaulted_ceiling_a_colorful_zigzag_rug_and_a_four-poster_bed.jpg",
     "width": 1280,
     "height": 800
   },
   "h-coral-resort3": {
-    "file": "File:Endless Water (Unsplash).jpg",
-    "title": "Endless Water (Unsplash)",
-    "author": "Alex Bertha alexbertha",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Endless_Water_(Unsplash).jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "h-kayu-homestay1": {
-    "file": "File:Balinese Traditional House.jpg",
-    "title": "Balinese Traditional House",
-    "author": "Michael Gunther",
+    "file": "File:Swimming pool at Sematan Palm Beach Resort.jpg",
+    "title": "Swimming pool at Sematan Palm Beach Resort",
+    "author": "Cerevisae",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Balinese_Traditional_House.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Swimming_pool_at_Sematan_Palm_Beach_Resort.jpg",
     "width": 1280,
     "height": 800
   },
-  "h-kayu-homestay2": {
-    "file": "File:Swimming pool and Makuti-thatched villa in Malindi.jpg",
-    "title": "Swimming pool and Makuti-thatched villa in Malindi",
-    "author": "Lebu Ayiga",
+  "h-sunset-boutique1": {
+    "file": "File:Menezes Braganza House.jpg",
+    "title": "Menezes Braganza House",
+    "author": "SerChevalerie",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Swimming_pool_and_Makuti-thatched_villa_in_Malindi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menezes_Braganza_House.jpg",
     "width": 1280,
-    "height": 800
+    "height": 720
   },
-  "h-kayu-homestay3": {
-    "file": "File:Sigiriya resort5.jpg",
-    "title": "Sigiriya resort5",
-    "author": "Paranikanth02",
+  "h-sunset-boutique2": {
+    "file": "File:Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+    "title": "Canopy bed of Amantaka Suite in Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+    "author": "Basile Morin",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_resort5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
     "width": 1280,
     "height": 800
   },
-  "h-seminyak-garden1": {
-    "file": "File:Downtown Ubud Bali Indonesia - panoramio (26).jpg",
-    "title": "Downtown Ubud Bali Indonesia - panoramio (26)",
-    "author": "Michelle Maria",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Ubud_Bali_Indonesia_-_panoramio_(26).jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "h-seminyak-garden2": {
-    "file": "File:GX-214 - Tropical palms sway beside a serene pool reflecting the bright white villas elegant balcony and expansive glass windows.jpg",
-    "title": "GX-214 - Tropical palms sway beside a serene pool reflecting the bright white villas elegant balcony and expansive glass windows",
-    "author": "Palm Beach Police Department",
-    "licence": "Public domain",
-    "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
-    "source": "https://commons.wikimedia.org/wiki/File:GX-214_-_Tropical_palms_sway_beside_a_serene_pool_reflecting_the_bright_white_villas_elegant_balcony_and_expansive_glass_windows.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "h-seminyak-garden3": {
+  "h-sunset-boutique3": {
     "file": "File:Swimming Pool in a hotel in Tamil Nadu 03.jpg",
     "title": "Swimming Pool in a hotel in Tamil Nadu 03",
     "author": "Kritzolina",
@@ -229,153 +789,53 @@
     "width": 1280,
     "height": 800
   },
-  "h-sunset-boutique1": {
-    "file": "File:Balinese Traditional House Shrines 1452.jpg",
-    "title": "Balinese Traditional House Shrines 1452",
-    "author": "Michael Gunther",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Balinese_Traditional_House_Shrines_1452.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "h-sunset-boutique2": {
-    "file": "File:Modern bedroom design in a stylish hotel room featuring geometric patterns and soft linens.jpg",
-    "title": "Modern bedroom design in a stylish hotel room featuring geometric patterns and soft linens",
-    "author": "Shixart1985",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Modern_bedroom_design_in_a_stylish_hotel_room_featuring_geometric_patterns_and_soft_linens.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "h-sunset-boutique3": {
-    "file": "File:GX-213 - Tropical palms sway beside a serene pool leading to a white villa with a curved staircase under clear blue skies.jpg",
-    "title": "GX-213 - Tropical palms sway beside a serene pool leading to a white villa with a curved staircase under clear blue skies",
-    "author": "Palm Beach Police Department",
-    "licence": "Public domain",
-    "licenceUrl": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
-    "source": "https://commons.wikimedia.org/wiki/File:GX-213_-_Tropical_palms_sway_beside_a_serene_pool_leading_to_a_white_villa_with_a_curved_staircase_under_clear_blue_skies.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-arashiyama": {
-    "file": "File:Bamboo Forest, Arashiyama, Kyoto, Japan.jpg",
-    "title": "Bamboo Forest, Arashiyama, Kyoto, Japan",
-    "author": "Basile Morin",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-fushimi": {
-    "file": "File:Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg",
-    "title": "Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan",
-    "author": "Basile Morin",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-gion": {
-    "file": "File:JP 日本 Japan 京都 Kyoto Higashiyama-ku Gion 花見小路通 Hanamikoji Dori 10am morning June 2026 N13P 21.jpg",
-    "title": "JP 日本 Japan 京都 Kyoto Higashiyama-ku Gion 花見小路通 Hanamikoji Dori 10am morning June 2026 N13P 21",
-    "author": "HAGAT hOMSZE",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_Higashiyama-ku_Gion_%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF%E9%80%9A_Hanamikoji_Dori_10am_morning_June_2026_N13P_21.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-kaiseki": {
-    "file": "File:IMG-2023-12-2-kaisekifuuteishoku.jpg",
-    "title": "IMG-2023-12-2-kaisekifuuteishoku",
-    "author": "Htheword",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:IMG-2023-12-2-kaisekifuuteishoku.jpg",
-    "width": 1280,
-    "height": 721
-  },
-  "j-kinkaku": {
-    "file": "File:Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg",
-    "title": "Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan",
-    "author": "Basile Morin",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
-    "width": 1280,
-    "height": 720
-  },
-  "j-meiji": {
-    "file": "File:Meiji Shrine Minami-tamagaki-torii 2023-01-26.jpg",
-    "title": "Meiji Shrine Minami-tamagaki-torii 2023-01-26",
-    "author": "Asanagi",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Meiji_Shrine_Minami-tamagaki-torii_2023-01-26.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-nishiki": {
-    "file": "File:Tsukemono shop by collinox in Nishiki Ichiba, Kyoto.jpg",
-    "title": "Tsukemono shop by collinox in Nishiki Ichiba, Kyoto",
-    "author": "collinox",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tsukemono_shop_by_collinox_in_Nishiki_Ichiba,_Kyoto.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-ramen": {
-    "file": "File:Tonkotsu ramen in Tokyo.jpg",
-    "title": "Tonkotsu ramen in Tokyo",
-    "author": "Syced",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Tonkotsu_ramen_in_Tokyo.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-senso-ji": {
-    "file": "File:Senso-ji Temple @ Asakusa (13824517393).jpg",
-    "title": "Senso-ji Temple @ Asakusa (13824517393)",
-    "author": "Guilhem Vellut from Annecy, France",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Senso-ji_Temple_@_Asakusa_(13824517393).jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-shibuya": {
-    "file": "File:Tokyo Shibuya Scramble Crossing 2018-10-09.jpg",
-    "title": "Tokyo Shibuya Scramble Crossing 2018-10-09",
-    "author": "Benh LIEU SONG ( Flickr )",
-    "licence": "CC BY-SA 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "j-tsukiji": {
-    "file": "File:Tsukiji Outer Market -06.jpg",
-    "title": "Tsukiji Outer Market -06",
-    "author": "Aimaimyi",
+  "hyderabad": {
+    "file": "File:Minaret of charminar 12032012.jpg",
+    "title": "Minaret of charminar 12032012",
+    "author": "Joydeep",
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Minaret_of_charminar_12032012.jpg",
     "width": 1280,
     "height": 800
   },
-  "j-yanaka": {
-    "file": "File:Yanaka Ginza 2.jpg",
-    "title": "Yanaka Ginza 2",
-    "author": "Christophe95",
+  "hyderabad-charminar": {
+    "file": "File:Charminar-Hyderabad-Monument.jpg",
+    "title": "Charminar-Hyderabad-Monument",
+    "author": "Rashid Jorvee",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Charminar-Hyderabad-Monument.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "hyderabad-chowmahalla": {
+    "file": "File:Chowmahalla Palace 01.jpg",
+    "title": "Chowmahalla Palace 01",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chowmahalla_Palace_01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "hyderabad-golconda": {
+    "file": "File:Golconda Fort and Hyderabad city.jpg",
+    "title": "Golconda Fort and Hyderabad city",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golconda_Fort_and_Hyderabad_city.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "hyderabad-qutb-shahi": {
+    "file": "File:Qutb Shahi Tombs - small tomb.jpg",
+    "title": "Qutb Shahi Tombs - small tomb",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Qutb_Shahi_Tombs_-_small_tomb.jpg",
     "width": 1280,
     "height": 800
   },
@@ -389,15 +849,145 @@
     "width": 1280,
     "height": 800
   },
-  "japan": {
-    "file": "File:Chureito Pagoda and Mount Fuji 2023-03-07.jpg",
-    "title": "Chureito Pagoda and Mount Fuji 2023-03-07",
-    "author": "Stjepko Krehula",
-    "licence": "CC BY 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg",
+  "jaipur-1": {
+    "file": "File:Courtyard city palace, Jaipur.jpg",
+    "title": "Courtyard city palace, Jaipur",
+    "author": "Const.crist",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_city_palace,_Jaipur.jpg",
     "width": 1280,
-    "height": 721
+    "height": 800
+  },
+  "jaipur-2": {
+    "file": "File:Dal Baati 2.jpg",
+    "title": "Dal Baati 2",
+    "author": "Gannu03",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_Baati_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-3": {
+    "file": "File:Amber Fort 10.jpg",
+    "title": "Amber Fort 10",
+    "author": "Slyronit",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber_Fort_10.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-4": {
+    "file": "File:Nahargarh Fort, Jaipur, 20191218 1529 9314.jpg",
+    "title": "Nahargarh Fort, Jaipur, 20191218 1529 9314",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nahargarh_Fort,_Jaipur,_20191218_1529_9314.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-amber-fort": {
+    "file": "File:Amber Fort-Jaipur-India0010.JPG",
+    "title": "Amber Fort-Jaipur-India0010",
+    "author": "Diego Delso",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber_Fort-Jaipur-India0010.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-city-palace": {
+    "file": "File:20191218 Mubarak Mahal, City Palace, Jaipur 0936 9032.jpg",
+    "title": "20191218 Mubarak Mahal, City Palace, Jaipur 0936 9032",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191218_Mubarak_Mahal,_City_Palace,_Jaipur_0936_9032.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-cover": {
+    "file": "File:Hawa Mahal east facade (14-07-2022).jpg",
+    "title": "Hawa Mahal east facade (14-07-2022)",
+    "author": "Chainwit.",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-jantar-mantar": {
+    "file": "File:Doors of Jantar Mantar.jpg",
+    "title": "Doors of Jantar Mantar",
+    "author": "Sudipta Maulik",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doors_of_Jantar_Mantar.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaipur-nahargarh": {
+    "file": "File:20191218 Fort Nahargarh, Jaipur 1514 9294.jpg",
+    "title": "20191218 Fort Nahargarh, Jaipur 1514 9294",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191218_Fort_Nahargarh,_Jaipur_1514_9294.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaisalmer": {
+    "file": "File:Jaisalmer Fort, India.jpg",
+    "title": "Jaisalmer Fort, India",
+    "author": "Clément Bardot",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg",
+    "width": 1280,
+    "height": 748
+  },
+  "jaisalmer-fort": {
+    "file": "File:Toilet Inside Battlement Jaisalmer Fort Dec14 DSC 6258.jpg",
+    "title": "Toilet Inside Battlement Jaisalmer Fort Dec14 DSC 6258",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toilet_Inside_Battlement_Jaisalmer_Fort_Dec14_DSC_6258.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaisalmer-gadisar": {
+    "file": "File:Gadisar Lake, Jaisalamer.jpg",
+    "title": "Gadisar Lake, Jaisalamer",
+    "author": "WikiPanti",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gadisar_Lake,_Jaisalamer.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "jaisalmer-patwon": {
+    "file": "File:Patwon Ki Haveli - 26140771308.jpg",
+    "title": "Patwon Ki Haveli - 26140771308",
+    "author": "Ashwin Kumar",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Patwon_Ki_Haveli_-_26140771308.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jaisalmer-sam-dunes": {
+    "file": "File:Tourist on a camel safari in Jaisalmer.JPG",
+    "title": "Tourist on a camel safari in Jaisalmer",
+    "author": "Rudolph.A.furtado",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Tourist_on_a_camel_safari_in_Jaisalmer.JPG",
+    "width": 1280,
+    "height": 800
   },
   "jodhpur": {
     "file": "File:Mehrangarh Fort 2, Jodhpur, Rajasthan, India.jpg",
@@ -406,6 +996,496 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jodhpur-jaswant-thada": {
+    "file": "File:20191210 Jaswant Thada, Jodhpur 1242 7961.jpg",
+    "title": "20191210 Jaswant Thada, Jodhpur 1242 7961",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191210_Jaswant_Thada,_Jodhpur_1242_7961.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jodhpur-mehrangarh": {
+    "file": "File:20191210 Mehrangarh Fort, Jodhpur 1016 7834.jpg",
+    "title": "20191210 Mehrangarh Fort, Jodhpur 1016 7834",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jodhpur-toorji": {
+    "file": "File:Toorji Ka Jhalra Toorji's Step Well Jodhpur DSCN0671 (1) 11.jpg",
+    "title": "Toorji Ka Jhalra Toorji's Step Well Jodhpur DSCN0671 (1) 11",
+    "author": "Dr. Raju Kasambe",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toorji_Ka_Jhalra_Toorji%27s_Step_Well_Jodhpur_DSCN0671_(1)_11.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "jodhpur-umaid-bhawan": {
+    "file": "File:Umaid Bhawan Palace, Jodhpur.jpg",
+    "title": "Umaid Bhawan Palace, Jodhpur",
+    "author": "Atman06",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan_Palace,_Jodhpur.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kasol": {
+    "file": "File:Parvati valley near Kasol, Kullu district in Himachal 04.jpg",
+    "title": "Parvati valley near Kasol, Kullu district in Himachal 04",
+    "author": "Pinakpani",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parvati_valley_near_Kasol,_Kullu_district_in_Himachal_04.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "kasol-chalal": {
+    "file": "File:Chalal 4.jpg",
+    "title": "Chalal 4",
+    "author": "Stalinjeet Brar",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalal_4.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kasol-kheerganga": {
+    "file": "File:Kheerganga hills.jpg",
+    "title": "Kheerganga hills",
+    "author": "Krishnendu Mazumdar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kheerganga_hills.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kasol-manikaran": {
+    "file": "File:Manikaran.jpg",
+    "title": "Manikaran",
+    "author": "John Hill",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Manikaran.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kasol-tosh": {
+    "file": "File:Parvati Valley from Ratocha Village.jpg",
+    "title": "Parvati Valley from Ratocha Village",
+    "author": "Methemfetamine",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parvati_Valley_from_Ratocha_Village.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kochi": {
+    "file": "File:Kochi chinese fishing-net-20080215-01a.jpg",
+    "title": "Kochi chinese fishing-net-20080215-01a",
+    "author": "Hans A. Rosbach",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kochi_chinese_fishing-net-20080215-01a.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kochi-fishing-nets": {
+    "file": "File:Chinese Fishing Net Raising Birds Sunrise Ashtamudi Kollam Mar22 A7C 01784.jpg",
+    "title": "Chinese Fishing Net Raising Birds Sunrise Ashtamudi Kollam Mar22 A7C 01784",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinese_Fishing_Net_Raising_Birds_Sunrise_Ashtamudi_Kollam_Mar22_A7C_01784.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kochi-jew-town": {
+    "file": "File:Kochi, Paradesi Synagogue, Jew Town, Kerala, India.jpg",
+    "title": "Kochi, Paradesi Synagogue, Jew Town, Kerala, India",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kochi,_Paradesi_Synagogue,_Jew_Town,_Kerala,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kochi-kathakali": {
+    "file": "File:Kathakali performance at Kochi (6841967955).jpg",
+    "title": "Kathakali performance at Kochi (6841967955)",
+    "author": "Aleksandr Zykov from Russia",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathakali_performance_at_Kochi_(6841967955).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kochi-mattancherry": {
+    "file": "File:Mattancherry Palace - Throne Room.jpg",
+    "title": "Mattancherry Palace - Throne Room",
+    "author": "Ingo Mehling",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mattancherry_Palace_-_Throne_Room.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kodaikanal": {
+    "file": "File:Reflection at Kodaikanal Lake.jpg",
+    "title": "Reflection at Kodaikanal Lake",
+    "author": "Navaneethpp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflection_at_Kodaikanal_Lake.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "kodaikanal-bryant-park": {
+    "file": "File:KOD14-4727 Rose Bryant Park Kodaikanal Tamil Nadu.jpg",
+    "title": "KOD14-4727 Rose Bryant Park Kodaikanal Tamil Nadu",
+    "author": "VasuVR",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KOD14-4727_Rose_Bryant_Park_Kodaikanal_Tamil_Nadu.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kodaikanal-coakers": {
+    "file": "File:Coakers Walk - Kodaikanal.jpg",
+    "title": "Coakers Walk - Kodaikanal",
+    "author": "Muralikrishna m",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coakers_Walk_-_Kodaikanal.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "kodaikanal-lake": {
+    "file": "File:Kodaikanal-lake-on-a-misty-day.jpg",
+    "title": "Kodaikanal-lake-on-a-misty-day",
+    "author": "Mohan Babu V",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kodaikanal-lake-on-a-misty-day.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kodaikanal-pillar-rocks": {
+    "file": "File:Pillar Rocks Kodaikanal.jpg",
+    "title": "Pillar Rocks Kodaikanal",
+    "author": "Manimavet",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pillar_Rocks_Kodaikanal.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "kolkata": {
+    "file": "File:Howrah Bridge 02.jpg",
+    "title": "Howrah Bridge 02",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Howrah_Bridge_02.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kolkata-dakshineswar": {
+    "file": "File:Dakshineswar Kali Temple, Dakshineswar, North 24 Parganas district, India.jpg",
+    "title": "Dakshineswar Kali Temple, Dakshineswar, North 24 Parganas district, India",
+    "author": "Ravi Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dakshineswar_Kali_Temple,_Dakshineswar,_North_24_Parganas_district,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kolkata-howrah-bridge": {
+    "file": "File:Howrah Bridge, Foggy.jpg",
+    "title": "Howrah Bridge, Foggy",
+    "author": "Dey.sandip",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Howrah_Bridge,_Foggy.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kolkata-kumartuli": {
+    "file": "File:Palace on Kumartuli Street in Kolkata 04.jpg",
+    "title": "Palace on Kumartuli Street in Kolkata 04",
+    "author": "Indrajit Das",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palace_on_Kumartuli_Street_in_Kolkata_04.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kolkata-victoria": {
+    "file": "File:Victoria Memorial, Kolkata - West facade 02.jpg",
+    "title": "Victoria Memorial, Kolkata - West facade 02",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial,_Kolkata_-_West_facade_02.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kullu": {
+    "file": "File:Beas Valley - Palchan - Kullu 2014-05-10 (edit).jpg",
+    "title": "Beas Valley - Palchan - Kullu 2014-05-10 (edit)",
+    "author": "Original: Biswarup Ganguly Derivative work: UnpetitproleX",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_(edit).jpg",
+    "width": 1280,
+    "height": 794
+  },
+  "kullu-bijli-mahadev": {
+    "file": "File:BijliMahadev.jpg",
+    "title": "BijliMahadev",
+    "author": "Ashish Sharma",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BijliMahadev.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kullu-naggar": {
+    "file": "File:Kullu Valley, Naggar Castle, India.jpg",
+    "title": "Kullu Valley, Naggar Castle, India",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kullu_Valley,_Naggar_Castle,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kullu-rafting": {
+    "file": "File:Tourists Rafting on the Beas River.jpg",
+    "title": "Tourists Rafting on the Beas River",
+    "author": "AthulBiju94",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tourists_Rafting_on_the_Beas_River.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kullu-raghunath": {
+    "file": "File:Shiva shrine.jpg",
+    "title": "Shiva shrine",
+    "author": "Original uploader was John Hill at en.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Shiva_shrine.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kutch": {
+    "file": "File:The great rann of kutch with lot of tourists.jpg",
+    "title": "The great rann of kutch with lot of tourists",
+    "author": "Ranjith Kumar Inbasekaran",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_great_rann_of_kutch_with_lot_of_tourists.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kutch-aina-mahal": {
+    "file": "File:Aina Mahal Bhuj Kutch.jpg",
+    "title": "Aina Mahal Bhuj Kutch",
+    "author": "Sangita Pujara",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aina_Mahal_Bhuj_Kutch.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kutch-bhujodi": {
+    "file": "File:Kutchi Embroidery 3.png",
+    "title": "Kutchi Embroidery 3",
+    "author": "Michel Cecil",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kutchi_Embroidery_3.png",
+    "width": 1280,
+    "height": 720
+  },
+  "kutch-dholavira": {
+    "file": "File:Dholavira gujarat.jpg",
+    "title": "Dholavira gujarat",
+    "author": "Himalyan",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dholavira_gujarat.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "kutch-white-rann": {
+    "file": "File:'WHITE DESERT' at Dhordo in Great Rann of Kutch.JPG",
+    "title": "'WHITE DESERT' at Dhordo in Great Rann of Kutch",
+    "author": "Rudolph.A.furtado",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:%27WHITE_DESERT%27_at_Dhordo_in_Great_Rann_of_Kutch.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "lonavala": {
+    "file": "File:Lonavala, and its environs, Maharashtra, India. 2012. 60.jpg",
+    "title": "Lonavala, and its environs, Maharashtra, India. 2012. 60",
+    "author": "Fredericknoronha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lonavala,_and_its_environs,_Maharashtra,_India._2012._60.jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "lonavala-bhushi-dam": {
+    "file": "File:Bhushi Dam - Lonavala.jpg",
+    "title": "Bhushi Dam - Lonavala",
+    "author": "Vivek Shrivastava",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bhushi_Dam_-_Lonavala.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "lonavala-karla-caves": {
+    "file": "File:KARLA'S CAVES.JPG",
+    "title": "KARLA'S CAVES",
+    "author": "Kalpeshzala59",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KARLA%27S_CAVES.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "lonavala-lohagad": {
+    "file": "File:Lohagad Fort1.JPG",
+    "title": "Lohagad Fort1",
+    "author": "Pmohite",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lohagad_Fort1.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "lonavala-tigers-leap": {
+    "file": "File:Lonavala Valley (51431005844).jpg",
+    "title": "Lonavala Valley (51431005844)",
+    "author": "Dinesh Valke from Thane, India",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lonavala_Valley_(51431005844).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "lucknow": {
+    "file": "File:Imambara inside the Residency-Lucknow-Uttar Pradesh-DSC 0001.jpg",
+    "title": "Imambara inside the Residency-Lucknow-Uttar Pradesh-DSC 0001",
+    "author": "Dey.sandip",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Imambara_inside_the_Residency-Lucknow-Uttar_Pradesh-DSC_0001.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "lucknow-bara-imambara": {
+    "file": "File:Bara Imambara, Lucknow 2.jpg",
+    "title": "Bara Imambara, Lucknow 2",
+    "author": "Slyronit",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bara_Imambara,_Lucknow_2.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "lucknow-chowk": {
+    "file": "File:Chikan embroidery, Lucknow.jpg",
+    "title": "Chikan embroidery, Lucknow",
+    "author": "Joey Berzowska",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chikan_embroidery,_Lucknow.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "lucknow-residency": {
+    "file": "File:Ruins of Residency, Lucknow.jpg",
+    "title": "Ruins of Residency, Lucknow",
+    "author": "ShivaRajvanshi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruins_of_Residency,_Lucknow.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "lucknow-rumi-darwaza": {
+    "file": "File:Rumi Darwaza - DSC2797-01.jpg",
+    "title": "Rumi Darwaza - DSC2797-01",
+    "author": "Rishabhgpt",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rumi_Darwaza_-_DSC2797-01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mahabalipuram": {
+    "file": "File:Mamallapuram, Shore Temple, India.jpg",
+    "title": "Mamallapuram, Shore Temple, India",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mamallapuram,_Shore_Temple,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mahabalipuram-arjunas-penance": {
+    "file": "File:Arjunas-Penance-Descent-of-the-Ganges-Mahabalipuram-1.JPG",
+    "title": "Arjunas-Penance-Descent-of-the-Ganges-Mahabalipuram-1",
+    "author": "Destination8infinity",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arjunas-Penance-Descent-of-the-Ganges-Mahabalipuram-1.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "mahabalipuram-butter-ball": {
+    "file": "File:Butter Ball, Mahabalipuram.jpg",
+    "title": "Butter Ball, Mahabalipuram",
+    "author": "Dey.sandip",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Butter_Ball,_Mahabalipuram.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mahabalipuram-rathas": {
+    "file": "File:Mahabalipuram, Pancha Rathas, Visitors, India.jpg",
+    "title": "Mahabalipuram, Pancha Rathas, Visitors, India",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mahabalipuram,_Pancha_Rathas,_Visitors,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mahabalipuram-shore-temple": {
+    "file": "File:Shore Temple 01.jpg",
+    "title": "Shore Temple 01",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shore_Temple_01.jpg",
     "width": 1280,
     "height": 800
   },
@@ -419,213 +1499,713 @@
     "width": 1280,
     "height": 800
   },
-  "p-batu-bolong": {
-    "file": "File:Canggu beach 2.jpg",
-    "title": "Canggu beach 2",
-    "author": "Mx. Granger",
+  "manali-hadimba": {
+    "file": "File:Hidimba Devi Temple, Dhungri Manali 3.jpg",
+    "title": "Hidimba Devi Temple, Dhungri Manali 3",
+    "author": "Ganesh Mohan T",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple,_Dhungri_Manali_3.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "manali-jogini": {
+    "file": "File:Ktoya, Jogini Falls, Manali 43.jpg",
+    "title": "Ktoya, Jogini Falls, Manali 43",
+    "author": "Ktoya",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ktoya,_Jogini_Falls,_Manali_43.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "manali-old-manali": {
+    "file": "File:Old Manali, Manali, India (Unsplash MSK-2kuYJDE).jpg",
+    "title": "Old Manali, Manali, India (Unsplash MSK-2kuYJDE)",
+    "author": "Igor Ovsyannykov igorovsyannykov",
     "licence": "CC0",
     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Canggu_beach_2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Manali,_Manali,_India_(Unsplash_MSK-2kuYJDE).jpg",
     "width": 1280,
     "height": 800
   },
-  "p-campuhan": {
-    "file": "File:Campuhan ridge walk Ubud Bali 20120827b.jpg",
-    "title": "Campuhan ridge walk Ubud Bali 20120827b",
-    "author": "Tigerente",
+  "manali-solang": {
+    "file": "File:Solang Valley, Manali.jpg",
+    "title": "Solang Valley, Manali",
+    "author": "Vikas Choudhary",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Campuhan_ridge_walk_Ubud_Bali_20120827b.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Solang_Valley,_Manali.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-dps": {
-    "file": "File:Ngurah Rai International Airport International Terminal, 2026, 08.jpg",
-    "title": "Ngurah Rai International Airport International Terminal, 2026, 08",
-    "author": "Chris Olszewski",
+  "mcleodganj": {
+    "file": "File:Dharamsala-McLeod Ganj-36-Residenz des Dalai Lama-Mahnmal-2016-gje.jpg",
+    "title": "Dharamsala-McLeod Ganj-36-Residenz des Dalai Lama-Mahnmal-2016-gje",
+    "author": "Gerd Eichmann",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dharamsala-McLeod_Ganj-36-Residenz_des_Dalai_Lama-Mahnmal-2016-gje.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mcleodganj-bhagsu": {
+    "file": "File:Valley View from Bhagsu - Near McLeod Ganj - Himachal Pradesh - India (26811668835).jpg",
+    "title": "Valley View from Bhagsu - Near McLeod Ganj - Himachal Pradesh - India (26811668835)",
+    "author": "Adam Jones from Kelowna, BC, Canada",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_View_from_Bhagsu_-_Near_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26811668835).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mcleodganj-st-john": {
+    "file": "File:St. John in the Wilderness churchyard, McLeod Ganj, India - September 2014.jpg",
+    "title": "St. John in the Wilderness churchyard, McLeod Ganj, India - September 2014",
+    "author": "Rickard Törnblad",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ngurah_Rai_International_Airport_International_Terminal,_2026,_08.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:St._John_in_the_Wilderness_churchyard,_McLeod_Ganj,_India_-_September_2014.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-jimbaran-bay": {
-    "file": "File:Jimbaran Beach, Bali SF0001.jpg",
-    "title": "Jimbaran Beach, Bali SF0001",
-    "author": "Stefan Fussan",
+  "mcleodganj-triund": {
+    "file": "File:Triund Trek (13) (8534183698).jpg",
+    "title": "Triund Trek (13) (8534183698)",
+    "author": "Travelling Slacker from Bangalore, India",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triund_Trek_(13)_(8534183698).jpg",
+    "width": 1280,
+    "height": 799
+  },
+  "mcleodganj-tsuglagkhang": {
+    "file": "File:Interior of Main Monks' Hall - Tsuglagkhang Complex - McLeod Ganj - Himachal Pradesh - India (26171197073).jpg",
+    "title": "Interior of Main Monks' Hall - Tsuglagkhang Complex - McLeod Ganj - Himachal Pradesh - India (26171197073)",
+    "author": "Adam Jones from Kelowna, BC, Canada",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Main_Monks%27_Hall_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26171197073).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mumbai": {
+    "file": "File:Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background.jpg",
+    "title": "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background",
+    "author": "iMahesh",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jimbaran_Beach,_Bali_SF0001.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg",
     "width": 1280,
-    "height": 640
+    "height": 720
   },
-  "p-kecak": {
-    "file": "File:Kecak fire dance at sunset.jpg",
-    "title": "Kecak fire dance at sunset",
-    "author": "Krisdenna",
+  "mumbai-csmt": {
+    "file": "File:Chhatrapati Shivaji Terminus (Victoria Terminus).jpg",
+    "title": "Chhatrapati Shivaji Terminus (Victoria Terminus)",
+    "author": "Joe Ravi",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chhatrapati_Shivaji_Terminus_(Victoria_Terminus).jpg",
+    "width": 1280,
+    "height": 747
+  },
+  "mumbai-elephanta": {
+    "file": "File:Elephanta - Mahesh Murti.jpg",
+    "title": "Elephanta - Mahesh Murti",
+    "author": "Ingo Mehling",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kecak_fire_dance_at_sunset.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephanta_-_Mahesh_Murti.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-kuta-market": {
-    "file": "File:Bali fruit stall 2.JPG",
-    "title": "Bali fruit stall 2",
-    "author": "Midori",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bali_fruit_stall_2.JPG",
+  "mumbai-gateway": {
+    "file": "File:Gateway Of India.jpg",
+    "title": "Gateway Of India",
+    "author": "Joe Ravi",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gateway_Of_India.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-monkey-forest": {
-    "file": "File:Holy Spring Temple in Ubud Monkey Forest - 2015.02 - panoramio.jpg",
-    "title": "Holy Spring Temple in Ubud Monkey Forest - 2015.02 - panoramio",
-    "author": "rheins",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Holy_Spring_Temple_in_Ubud_Monkey_Forest_-_2015.02_-_panoramio.jpg",
+  "mumbai-marine-drive": {
+    "file": "File:Marine drive Harbour Mumbai (20200).jpg",
+    "title": "Marine drive Harbour Mumbai (20200)",
+    "author": "Manukrishnan80",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marine_drive_Harbour_Mumbai_(20200).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "munnar": {
+    "file": "File:Munnar tea garden Nov-2026 1.jpg",
+    "title": "Munnar tea garden Nov-2026 1",
+    "author": "Joydeep Chakraborty",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar_tea_garden_Nov-2026_1.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "munnar-eravikulam": {
+    "file": "File:Eravikulam National Park-WUS07189.jpg",
+    "title": "Eravikulam National Park-WUS07189",
+    "author": "Rainer Halama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eravikulam_National_Park-WUS07189.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "munnar-mattupetty": {
+    "file": "File:Mattupetty Dam reservoir, Munnar (19).jpg",
+    "title": "Mattupetty Dam reservoir, Munnar (19)",
+    "author": "Shanmugamp7",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mattupetty_Dam_reservoir,_Munnar_(19).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "munnar-tea-museum": {
+    "file": "File:Munnar Tea Museum - Model Tea Factory - 3.jpg",
+    "title": "Munnar Tea Museum - Model Tea Factory - 3",
+    "author": "Ingo Mehling",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar_Tea_Museum_-_Model_Tea_Factory_-_3.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "munnar-top-station": {
+    "file": "File:Munnar-Pothupara Waterfalls-WUS07067.jpg",
+    "title": "Munnar-Pothupara Waterfalls-WUS07067",
+    "author": "Rainer Halama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar-Pothupara_Waterfalls-WUS07067.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mysore": {
+    "file": "File:Mysore Palace Windows.jpg",
+    "title": "Mysore Palace Windows",
+    "author": "Sumit Surai",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Windows.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mysore-brindavan": {
+    "file": "File:Krishna Raja Sagara Dam (7).jpg",
+    "title": "Krishna Raja Sagara Dam (7)",
+    "author": "YVSREDDY",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Krishna_Raja_Sagara_Dam_(7).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mysore-chamundi": {
+    "file": "File:Chamundi Hills (Image 1), Mysore, Karnataka, India.jpg",
+    "title": "Chamundi Hills (Image 1), Mysore, Karnataka, India",
+    "author": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chamundi_Hills_(Image_1),_Mysore,_Karnataka,_India.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "mysore-devaraja": {
+    "file": "File:Mysuru - Devaraja Market Entrance.jpg",
+    "title": "Mysuru - Devaraja Market Entrance",
+    "author": "Ingo Mehling",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysuru_-_Devaraja_Market_Entrance.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "mysore-palace": {
+    "file": "File:Mysore palace gate.jpg",
+    "title": "Mysore palace gate",
+    "author": "This photograph was taken by Rijin S and released under the license stated below. You are free to use it for any purpose",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_palace_gate.jpg",
+    "width": 1280,
+    "height": 741
+  },
+  "navi-mumbai": {
+    "file": "File:Navi Mumbai Maharashtra.jpg",
+    "title": "Navi Mumbai Maharashtra",
+    "author": "This Now",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Navi_Mumbai_Maharashtra.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "navi-mumbai-central-park": {
+    "file": "File:Central Park, Kharghar, Navi Mumbai, India.jpg",
+    "title": "Central Park, Kharghar, Navi Mumbai, India",
+    "author": "Ojha.iiitm",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Central_Park,_Kharghar,_Navi_Mumbai,_India.jpg",
     "width": 1280,
     "height": 721
   },
-  "p-nyang-nyang": {
-    "file": "File:Nyangnyangbeach.jpg",
-    "title": "Nyangnyangbeach",
-    "author": "User:(WT-shared) Burmesedays",
+  "navi-mumbai-flamingos": {
+    "file": "File:Greater flamingo at T S Chanakya, Navi Mumbai (2024) 07.jpg",
+    "title": "Greater flamingo at T S Chanakya, Navi Mumbai (2024) 07",
+    "author": "Rohit Sharma",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nyangnyangbeach.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Greater_flamingo_at_T_S_Chanakya,_Navi_Mumbai_(2024)_07.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-sanur-beach": {
-    "file": "File:Morning in Sanur Beach, Bali.jpg",
-    "title": "Morning in Sanur Beach, Bali",
-    "author": "Danangtrihartanto",
+  "navi-mumbai-pandavkada": {
+    "file": "File:Pandavkada-Watefall3.jpg",
+    "title": "Pandavkada-Watefall3",
+    "author": "Samruddhishetty",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Morning_in_Sanur_Beach,_Bali.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pandavkada-Watefall3.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-seminyak-beach": {
-    "file": "File:Seminyak Beach 02.jpg",
-    "title": "Seminyak Beach 02",
-    "author": "Christophe95",
+  "navi-mumbai-wonders-park": {
+    "file": "File:Moments with a Bluethroat at Navi Mumbai Wetlands.jpg",
+    "title": "Moments with a Bluethroat at Navi Mumbai Wetlands",
+    "author": "Rohit Sharma",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Seminyak_Beach_02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moments_with_a_Bluethroat_at_Navi_Mumbai_Wetlands.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-seminyak-village": {
-    "file": "File:Bali seminyak.jpg",
-    "title": "Bali seminyak",
-    "author": "Jeong seolah",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Bali_seminyak.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "p-sidemen": {
-    "file": "File:SIDEMEN EAST BALI RICE TERRACE.jpg",
-    "title": "SIDEMEN EAST BALI RICE TERRACE",
-    "author": "Adimelali Bali",
+  "noida": {
+    "file": "File:Noida Metro7.jpg",
+    "title": "Noida Metro7",
+    "author": "Rameshng",
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:SIDEMEN_EAST_BALI_RICE_TERRACE.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Noida_Metro7.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-spa": {
-    "file": "File:Mansion Resort and Spa in Bali - 31.jpg",
-    "title": "Mansion Resort and Spa in Bali - 31",
-    "author": "Kate Branch",
+  "noida-botanical": {
+    "file": "File:Nativeplants Botanical Garden (46688).jpg",
+    "title": "Nativeplants Botanical Garden (46688)",
+    "author": "Nativeplants garden",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mansion_Resort_and_Spa_in_Bali_-_31.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nativeplants_Botanical_Garden_(46688).jpg",
     "width": 1280,
-    "height": 800
+    "height": 720
   },
-  "p-tanah-lot": {
-    "file": "File:Tanah Lot, Bali, Indonesia, 20220827 0957 1103.jpg",
-    "title": "Tanah Lot, Bali, Indonesia, 20220827 0957 1103",
-    "author": "Jakub Hałun",
+  "noida-okhla": {
+    "file": "File:Okhla Bird Sanctuary Noida Delhi.jpg",
+    "title": "Okhla Bird Sanctuary Noida Delhi",
+    "author": "Awankanch",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tanah_Lot,_Bali,_Indonesia,_20220827_0957_1103.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Okhla_Bird_Sanctuary_Noida_Delhi.jpg",
+    "width": 1280,
+    "height": 672
+  },
+  "noida-prerna-sthal": {
+    "file": "File:National Dalit Memorial Noida.jpg",
+    "title": "National Dalit Memorial Noida",
+    "author": "Ramesh Lalwani",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Dalit_Memorial_Noida.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-tegallalang": {
-    "file": "File:Rice terraces, Bali.jpg",
-    "title": "Rice terraces, Bali",
+  "noida-worlds-of-wonder": {
+    "file": "File:Veegaland full view.JPG",
+    "title": "Veegaland full view",
+    "author": "RanjithSiji",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Veegaland_full_view.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "ooty": {
+    "file": "File:360 Panorama - Aerial view of Sunrise from Ithalar village, Ooty.jpg",
+    "title": "360 Panorama - Aerial view of Sunrise from Ithalar village, Ooty",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:360_Panorama_-_Aerial_view_of_Sunrise_from_Ithalar_village,_Ooty.jpg",
+    "width": 1280,
+    "height": 640
+  },
+  "ooty-botanical": {
+    "file": "File:Sunken Garden Botanical Garden Ooty Aug26 A7CR 12465.jpg",
+    "title": "Sunken Garden Botanical Garden Ooty Aug26 A7CR 12465",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunken_Garden_Botanical_Garden_Ooty_Aug26_A7CR_12465.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ooty-doddabetta": {
+    "file": "File:Doddabetta viewOf Ooty 1.jpg",
+    "title": "Doddabetta viewOf Ooty 1",
+    "author": "VasuVR",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doddabetta_viewOf_Ooty_1.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ooty-lake": {
+    "file": "File:White horses for ride at Ooty lake boat house-Nilgiris.jpg",
+    "title": "White horses for ride at Ooty lake boat house-Nilgiris",
+    "author": "Irvin calicut",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_horses_for_ride_at_Ooty_lake_boat_house-Nilgiris.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ooty-toy-train": {
+    "file": "File:Rest Stop Along the Nilgiri Mountain Railway (15075010526).jpg",
+    "title": "Rest Stop Along the Nilgiri Mountain Railway (15075010526)",
+    "author": "David Brossard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rest_Stop_Along_the_Nilgiri_Mountain_Railway_(15075010526).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-bom-jesus": {
+    "file": "File:Side Elevation of Basilica of Bom Jesus.jpg",
+    "title": "Side Elevation of Basilica of Bom Jesus",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Side_Elevation_of_Basilica_of_Bom_Jesus.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "p-butterfly-beach": {
+    "file": "File:Butterfly Beach - panoramio.jpg",
+    "title": "Butterfly Beach - panoramio",
+    "author": "Deepak Patil",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Butterfly_Beach_-_panoramio.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-cabo-de-rama": {
+    "file": "File:St. Anthony Church in Cabo de Rama.jpg",
+    "title": "St. Anthony Church in Cabo de Rama",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Anthony_Church_in_Cabo_de_Rama.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-candolim-beach": {
+    "file": "File:Candolim Beach Goa Camotim Vaddo.jpg",
+    "title": "Candolim Beach Goa Camotim Vaddo",
+    "author": "ArBay11",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Candolim_Beach_Goa_Camotim_Vaddo.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-candolim-village": {
+    "file": "File:Candolim Beach in Goa.jpg",
+    "title": "Candolim Beach in Goa",
+    "author": "S1ranand",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Candolim_Beach_in_Goa.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-chapora-fort": {
+    "file": "File:Walls of Fort Chapora 2 26012016.jpg",
+    "title": "Walls of Fort Chapora 2 26012016",
+    "author": "Nikhilb239",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Walls_of_Fort_Chapora_2_26012016.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-chapora-kayak": {
+    "file": "File:Chapora River BNK.JPG",
+    "title": "Chapora River BNK",
+    "author": "Nikhilb239",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chapora_River_BNK.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "p-divar": {
+    "file": "File:Temple Tank (Divar Island).jpg",
+    "title": "Temple Tank (Divar Island)",
+    "author": "NICOLE CUNCOLIM",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_Tank_(Divar_Island).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-goa-spa": {
+    "file": "File:Mélange du Beurre de karité et huiles essentielles dans une boite pour massage 02.jpg",
+    "title": "Mélange du Beurre de karité et huiles essentielles dans une boite pour massage 02",
+    "author": "Adoscam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%A9lange_du_Beurre_de_karit%C3%A9_et_huiles_essentielles_dans_une_boite_pour_massage_02.jpg",
+    "width": 1280,
+    "height": 799
+  },
+  "p-goi": {
+    "file": "File:Dabolim airport terminal expansion plan.jpg",
+    "title": "Dabolim airport terminal expansion plan",
+    "author": "4-RAZOR 01",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dabolim_airport_terminal_expansion_plan.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "p-mandovi-cruise": {
+    "file": "File:Panaji, Goa, India, Fishing boats, Mandovi River.jpg",
+    "title": "Panaji, Goa, India, Fishing boats, Mandovi River",
     "author": "Vyacheslav Argenberg",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panaji,_Goa,_India,_Fishing_boats,_Mandovi_River.jpg",
     "width": 1280,
     "height": 800
   },
-  "p-tirta-empul": {
-    "file": "File:Pura Tirta Empul Bali 20120828b.jpg",
-    "title": "Pura Tirta Empul Bali 20120828b",
-    "author": "Tigerente",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pura_Tirta_Empul_Bali_20120828b.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "p-tukad-cepung": {
-    "file": "File:Tukad Cepung Waterfall (52462237566).jpg",
-    "title": "Tukad Cepung Waterfall (52462237566)",
-    "author": "Bex Walton from London, England",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Tukad_Cepung_Waterfall_(52462237566).jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "p-uluwatu-temple": {
-    "file": "File:Kuta Bali Indonesia Pura-Luhur-Uluwatu-03.jpg",
-    "title": "Kuta Bali Indonesia Pura-Luhur-Uluwatu-03",
-    "author": "CEphoto, Uwe Aranas",
+  "p-mangueshi": {
+    "file": "File:Goa - Shri Mangueshi temple (3).JPG",
+    "title": "Goa - Shri Mangueshi temple (3)",
+    "author": "Vinayaraj",
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Goa_-_Shri_Mangueshi_temple_(3).JPG",
+    "width": 1280,
+    "height": 776
+  },
+  "p-mapusa-market": {
+    "file": "File:Mapusa Market.jpg",
+    "title": "Mapusa Market",
+    "author": "Aaron C",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mapusa_Market.jpg",
     "width": 1280,
     "height": 800
   },
-  "paris": {
-    "file": "File:Eiffel Tower in 2022 05.jpg",
-    "title": "Eiffel Tower in 2022 05",
-    "author": "Maksim Sokolov (maxergon.com)",
+  "p-panjim-market": {
+    "file": "File:Panaji Muncipal Market.jpg",
+    "title": "Panaji Muncipal Market",
+    "author": "Noobshots",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_in_2022_05.jpg",
-    "width": 1280,
-    "height": 798
-  },
-  "pub-bali": {
-    "file": "File:Rice fields, Bedulu near Ubud, Bali, Indonesia, 20220824 1039 0665.jpg",
-    "title": "Rice fields, Bedulu near Ubud, Bali, Indonesia, 20220824 1039 0665",
-    "author": "Jakub Hałun",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rice_fields,_Bedulu_near_Ubud,_Bali,_Indonesia,_20220824_1039_0665.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panaji_Muncipal_Market.jpg",
     "width": 1280,
     "height": 800
   },
-  "pub-bali-budget": {
-    "file": "File:Jerman Beach, Kuta, Bali, Indonesia, 20220825 1329 0831.jpg",
-    "title": "Jerman Beach, Kuta, Bali, Indonesia, 20220825 1329 0831",
-    "author": "Jakub Hałun",
+  "p-se-cathedral": {
+    "file": "File:Perspective of Se Cathedral.jpg",
+    "title": "Perspective of Se Cathedral",
+    "author": "iMahesh",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jerman_Beach,_Kuta,_Bali,_Indonesia,_20220825_1329_0831.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Perspective_of_Se_Cathedral.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "p-sinquerim": {
+    "file": "File:Sinquerim Beach from the fort during Sunset.jpg",
+    "title": "Sinquerim Beach from the fort during Sunset",
+    "author": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinquerim_Beach_from_the_fort_during_Sunset.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "p-spice-farm": {
+    "file": "File:Spice Plantation in Goa.JPG",
+    "title": "Spice Plantation in Goa",
+    "author": "Jennifer Rose Stankowski",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spice_Plantation_in_Goa.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "patna": {
+    "file": "File:Golghar patna Bihar India.jpg",
+    "title": "Golghar patna Bihar India",
+    "author": "Deepak1408",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golghar_patna_Bihar_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "patna-bihar-museum": {
+    "file": "File:Bihar Museum - Patna 01.jpg",
+    "title": "Bihar Museum - Patna 01",
+    "author": "Sumitsurai",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bihar_Museum_-_Patna_01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "patna-golghar": {
+    "file": "File:Golghar, Patna, Bihar.jpg",
+    "title": "Golghar, Patna, Bihar",
+    "author": "Kumartheharshit",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golghar,_Patna,_Bihar.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "patna-harmandir": {
+    "file": "File:Takht Sri Patna Sahib 02.jpg",
+    "title": "Takht Sri Patna Sahib 02",
+    "author": "Shivamsetu",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Takht_Sri_Patna_Sahib_02.jpg",
+    "width": 1280,
+    "height": 718
+  },
+  "patna-nalanda": {
+    "file": "File:Monastery 5 - Nalanda Mahavihara (1).jpg",
+    "title": "Monastery 5 - Nalanda Mahavihara (1)",
+    "author": "Sumitsurai",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monastery_5_-_Nalanda_Mahavihara_(1).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pondicherry": {
+    "file": "File:View of Rock Beach (Puducherry Beach) 3.jpg",
+    "title": "View of Rock Beach (Puducherry Beach) 3",
+    "author": "Contributers2020",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Rock_Beach_(Puducherry_Beach)_3.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pondicherry-auroville": {
+    "file": "File:Matrimandir Auroville Pondicherry.jpg",
+    "title": "Matrimandir Auroville Pondicherry",
+    "author": "Kpsudeep",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matrimandir_Auroville_Pondicherry.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pondicherry-paradise-beach": {
+    "file": "File:Paradise beach in pondicherry.jpg",
+    "title": "Paradise beach in pondicherry",
+    "author": "Ehteshaam Khatri",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paradise_beach_in_pondicherry.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pondicherry-promenade": {
+    "file": "File:Pondicherry, Promenade Beach, Rock Beach, India.jpg",
+    "title": "Pondicherry, Promenade Beach, Rock Beach, India",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pondicherry,_Promenade_Beach,_Rock_Beach,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pondicherry-white-town": {
+    "file": "File:Pondicherry Municipality-1-white town-pondicherry-India.jpg",
+    "title": "Pondicherry Municipality-1-white town-pondicherry-India",
+    "author": "Yercaud-elango",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pondicherry_Municipality-1-white_town-pondicherry-India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "prayagraj": {
+    "file": "File:Boat Pilgrims Triveni Sangam Allahabad Jan24 A7C 08513.jpg",
+    "title": "Boat Pilgrims Triveni Sangam Allahabad Jan24 A7C 08513",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boat_Pilgrims_Triveni_Sangam_Allahabad_Jan24_A7C_08513.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "prayagraj-all-saints": {
+    "file": "File:All Saints Cathedral, Prayagraj, Uttar Pradesh, India (2018)744.jpg",
+    "title": "All Saints Cathedral, Prayagraj, Uttar Pradesh, India (2018)744",
+    "author": "Ar.anujgupta",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:All_Saints_Cathedral,_Prayagraj,_Uttar_Pradesh,_India_(2018)744.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "prayagraj-anand-bhawan": {
+    "file": "File:Front Anand Bhawan Allahabad Dec23 A7C 08485.jpg",
+    "title": "Front Anand Bhawan Allahabad Dec23 A7C 08485",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_Anand_Bhawan_Allahabad_Dec23_A7C_08485.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "prayagraj-khusro-bagh": {
+    "file": "File:Khusro Bagh 21.jpg",
+    "title": "Khusro Bagh 21",
+    "author": "Rangan Datta Wiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khusro_Bagh_21.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "prayagraj-sangam": {
+    "file": "File:Boat Gulls Triveni Sangam Allahabad Jan24 A7C 08525.jpg",
+    "title": "Boat Gulls Triveni Sangam Allahabad Jan24 A7C 08525",
+    "author": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boat_Gulls_Triveni_Sangam_Allahabad_Jan24_A7C_08525.jpg",
     "width": 1280,
     "height": 800
   },
@@ -649,123 +2229,1023 @@
     "width": 1280,
     "height": 719
   },
-  "pub-japan": {
-    "file": "File:Yasaka-dori early morning with street lanterns and the Tower of Yasaka (Hokan-ji Temple), Kyoto, Japan.jpg",
-    "title": "Yasaka-dori early morning with street lanterns and the Tower of Yasaka (Hokan-ji Temple), Kyoto, Japan",
-    "author": "Basile Morin",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "pub-kyoto-3": {
-    "file": "File:Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
-    "title": "Kiyomizu-dera, Kyoto, November 2016 -01",
-    "author": "Martin Falbisoner",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
-    "width": 1280,
-    "height": 788
-  },
-  "pub-tokyo-4": {
-    "file": "File:Sumida river06s3872.jpg",
-    "title": "Sumida river06s3872",
-    "author": "663highland",
-    "licence": "CC BY 2.5",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Sumida_river06s3872.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "pub-ubud-slow": {
-    "file": "File:500px photo (137035547).jpeg",
-    "title": "500px photo (137035547)",
-    "author": "Kim Wong",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(137035547).jpeg",
-    "width": 1280,
-    "height": 800
-  },
-  "r-canggu-cafe": {
-    "file": "File:NOT avocado on toast with fried egg - Black Mocha 2025-08-12.jpg",
-    "title": "NOT avocado on toast with fried egg - Black Mocha 2025-08-12",
-    "author": "Andy Li",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:NOT_avocado_on_toast_with_fried_egg_-_Black_Mocha_2025-08-12.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "r-jimbaran-grill": {
-    "file": "File:Ikan kakap bakar madu.JPG",
-    "title": "Ikan kakap bakar madu",
-    "author": "Midori",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ikan_kakap_bakar_madu.JPG",
-    "width": 1280,
-    "height": 711
-  },
-  "r-kayu-dinner": {
-    "file": "File:Nasi Campur Ayam Bali.jpg",
-    "title": "Nasi Campur Ayam Bali",
-    "author": "Eny Santiati",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Campur_Ayam_Bali.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "r-padi-hijau": {
-    "file": "File:Bebek tutu.jpg",
-    "title": "Bebek tutu",
-    "author": "casey yancey from brooklyn",
+  "pub-kerala": {
+    "file": "File:Kerala backwater scene.jpg",
+    "title": "Kerala backwater scene",
+    "author": "https://www.flickr.com/photos/thursdaynext/",
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Bebek_tutu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kerala_backwater_scene.jpg",
     "width": 1280,
     "height": 800
   },
-  "r-pagi-kitchen": {
-    "file": "File:Green smoothie bowl with berries and seeds.jpg",
-    "title": "Green smoothie bowl with berries and seeds",
-    "author": "Miscellaneous contributor",
+  "pub-mysore-3": {
+    "file": "File:Mysore Palace Gate.jpg",
+    "title": "Mysore Palace Gate",
+    "author": "Arsh2021",
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Green_smoothie_bowl_with_berries_and_seeds.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Gate.jpg",
     "width": 1280,
     "height": 800
   },
-  "r-sanur-warung": {
-    "file": "File:Gurame bakar kecap 2.JPG",
-    "title": "Gurame bakar kecap 2",
-    "author": "Gunawan Kartapranata",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gurame_bakar_kecap_2.JPG",
+  "pub-pondy-slow": {
+    "file": "File:Pondicherry Municipality-2-white town-pondicherry-India.jpg",
+    "title": "Pondicherry Municipality-2-white town-pondicherry-India",
+    "author": "Yercaud-elango",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pondicherry_Municipality-2-white_town-pondicherry-India.jpg",
     "width": 1280,
     "height": 800
   },
-  "r-ubud-vegan": {
-    "file": "File:Gado-gado - Bali 2025-09-25.jpg",
-    "title": "Gado-gado - Bali 2025-09-25",
-    "author": "Andy Li",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Gado-gado_-_Bali_2025-09-25.jpg",
-    "width": 1280,
-    "height": 800
-  },
-  "r-warung-sari": {
-    "file": "File:Nasi campur, Ubud, Indonesia.jpg",
-    "title": "Nasi campur, Ubud, Indonesia",
+  "pub-rajasthan-budget": {
+    "file": "File:Jodhpur, India, Panorama of Jodhpur 3.jpg",
+    "title": "Jodhpur, India, Panorama of Jodhpur 3",
     "author": "Vyacheslav Argenberg",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nasi_campur,_Ubud,_Indonesia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jodhpur,_India,_Panorama_of_Jodhpur_3.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pub-udaipur": {
+    "file": "File:Pichola lake sunset.JPG",
+    "title": "Pichola lake sunset",
+    "author": "Arjuncm3",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pichola_lake_sunset.JPG",
+    "width": 1280,
+    "height": 720
+  },
+  "pub-varanasi-3": {
+    "file": "File:Boats at sunrise Ganges River Varanasi Uttar Pradesh Schwiki.jpg",
+    "title": "Boats at sunrise Ganges River Varanasi Uttar Pradesh Schwiki",
+    "author": "Schwiki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pune": {
+    "file": "File:Skyline of Pune from a hill.jpg",
+    "title": "Skyline of Pune from a hill",
+    "author": "Meghavbafana",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Pune_from_a_hill.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pune-aga-khan": {
+    "file": "File:Pune Palace.jpg",
+    "title": "Pune Palace",
+    "author": "Khushroo Cooper",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pune_Palace.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pune-dagdusheth": {
+    "file": "File:Shikhara of Dagdusheth Halwai Ganapati Temple in Pune.jpg",
+    "title": "Shikhara of Dagdusheth Halwai Ganapati Temple in Pune",
+    "author": "Siddheshnampurkar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shikhara_of_Dagdusheth_Halwai_Ganapati_Temple_in_Pune.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pune-shaniwar-wada": {
+    "file": "File:Fountain near Shaniwar Wada, Pune.jpg",
+    "title": "Fountain near Shaniwar Wada, Pune",
+    "author": "Vis M",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fountain_near_Shaniwar_Wada,_Pune.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "pune-sinhagad": {
+    "file": "File:Sinhagad Fort (55952).jpg",
+    "title": "Sinhagad Fort (55952)",
+    "author": "Suraj Digrase",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sinhagad_Fort_(55952).jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "r-ahmedabad-manek-chowk": {
+    "file": "File:Manek Chowk (Ahmedabad) 01.jpg",
+    "title": "Manek Chowk (Ahmedabad) 01",
+    "author": "Pravega",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Manek_Chowk_(Ahmedabad)_01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-alibaug-konkani": {
+    "file": "File:Malvani thali.JPG",
+    "title": "Malvani thali",
+    "author": "Swapnil wiki2",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malvani_thali.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-anjuna-brunch": {
+    "file": "File:ഉഴുന്നുവടകൾ.JPG",
+    "title": "ഉഴുന്നുവടകൾ",
+    "author": "Sugeesh at ml.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%89%E0%B4%B4%E0%B5%81%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B5%81%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%BE.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-assagao-plant": {
+    "file": "File:Indian vegetarian breakfast plate with idli, sambar, poha, sprout salad, and milk tea in India.jpg",
+    "title": "Indian vegetarian breakfast plate with idli, sambar, poha, sprout salad, and milk tea in India",
+    "author": "Dev Jadiya",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_vegetarian_breakfast_plate_with_idli,_sambar,_poha,_sprout_salad,_and_milk_tea_in_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-bengaluru-dosa": {
+    "file": "File:South Indian ghee roast masala dosa on banana leaves with sambar, chutneys, and filter coffee at Rameshwaram Cafe in Bengaluru Airport, India.jpg",
+    "title": "South Indian ghee roast masala dosa on banana leaves with sambar, chutneys, and filter coffee at Rameshwaram Cafe in Bengaluru Airport, India",
+    "author": "Dev Jadiya",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Indian_ghee_roast_masala_dosa_on_banana_leaves_with_sambar,_chutneys,_and_filter_coffee_at_Rameshwaram_Cafe_in_Bengaluru_Airport,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-bikaner-bhujia": {
+    "file": "File:Shop selling Bikaneri bhujia in Jaipur.jpg",
+    "title": "Shop selling Bikaneri bhujia in Jaipur",
+    "author": "Nagarjun Kandukuru from Bangalore, India",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shop_selling_Bikaneri_bhujia_in_Jaipur.jpg",
+    "width": 1280,
+    "height": 799
+  },
+  "r-candolim-cafe": {
+    "file": "File:Goan Poee.jpg",
+    "title": "Goan Poee",
+    "author": "Karthik Rangappa",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goan_Poee.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-casa-xacuti": {
+    "file": "File:Chicken Xacuti.jpg",
+    "title": "Chicken Xacuti",
+    "author": "Ramakrishna Reddy Yekulla",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Xacuti.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-chandigarh-dhaba": {
+    "file": "File:Chicken makhani.jpg",
+    "title": "Chicken makhani",
+    "author": "stu_spivack",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_makhani.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-chennai-idli": {
+    "file": "File:South Indian Breakast Idli Vada Sambar Chutney.JPG",
+    "title": "South Indian Breakast Idli Vada Sambar Chutney",
+    "author": "Saind147",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-coimbatore-kongu": {
+    "file": "File:Tamil Nadu Non-Vegetarian Meals.png",
+    "title": "Tamil Nadu Non-Vegetarian Meals",
+    "author": "KARTY JazZ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tamil_Nadu_Non-Vegetarian_Meals.png",
+    "width": 1280,
+    "height": 800
+  },
+  "r-delhi-chandni-chowk": {
+    "file": "File:Dal Parantha from Paranthe Wali Gali, Chandni Chowk, India.jpg",
+    "title": "Dal Parantha from Paranthe Wali Gali, Chandni Chowk, India",
+    "author": "Ravi Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_Parantha_from_Paranthe_Wali_Gali,_Chandni_Chowk,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-dharamshala-dham": {
+    "file": "File:Himachali dish \"siduu\".jpg",
+    "title": "Himachali dish \"siduu\"",
+    "author": "Nilesh agnihotri",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Himachali_dish_%22siduu%22.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "r-gokarna-thali": {
+    "file": "File:A Thali, famous South Indian meal served on a banana leaf.jpg",
+    "title": "A Thali, famous South Indian meal served on a banana leaf",
+    "author": "Melanie M",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Thali,_famous_South_Indian_meal_served_on_a_banana_leaf.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-gurugram-cyber-hub": {
+    "file": "File:Butter naan and butter chicken.jpg",
+    "title": "Butter naan and butter chicken",
+    "author": "Radhika41",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Butter_naan_and_butter_chicken.jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "r-guwahati-assamese": {
+    "file": "File:Assamese Fish Thali in Dibrugarh.jpg",
+    "title": "Assamese Fish Thali in Dibrugarh",
+    "author": "Nilotpal Hazarika123",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Assamese_Fish_Thali_in_Dibrugarh.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-hyderabad-biryani": {
+    "file": "File:Chicken Hyderabadi Biryani.JPG",
+    "title": "Chicken Hyderabadi Biryani",
+    "author": "Dheerajk88",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Hyderabadi_Biryani.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-jaipur-dal-baati": {
+    "file": "File:Dal baati churma.jpg",
+    "title": "Dal baati churma",
+    "author": "Reema Jalihal",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_baati_churma.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-jaisalmer-thali": {
+    "file": "File:Rajasthani Cuisine- Jadi Roti.jpg",
+    "title": "Rajasthani Cuisine- Jadi Roti",
+    "author": "Kunalbafna",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajasthani_Cuisine-_Jadi_Roti.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-jodhpur-mirchi-vada": {
+    "file": "File:Chilli chicken pakoda.jpg",
+    "title": "Chilli chicken pakoda",
+    "author": "Pradeepbios",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chilli_chicken_pakoda.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kasol-cafe": {
+    "file": "File:Shakshuka by Calliopejen1.jpg",
+    "title": "Shakshuka by Calliopejen1",
+    "author": "Calliopejen1",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kochi-fish-curry": {
+    "file": "File:Meen curry 2.JPG",
+    "title": "Meen curry 2",
+    "author": "Kalakki at Malayalam Wikipedia",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Meen_curry_2.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kodaikanal-cafe": {
+    "file": "File:South-Indian Breakfast.jpg",
+    "title": "South-Indian Breakfast",
+    "author": "Trigarima",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South-Indian_Breakfast.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kolkata-kathi": {
+    "file": "File:Chicken Kathi Roll (5646735923).jpg",
+    "title": "Chicken Kathi Roll (5646735923)",
+    "author": "Andy Mitchell from Glasgow, UK",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Kathi_Roll_(5646735923).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kullu-trout": {
+    "file": "File:Steckenroth fried trout with almonds.jpg",
+    "title": "Steckenroth fried trout with almonds",
+    "author": "Gerda Arendt",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Steckenroth_fried_trout_with_almonds.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-kutch-dabeli": {
+    "file": "File:Kachchi Dabeli.jpg",
+    "title": "Kachchi Dabeli",
+    "author": "Jatan1992",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kachchi_Dabeli.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-lantern-house": {
+    "file": "File:Goan Prawn Curry Rice (6981331924).jpg",
+    "title": "Goan Prawn Curry Rice (6981331924)",
+    "author": "Joegoaukfishcurry2",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goan_Prawn_Curry_Rice_(6981331924).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-lonavala-chikki": {
+    "file": "File:Lonavala chikki.jpg",
+    "title": "Lonavala chikki",
+    "author": "Yogesh Khandke",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lonavala_chikki.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-lucknow-kebabs": {
+    "file": "File:Tunday Kebabs.jpg",
+    "title": "Tunday Kebabs",
+    "author": "Lillottama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunday_Kebabs.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "r-mahabalipuram-seafood": {
+    "file": "File:South-Indian Masala Fish Fry.jpg",
+    "title": "South-Indian Masala Fish Fry",
+    "author": "Udaykumar236",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South-Indian_Masala_Fish_Fry.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-manali-trout": {
+    "file": "File:140531 Forellen auf dem Grill.jpg",
+    "title": "140531 Forellen auf dem Grill",
+    "author": "Ansgar Koreng",
+    "licence": "CC BY-SA 3.0 de",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:140531_Forellen_auf_dem_Grill.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-mcleodganj-momos": {
+    "file": "File:Steamed momos - Tibetan cuisine.jpg",
+    "title": "Steamed momos - Tibetan cuisine",
+    "author": "Sarkar Sayantan",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steamed_momos_-_Tibetan_cuisine.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-mumbai-juhu": {
+    "file": "File:Pav bhaji.jpg",
+    "title": "Pav bhaji",
+    "author": "Dforest",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pav_bhaji.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-munnar-appam": {
+    "file": "File:Massa Stew with Appam.jpg",
+    "title": "Massa Stew with Appam",
+    "author": "Sudiptorana",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Massa_Stew_with_Appam.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-mysore-dosa": {
+    "file": "File:Mysore masala dosa in Mysuru, July 2013.jpg",
+    "title": "Mysore masala dosa in Mysuru, July 2013",
+    "author": "Sunnya343",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_masala_dosa_in_Mysuru,_July_2013.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-navi-mumbai-koli": {
+    "file": "File:Bombay Duck Fry - Kolkata 2013-10-11 3288.JPG",
+    "title": "Bombay Duck Fry - Kolkata 2013-10-11 3288",
+    "author": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bombay_Duck_Fry_-_Kolkata_2013-10-11_3288.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-noida-atta-market": {
+    "file": "File:Papri Pakori Chat.JPG",
+    "title": "Papri Pakori Chat",
+    "author": "Ravi Talwar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Papri_Pakori_Chat.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "r-ooty-chocolate": {
+    "file": "File:Homemade Chocolates 01.jpg",
+    "title": "Homemade Chocolates 01",
+    "author": "Indrajit Das",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_Chocolates_01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-patna-litti": {
+    "file": "File:Litti Chokha-MB49.jpg",
+    "title": "Litti Chokha-MB49",
+    "author": "Rajeeb Dutta",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Litti_Chokha-MB49.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-pondicherry-creole": {
+    "file": "File:Pondicherry-French Quarter-WUS02277.jpg",
+    "title": "Pondicherry-French Quarter-WUS02277",
+    "author": "Rainer Halama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pondicherry-French_Quarter-WUS02277.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-prayagraj-loknath": {
+    "file": "File:Samosa 13.jpg",
+    "title": "Samosa 13",
+    "author": "Vis M",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samosa_13.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-pune-misal": {
+    "file": "File:Misal Pav Thali.jpg",
+    "title": "Misal Pav Thali",
+    "author": "Harshil Mehta",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Misal_Pav_Thali.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-rameswaram-seafood": {
+    "file": "File:Tamil Nadu Fish Curry.jpg",
+    "title": "Tamil Nadu Fish Curry",
+    "author": "Deviselvam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tamil_Nadu_Fish_Curry.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-ranchi-dhuska": {
+    "file": "File:Dhuska.jpg",
+    "title": "Dhuska",
+    "author": "Parijatpathak30",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhuska.jpg",
+    "width": 1280,
+    "height": 651
+  },
+  "r-riverside-thali": {
+    "file": "File:Goan Special Fish Thali.jpg",
+    "title": "Goan Special Fish Thali",
+    "author": "Sujel Patil",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Goan_Special_Fish_Thali.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-shimla-dham": {
+    "file": "File:Char Dham Namchi Sikkim.jpg",
+    "title": "Char Dham Namchi Sikkim",
+    "author": "Joydeep",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Char_Dham_Namchi_Sikkim.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-sinquerim-shack": {
+    "file": "File:Barbecue Seafood Platter - Sterling Holidays Bardez - North Goa - 20180913 152258.jpg",
+    "title": "Barbecue Seafood Platter - Sterling Holidays Bardez - North Goa - 20180913 152258",
+    "author": "Mohmadsoyab Qureshi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbecue_Seafood_Platter_-_Sterling_Holidays_Bardez_-_North_Goa_-_20180913_152258.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-spice-kitchen": {
+    "file": "File:Fish-curry-rice, Goan-style 02.jpg",
+    "title": "Fish-curry-rice, Goan-style 02",
+    "author": "Fredericknoronha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish-curry-rice,_Goan-style_02.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-surat-locho": {
+    "file": "File:Locho-Surat.jpg",
+    "title": "Locho-Surat",
+    "author": "KartikMistry",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Locho-Surat.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-thanjavur-meals": {
+    "file": "File:South indian meals 24.jpg",
+    "title": "South indian meals 24",
+    "author": "Swathi sri srinivasa raghavan",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:South_indian_meals_24.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-thekkady-sadya": {
+    "file": "File:Onam Sadya (20683).jpg",
+    "title": "Onam Sadya (20683)",
+    "author": "Athulvis",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Onam_Sadya_(20683).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-trichy-tiffin": {
+    "file": "File:Pongal with vadai.jpg",
+    "title": "Pongal with vadai",
+    "author": "Dhivya Bharathi Official",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pongal_with_vadai.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-udaipur-rooftop": {
+    "file": "File:Rajasthani Thali from The Rajdhani Restaurant.jpg",
+    "title": "Rajasthani Thali from The Rajdhani Restaurant",
+    "author": "Dharmadhyaksha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajasthani_Thali_from_The_Rajdhani_Restaurant.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "r-varanasi-kachori": {
+    "file": "File:Kachori Sabji Jalebi with raddish salad and green coriander chutney.jpg",
+    "title": "Kachori Sabji Jalebi with raddish salad and green coriander chutney",
+    "author": "Kavaljeet Singh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kachori_Sabji_Jalebi_with_raddish_salad_and_green_coriander_chutney.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-varkala-seafood": {
+    "file": "File:India - Kerala - 075 - Cochin - Chinese fishing nets (2078513144).jpg",
+    "title": "India - Kerala - 075 - Cochin - Chinese fishing nets (2078513144)",
+    "author": "McKay Savage from London, UK",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:India_-_Kerala_-_075_-_Cochin_-_Chinese_fishing_nets_(2078513144).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "r-yercaud-estate": {
+    "file": "File:Parboiled rice with chicken, peppers, cucurbita, peas and tomato.jpg",
+    "title": "Parboiled rice with chicken, peppers, cucurbita, peas and tomato",
+    "author": "Petar Milošević",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Parboiled_rice_with_chicken,_peppers,_cucurbita,_peas_and_tomato.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "rameswaram": {
+    "file": "File:New Pamban Bridge Rameswaram 2024.jpg",
+    "title": "New Pamban Bridge Rameswaram 2024",
+    "author": "Vijaya nanthini",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Pamban_Bridge_Rameswaram_2024.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "rameswaram-dhanushkodi": {
+    "file": "File:Dhanushkodi 05.jpg",
+    "title": "Dhanushkodi 05",
+    "author": "Athulvis",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhanushkodi_05.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "rameswaram-kalam": {
+    "file": "File:Dhanushkodi buildings.JPG",
+    "title": "Dhanushkodi buildings",
+    "author": "Shubham Gupta",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhanushkodi_buildings.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "rameswaram-pamban": {
+    "file": "File:Pamban Bridge, Rameswaram 1.jpg",
+    "title": "Pamban Bridge, Rameswaram 1",
+    "author": "Athulvis",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pamban_Bridge,_Rameswaram_1.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "rameswaram-temple": {
+    "file": "File:Rameswaram harbour.jpg",
+    "title": "Rameswaram harbour",
+    "author": "Shajinss",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rameswaram_harbour.jpg",
+    "width": 1280,
+    "height": 722
+  },
+  "ranchi": {
+    "file": "File:Hundru Falls, Jharkhand, India.jpg",
+    "title": "Hundru Falls, Jharkhand, India",
+    "author": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ranchi-dassam": {
+    "file": "File:Dassam Falls, Jharkhand, India 02.jpg",
+    "title": "Dassam Falls, Jharkhand, India 02",
+    "author": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_02.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ranchi-hundru": {
+    "file": "File:Hundru Falls, Jharkhand, India 5.jpg",
+    "title": "Hundru Falls, Jharkhand, India 5",
+    "author": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_5.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ranchi-jagannath": {
+    "file": "File:IMGJagannathpur Temple.jpg",
+    "title": "IMGJagannathpur Temple",
+    "author": "Divya Prakash Bhardwaj",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:IMGJagannathpur_Temple.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "ranchi-tagore-hill": {
+    "file": "File:View from Tagore Hill, Ranchi, Jharkhand.jpg",
+    "title": "View from Tagore Hill, Ranchi, Jharkhand",
+    "author": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_Tagore_Hill,_Ranchi,_Jharkhand.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "shimla": {
+    "file": "File:Christ church, Mall road, Shimla (49536857862).jpg",
+    "title": "Christ church, Mall road, Shimla (49536857862)",
+    "author": "lensnmatter",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Christ_church,_Mall_road,_Shimla_(49536857862).jpg",
+    "width": 1280,
+    "height": 696
+  },
+  "shimla-jakhoo": {
+    "file": "File:Jakhoo temple,shimla.jpg",
+    "title": "Jakhoo temple,shimla",
+    "author": "Minaxi choudhary",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jakhoo_temple,shimla.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "shimla-mall-road": {
+    "file": "File:The Ridge- Shimla.jpg",
+    "title": "The Ridge- Shimla",
+    "author": "Laluttam",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Ridge-_Shimla.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "shimla-toy-train": {
+    "file": "File:Train at Summer Hill railway station on the Kalka–Shimla Railway,1.jpg",
+    "title": "Train at Summer Hill railway station on the Kalka–Shimla Railway,1",
+    "author": "Rajani Gairshail",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Train_at_Summer_Hill_railway_station_on_the_Kalka%E2%80%93Shimla_Railway,1.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "shimla-viceregal-lodge": {
+    "file": "File:Rashtrapati Niwas - Shimla - IMG 20160816 145621 HDR-01.jpg",
+    "title": "Rashtrapati Niwas - Shimla - IMG 20160816 145621 HDR-01",
+    "author": "Manisha jahi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rashtrapati_Niwas_-_Shimla_-_IMG_20160816_145621_HDR-01.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "surat": {
+    "file": "File:Tapi River (Surat Thani).jpg",
+    "title": "Tapi River (Surat Thani)",
+    "author": "Christophe95",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tapi_River_(Surat_Thani).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "surat-castle": {
+    "file": "File:Surat Fort (15345082318).jpg",
+    "title": "Surat Fort (15345082318)",
+    "author": "yndesai",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surat_Fort_(15345082318).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "surat-dumas": {
+    "file": "File:Rocks at Dummas Beach Surat 1.jpg",
+    "title": "Rocks at Dummas Beach Surat 1",
+    "author": "ideepakmathur",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rocks_at_Dummas_Beach_Surat_1.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "surat-dutch-garden": {
+    "file": "File:LRM EXPORT 20170723 065330.jpg",
+    "title": "LRM EXPORT 20170723 065330",
+    "author": "Gajera mitul",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LRM_EXPORT_20170723_065330.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "surat-sarthana": {
+    "file": "File:TIGER (3).jpg",
+    "title": "TIGER (3)",
+    "author": "Opiumohit",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TIGER_(3).jpg",
+    "width": 1280,
+    "height": 721
+  },
+  "thanjavur": {
+    "file": "File:Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit).jpg",
+    "title": "Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit)",
+    "author": "Original: Rainer Halama Derivative work: UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thanjavur-brihadeeswarar": {
+    "file": "File:Brihadeeswarar Temple 02.jpg",
+    "title": "Brihadeeswarar Temple 02",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brihadeeswarar_Temple_02.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thanjavur-gangaikonda": {
+    "file": "File:Gangaikonda Cholapuram (2016).jpg",
+    "title": "Gangaikonda Cholapuram (2016)",
+    "author": "Aravindan Ganesan",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gangaikonda_Cholapuram_(2016).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thanjavur-palace": {
+    "file": "File:Royal Palace, Thanjavur, 16th cent and later (4) (37240234760).jpg",
+    "title": "Royal Palace, Thanjavur, 16th cent and later (4) (37240234760)",
+    "author": "Richard Mortel from Riyadh, Saudi Arabia",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Palace,_Thanjavur,_16th_cent_and_later_(4)_(37240234760).jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thanjavur-saraswathi-mahal": {
+    "file": "File:Thanjavur Maratha Palace-Saraswathi Mahal Library-WUS02709.jpg",
+    "title": "Thanjavur Maratha Palace-Saraswathi Mahal Library-WUS02709",
+    "author": "Rainer Halama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thanjavur_Maratha_Palace-Saraswathi_Mahal_Library-WUS02709.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thekkady": {
+    "file": "File:Edapalayam Palace in Thekkady, Periyar Lake in Periyar Tiger Reserve.JPG",
+    "title": "Edapalayam Palace in Thekkady, Periyar Lake in Periyar Tiger Reserve",
+    "author": "Sibyperiyar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Edapalayam_Palace_in_Thekkady,_Periyar_Lake_in_Periyar_Tiger_Reserve.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "thekkady-chellarkovil": {
+    "file": "File:Kannan Devan Hills, Kerala, India - panoramio (5).jpg",
+    "title": "Kannan Devan Hills, Kerala, India - panoramio (5)",
+    "author": "Arun Muralidhar",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kannan_Devan_Hills,_Kerala,_India_-_panoramio_(5).jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "thekkady-kalari": {
+    "file": "File:Kalaripayattu mock combat in rural Kerala.jpg",
+    "title": "Kalaripayattu mock combat in rural Kerala",
+    "author": "Ginu Plathottam",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalaripayattu_mock_combat_in_rural_Kerala.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thekkady-periyar": {
+    "file": "File:Periyar river in cheruthoni.jpg",
+    "title": "Periyar river in cheruthoni",
+    "author": "Ameer Badushah T",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Periyar_river_in_cheruthoni.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "thekkady-spice-garden": {
+    "file": "File:Green Park Spices plantation-WUS07413.jpg",
+    "title": "Green Park Spices plantation-WUS07413",
+    "author": "Rainer Halama",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_Park_Spices_plantation-WUS07413.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "trichy": {
+    "file": "File:Rock Fortress - Tiruchirappalli - India.JPG",
+    "title": "Rock Fortress - Tiruchirappalli - India",
+    "author": "Adam Jones Adam63",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Fortress_-_Tiruchirappalli_-_India.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "trichy-jambukeswarar": {
+    "file": "File:Tiruvanaikaval22.jpg",
+    "title": "Tiruvanaikaval22",
+    "author": "Ssriram mt",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tiruvanaikaval22.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "trichy-kallanai": {
+    "file": "File:Grand Anicut kallanai.JPG",
+    "title": "Grand Anicut kallanai",
+    "author": "Beckamrajeev",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Anicut_kallanai.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "trichy-rock-fort": {
+    "file": "File:Lalitankura temple, Upper cave temple, Rock fort Tiruchirapalli Tamil Nadu Inscriptions 2.jpg",
+    "title": "Lalitankura temple, Upper cave temple, Rock fort Tiruchirapalli Tamil Nadu Inscriptions 2",
+    "author": "Ms Sarah Welch",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lalitankura_temple,_Upper_cave_temple,_Rock_fort_Tiruchirapalli_Tamil_Nadu_Inscriptions_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "trichy-srirangam": {
+    "file": "File:Trichy, Sri Ranganathaswamy Temple (6993763451).jpg",
+    "title": "Trichy, Sri Ranganathaswamy Temple (6993763451)",
+    "author": "Arian Zwegers",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trichy,_Sri_Ranganathaswamy_Temple_(6993763451).jpg",
     "width": 1280,
     "height": 800
   },
@@ -776,6 +3256,196 @@
     "licence": "CC BY 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:City_Palace_Udaipur_Rajasthan_India.JPG",
+    "width": 1280,
+    "height": 800
+  },
+  "udaipur-bagore": {
+    "file": "File:Gangaur Ghat 2.jpg",
+    "title": "Gangaur Ghat 2",
+    "author": "Akbarzoda",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gangaur_Ghat_2.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "udaipur-city-palace": {
+    "file": "File:20191207 City Palace, Udaipur 1701 7325.jpg",
+    "title": "20191207 City Palace, Udaipur 1701 7325",
+    "author": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg",
+    "width": 1280,
+    "height": 728
+  },
+  "udaipur-pichola-boat": {
+    "file": "File:Udaipur, India, Boat ride on Lake Pichola.jpg",
+    "title": "Udaipur, India, Boat ride on Lake Pichola",
+    "author": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Boat_ride_on_Lake_Pichola.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "udaipur-sajjangarh": {
+    "file": "File:Monsoon palace udaipur.jpg",
+    "title": "Monsoon palace udaipur",
+    "author": "Imatoz",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Monsoon_palace_udaipur.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varanasi": {
+    "file": "File:Varanasi Munshi Ghat3.jpg",
+    "title": "Varanasi Munshi Ghat3",
+    "author": "Marcin Białek",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varanasi_Munshi_Ghat3.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varanasi-boat": {
+    "file": "File:Sunrise boat ride on the Ganges, Varanasi.jpg",
+    "title": "Sunrise boat ride on the Ganges, Varanasi",
+    "author": "https://www.flickr.com/photos/hyougushi/",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_boat_ride_on_the_Ganges,_Varanasi.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varanasi-dashashwamedh": {
+    "file": "File:Ganga Aarti in evening at Dashashwamedh ghat, Varanasi.jpg",
+    "title": "Ganga Aarti in evening at Dashashwamedh ghat, Varanasi",
+    "author": "Sujay25",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_evening_at_Dashashwamedh_ghat,_Varanasi.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varanasi-kashi-vishwanath": {
+    "file": "File:Shri Kashi Vishwanath Temple 7.jpg",
+    "title": "Shri Kashi Vishwanath Temple 7",
+    "author": "Gannu03",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shri_Kashi_Vishwanath_Temple_7.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varanasi-sarnath": {
+    "file": "File:Sarnath-Varanasi 03.jpg",
+    "title": "Sarnath-Varanasi 03",
+    "author": "Sudiptorana",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarnath-Varanasi_03.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varkala": {
+    "file": "File:Varkala Beach cliff.jpg",
+    "title": "Varkala Beach cliff",
+    "author": "Shajinss",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varkala_Beach_cliff.jpg",
+    "width": 1280,
+    "height": 722
+  },
+  "varkala-cliff": {
+    "file": "File:Varkala Cliff by KS.jpg",
+    "title": "Varkala Cliff by KS",
+    "author": "Krissubh",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varkala_Cliff_by_KS.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "varkala-janardhana": {
+    "file": "File:Janardhana swamy temple.jpg",
+    "title": "Janardhana swamy temple",
+    "author": "Dev",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Janardhana_swamy_temple.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "varkala-kappil": {
+    "file": "File:Kappil Beach, June 2022 02.jpg",
+    "title": "Kappil Beach, June 2022 02",
+    "author": "Noon Plastic",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kappil_Beach,_June_2022_02.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "varkala-papanasam": {
+    "file": "File:Papanasam beach, Varkala.jpg",
+    "title": "Papanasam beach, Varkala",
+    "author": "Shantham11",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Papanasam_beach,_Varkala.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "yercaud": {
+    "file": "File:Yercaud Hills at Salem in Tamilnadu.jpg",
+    "title": "Yercaud Hills at Salem in Tamilnadu",
+    "author": "Cutestkoalafromindia",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yercaud_Hills_at_Salem_in_Tamilnadu.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "yercaud-kiliyur": {
+    "file": "File:Kiliyur falls-1-kiliyur-yercaud-salem-India.jpg",
+    "title": "Kiliyur falls-1-kiliyur-yercaud-salem-India",
+    "author": "Yercaud-elango",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiliyur_falls-1-kiliyur-yercaud-salem-India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "yercaud-ladys-seat": {
+    "file": "File:Telescope-2-ladys seat-yercaud-salem-India.jpg",
+    "title": "Telescope-2-ladys seat-yercaud-salem-India",
+    "author": "Yercaud-elango",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Telescope-2-ladys_seat-yercaud-salem-India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "yercaud-lake": {
+    "file": "File:Coracle-2-yercaud lake-yercaud-salem-India.jpg",
+    "title": "Coracle-2-yercaud lake-yercaud-salem-India",
+    "author": "Yercaud-elango",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coracle-2-yercaud_lake-yercaud-salem-India.jpg",
+    "width": 1280,
+    "height": 800
+  },
+  "yercaud-shevaroy": {
+    "file": "File:SHEVAROY TEMPLE, Yercaud, Salem - panoramio (5).jpg",
+    "title": "SHEVAROY TEMPLE, Yercaud, Salem - panoramio (5)",
+    "author": "RAJUKHAN SR RAJESH",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SHEVAROY_TEMPLE,_Yercaud,_Salem_-_panoramio_(5).jpg",
     "width": 1280,
     "height": 800
   }

@@ -41,9 +41,9 @@ describe('scheduleWarnings', () => {
 })
 
 describe('demo data', () => {
-  it('the seeded Bali trip has realistic timing: no warnings out of the box', () => {
+  it('the seeded Goa trip has realistic timing: no warnings out of the box', () => {
     const s = buildSeed()
-    for (const day of s.days.filter((d) => d.tripId === 'trip-bali')) {
+    for (const day of s.days.filter((d) => d.tripId === 'trip-goa')) {
       const items = s.items.filter((i) => i.dayId === day.id).sort((a, b) => a.position - b.position)
       expect(scheduleWarnings(items), `Day ${day.dayNumber}`).toEqual([])
     }

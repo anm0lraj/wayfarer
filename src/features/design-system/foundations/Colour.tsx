@@ -41,7 +41,7 @@ function Usage({ theme }: { theme: Theme }) {
         <div className="flex flex-wrap gap-2"><Button>Plan a trip</Button><Button variant="secondary">Add hotel</Button><a href="#colour-usage-h" className="self-center font-semibold text-primary underline-offset-2 hover:underline">A link</a></div>
         <div className="rounded-lg border border-live-border bg-live p-4">
           <Badge tone="accent"><span aria-hidden className="size-2 rounded-full bg-accent" />Happening now</Badge>
-          <p className="mt-2 font-semibold">Uluwatu Temple</p>
+          <p className="mt-2 font-semibold">Basilica of Bom Jesus</p>
           <p className="text-sm text-fg-muted">Until 11:30 · 20 min away</p>
         </div>
         <div className="flex flex-wrap gap-2"><Badge tone="primary">Info</Badge><Badge tone="success">Ready</Badge><Badge tone="warning">Saved to trip — not booked</Badge><Badge tone="error">Failed</Badge><Badge>Draft</Badge></div>

@@ -22,11 +22,9 @@ describe('road distance', () => {
 describe('fare tables', () => {
   it('prefers the destination, then the country, then the generic table', () => {
     expect(fareTableFor('goa').scope).toBe('destination')
-    expect(fareTableFor('bali')).toMatchObject({ scope: 'destination', table: { currency: 'IDR' } })
+    expect(fareTableFor('manali')).toMatchObject({ scope: 'destination', table: { currency: 'INR' } })
     expect(fareTableFor('mumbai')).toMatchObject({ scope: 'country', table: { currency: 'INR' } })
-    expect(fareTableFor('surabaya')).toMatchObject({ scope: 'country', table: { currency: 'IDR' } })
-    expect(fareTableFor('japan')).toMatchObject({ scope: 'destination', table: { currency: 'JPY' } })
-    expect(fareTableFor('paris')).toMatchObject({ scope: 'destination', table: { currency: 'EUR' } })
+    expect(fareTableFor('kochi')).toMatchObject({ scope: 'country', table: { currency: 'INR' } })
     expect(fareTableFor('lisbon')).toMatchObject({ scope: 'generic', table: { currency: 'USD' } })
     expect(fareTableFor(undefined).scope).toBe('generic')
   })
@@ -63,12 +61,11 @@ describe('localOptions', () => {
   })
 
   it('converts other currencies to INR', () => {
-    const bali = centre('bali')
-    const cab = localOptions(bali, north(bali, 10), 'bali').options.find((o) => o.mode === 'cab')!
-    // 13 km: 15,000 + 7,000 × 13 = 106,000 IDR ≈ ₹560.
+    // A place with no table of its own or country uses the generic USD table: 13 km = 3 + 1 × 13 = $16 ≈ ₹1,410.
+    const cab = localOptions(a, north(a, 10), 'atlantis').options.find((o) => o.mode === 'cab')!
     expect(cab.fare.typical.currency).toBe('INR')
-    expect(cab.fare.typical.amount).toBeGreaterThan(400)
-    expect(cab.fare.typical.amount).toBeLessThan(700)
+    expect(cab.fare.typical.amount).toBeGreaterThan(1200)
+    expect(cab.fare.typical.amount).toBeLessThan(1600)
   })
 
   it('estimates time from the distance, slower in town than on the road', () => {
@@ -90,14 +87,14 @@ describe('localOptions', () => {
     expect(modes(localOptions(a, north(a, 100), 'jaipur'))).toEqual(['cab'])
   })
 
-  it('has metro only in Delhi, Mumbai, Japan and Paris', () => {
-    for (const id of ['delhi', 'mumbai', 'japan', 'paris']) expect(modes(localOptions(centre(id), north(centre(id), 5), id)), id).toContain('metro')
-    for (const id of ['jaipur', 'udaipur', 'jodhpur', 'goa', 'manali', 'bali']) expect(modes(localOptions(centre(id), north(centre(id), 5), id)), id).not.toContain('metro')
+  it('has metro only in cities that have one', () => {
+    for (const id of ['delhi', 'mumbai', 'bengaluru', 'kochi']) expect(modes(localOptions(centre(id), north(centre(id), 5), id)), id).toContain('metro')
+    for (const id of ['udaipur', 'jodhpur', 'goa', 'manali', 'varanasi']) expect(modes(localOptions(centre(id), north(centre(id), 5), id)), id).not.toContain('metro')
   })
 
   it('leaves out modes a place does not have', () => {
     expect(modes(localOptions(centre('goa'), north(centre('goa'), 5), 'goa'))).not.toContain('auto')
-    expect(modes(localOptions(centre('paris'), north(centre('paris'), 5), 'paris'))).not.toContain('scooter')
+    expect(modes(localOptions(centre('manali'), north(centre('manali'), 5), 'manali'))).not.toContain('ride_hailing')
   })
 
   it('says too far beyond 350 km by road, with no options', () => {

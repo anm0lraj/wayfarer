@@ -3,7 +3,7 @@ import { zonedIso } from '@/lib/dates'
 import { activeFilterCount, nightsBetween, parseHotelSearch, serializeHotelSearch, stayTotal, validStay } from './filters'
 import { flightDefaults } from './flights'
 
-const trip = { startDate: '2026-10-12', endDate: '2026-10-16', travellers: { group: 'couple' as const, count: 2 }, destinationIds: ['bali'] }
+const trip = { startDate: '2026-10-12', endDate: '2026-10-16', travellers: { group: 'couple' as const, count: 2 }, destinationIds: ['goa'] }
 
 describe('hotel search URL', () => {
   it('falls back to the trip dates and party size', () => {
@@ -34,8 +34,8 @@ describe('hotel search URL', () => {
 
 describe('flight defaults', () => {
   it('searches outbound on day 1 and return on the last day', () => {
-    expect(flightDefaults(trip, 'outbound')).toEqual({ from: 'BOM', to: 'DPS', date: '2026-10-12' })
-    expect(flightDefaults(trip, 'return')).toEqual({ from: 'DPS', to: 'BOM', date: '2026-10-16' })
+    expect(flightDefaults(trip, 'outbound')).toEqual({ from: 'BOM', to: 'GOI', date: '2026-10-12' })
+    expect(flightDefaults(trip, 'return')).toEqual({ from: 'GOI', to: 'BOM', date: '2026-10-16' })
   })
 })
 

@@ -29,15 +29,15 @@ const TOKEN_A = 'a'.repeat(40)
 const TOKEN_B = 'b'.repeat(40)
 const device = (token: string, tz = 'Asia/Kolkata') => ({ token, tz, platform: 'web', updatedAt: '2026-10-01T00:00:00.000Z' })
 
-/** A Bali trip (Makassar time) 12–16 Oct, owned by `owner`, with an activity on day 2 at 10:00. */
+/** A Goa trip (Makassar time) 12–16 Oct, owned by `owner`, with an activity on day 2 at 10:00. */
 async function seedTrip(owner: string, over: Record<string, Plain> = {}) {
-  await put('trips/t1', { ownerId: owner, title: '5 Days in Bali', destinationIds: ['bali'], startDate: '2026-10-12', endDate: '2026-10-16', timezone: 'Asia/Makassar', state: 'ready', members: { [owner]: 'owner' }, ...over })
+  await put('trips/t1', { ownerId: owner, title: '5 Days in Goa', destinationIds: ['goa'], startDate: '2026-10-12', endDate: '2026-10-16', timezone: 'Asia/Kolkata', state: 'ready', members: { [owner]: 'owner' }, ...over })
   await put('trips/t1/days/d2', { tripId: 't1', dayNumber: 2, date: '2026-10-13' })
   await put('trips/t1/items/i1', { tripId: 't1', dayId: 'd2', startTime: '10:00', durationMin: 60, title: 'Temple visit', status: 'upcoming', position: 1 })
 }
 
 const at = (iso: string) => new Date(iso)
-const SEVEN_DAYS_OUT = at('2026-10-05T04:30:00Z') // 10:00 in India, 12:30 in Bali, a week before the trip
+const SEVEN_DAYS_OUT = at('2026-10-05T04:30:00Z') // 10:00 in India, 12:30 in Goa, a week before the trip
 const MIDNIGHT_IN_INDIA = at('2026-10-04T21:30:00Z') // 03:00 in India
 
 beforeAll(async () => {
@@ -79,7 +79,7 @@ describe('the push sweep', () => {
     const first = await runSweep(SEVEN_DAYS_OUT)
     expect(first).toMatchObject({ people: 1, trips: 1, sent: 1, failures: 0 })
     expect(sent.map((m) => m.token).sort()).toEqual([TOKEN_A, TOKEN_B])
-    expect(sent[0]!.data).toEqual({ title: 'Your Bali trip starts in 7 days.', body: 'Time to check your documents, bookings and packing.', link: '/trips/t1/checklist', tag: 'countdown:t1:7' })
+    expect(sent[0]!.data).toEqual({ title: 'Your Goa trip starts in 7 days.', body: 'Time to check your documents, bookings and packing.', link: '/trips/t1/checklist', tag: 'countdown:t1:7' })
 
     sent = []
     expect(await runSweep(new Date(SEVEN_DAYS_OUT.getTime() + 10 * 60_000))).toMatchObject({ sent: 0 })
@@ -113,7 +113,7 @@ describe('the push sweep', () => {
   it('does send “your next activity starts soon” at any hour', async () => {
     await seedTrip('amy-uid')
     await put('users/amy-uid/devices/d1', device(TOKEN_A))
-    // 09:40 in Bali on day 2 is 07:10 in India, and 20 minutes before the temple visit
+    // 09:40 in Goa on day 2 is 07:10 in India, and 20 minutes before the temple visit
     expect(await runSweep(at('2026-10-13T01:40:00Z'))).toMatchObject({ sent: 1 })
     expect(sent[0]!.data).toMatchObject({ title: 'Your next activity starts in 20 minutes.', body: 'Temple visit', link: '/trips/t1/live' })
   })

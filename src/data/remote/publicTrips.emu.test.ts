@@ -64,7 +64,7 @@ const jpeg = () => new Blob([new Uint8Array(40).fill(9)], { type: 'image/jpeg' }
 /** The owner has a trip with one uploaded photo, published as `visibility`. Returns the page. */
 async function ownerPublishes(visibility: 'public' | 'link' = 'public'): Promise<PublicTrip> {
   await onDevice('owner')
-  const trip = await tripRepo.create({ title: 'Bali Escape', destinationIds: ['bali'], startDate: '2026-12-01', endDate: '2026-12-03', timezone: 'Asia/Makassar', travellers: { group: 'solo', count: 1 }, budget: { tier: 'comfort', total: { amount: 50000, currency: 'INR' } }, interests: [], planningStyle: 'manual' })
+  const trip = await tripRepo.create({ title: 'Goa Escape', destinationIds: ['goa'], startDate: '2026-12-01', endDate: '2026-12-03', timezone: 'Asia/Kolkata', travellers: { group: 'solo', count: 1 }, budget: { tier: 'comfort', total: { amount: 50000, currency: 'INR' } }, interests: [], planningStyle: 'manual' })
   const { key } = await firestoreMediaService.upload(jpeg(), { path: `trips/${trip.id}/memories` })
   await memoryRepo.add({ tripId: trip.id, kind: 'photo', caption: 'Sunrise', mediaKey: key, capturedAt: '2026-12-01T06:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
   const page = await publicTripRepo.publish(trip.id, { description: 'A relaxed few days by the sea.', visibility })
@@ -77,11 +77,11 @@ describe('publishing', () => {
   it('stores the page, its short link and its photos, readable by someone who is not signed in', async () => {
     const page = await ownerPublishes()
     expect(page.snapshot.memories[0]!.mediaUrl).toBe(`public/${page.id}/${page.snapshot.memories[0]!.id}`)
-    expect(await pub(page.id)).toMatchObject({ title: 'Bali Escape', visibility: 'public', likeCount: 0, saveCount: 0 })
+    expect(await pub(page.id)).toMatchObject({ title: 'Goa Escape', visibility: 'public', likeCount: 0, saveCount: 0 })
 
     current.db = people.nobody.fs
     expect((await getPublicTripBySlug(page.slug))?.id).toBe(page.id)
-    expect((await getPublicTrip(page.id))?.title).toBe('Bali Escape')
+    expect((await getPublicTrip(page.id))?.title).toBe('Goa Escape')
     const photo = await firestoreMediaService.getUrl(page.snapshot.memories[0]!.mediaUrl)
     expect(photo?.startsWith('blob:')).toBe(true)
   })
@@ -155,7 +155,7 @@ describe('likes and saves', () => {
     await sync()
 
     await onDevice('owner')
-    const trip = await tripRepo.create({ title: 'Bali Escape', destinationIds: ['bali'], startDate: '2026-12-01', endDate: '2026-12-03', timezone: 'Asia/Makassar', travellers: { group: 'solo', count: 1 }, budget: { tier: 'comfort' }, interests: [], planningStyle: 'manual' })
+    const trip = await tripRepo.create({ title: 'Goa Escape', destinationIds: ['goa'], startDate: '2026-12-01', endDate: '2026-12-03', timezone: 'Asia/Kolkata', travellers: { group: 'solo', count: 1 }, budget: { tier: 'comfort' }, interests: [], planningStyle: 'manual' })
     await publicTripRepo.publish(trip.id, { description: 'First version of the page.', visibility: 'public' })
     await publicTripRepo.publish(trip.id, { description: 'Second version of the page.', visibility: 'public' })
     await sync()
@@ -201,14 +201,14 @@ describe('what readers accept from a published page', () => {
     current.db = people.nobody.fs
     vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     const page = await listPublicPage(null, 10)
-    expect(page.items.map((t) => t.title)).toEqual(['Bali Escape'])
+    expect(page.items.map((t) => t.title)).toEqual(['Goa Escape'])
   })
 })
 
 describe('the Explore feed', () => {
   const entry = (n: number, over: Record<string, unknown> = {}) => ({
     id: `p${n}`, slug: `trip-${n}`, ownerId: people.owner.uid, ownerName: n % 2 ? 'Ana' : 'Raj', visibility: 'public', title: `Trip ${n}`, description: n % 2 ? 'Beaches and food' : 'Mountains and trains',
-    coverImage: '', destinationIds: [n % 2 ? 'bali' : 'manali'], durationDays: 3, budgetRange: [{ amount: 0, currency: 'INR' }, { amount: 0, currency: 'INR' }], travelStyle: 'Budget', tips: [], snapshot: { days: [], items: [], places: [], memories: [] },
+    coverImage: '', destinationIds: [n % 2 ? 'goa' : 'manali'], durationDays: 3, budgetRange: [{ amount: 0, currency: 'INR' }, { amount: 0, currency: 'INR' }], travelStyle: 'Budget', tips: [], snapshot: { days: [], items: [], places: [], memories: [] },
     likeCount: 0, saveCount: 0, publishedAt: `2026-10-0${n}T00:00:00.000Z`, ...over,
   })
 
@@ -241,7 +241,7 @@ describe('the Explore feed', () => {
   })
 
   it('knows which destinations have listings, and fetches saved trips by id', async () => {
-    expect((await listPublicDestinationIds()).sort()).toEqual(['bali', 'manali'])
+    expect((await listPublicDestinationIds()).sort()).toEqual(['goa', 'manali'])
     expect((await getPublicTrips(['p1', 'p3', 'gone'])).map((t) => t.id)).toEqual(['p1', 'p3'])
   })
 })

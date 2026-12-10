@@ -8,7 +8,7 @@ configure({ asyncUtilTimeout: 6000 })
 import { useToastStore } from '@/components/feedback/toast'
 import { routeState } from '@/app/layouts/routeState'
 
-// Pin the clock to before the seeded Bali trip (12-17 Oct 2026) so date-dependent tests don't change with the real
+// Pin the clock to before the seeded Goa trip (12-17 Oct 2026) so date-dependent tests don't change with the real
 // date. Only `Date` is faked and it keeps advancing; timers stay real. Vitest ignores a second `useFakeTimers` while
 // one is installed, so a test that fakes timers itself must call `vi.useRealTimers()` first (and the pin is reset
 // before the next test).

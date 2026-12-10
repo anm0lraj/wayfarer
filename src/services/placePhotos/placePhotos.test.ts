@@ -19,22 +19,22 @@ afterEach(() => vi.unstubAllGlobals())
 
 describe('mock place photos', () => {
   it('give a known place its catalogue photo with a Commons credit, and nothing for anything else', async () => {
-    const found = await mockPlacePhotos.search({ name: 'Tegallalang Rice Terrace', area: 'Bali' })
-    expect(placePhotoSchema.parse(found)).toMatchObject({ url: '/photos/p-tegallalang-1280.webp', credit: { provider: 'Wikimedia Commons', providerUrl: 'https://commons.wikimedia.org/' } })
+    const found = await mockPlacePhotos.search({ name: 'Fontainhas Latin Quarter', area: 'Goa' })
+    expect(placePhotoSchema.parse(found)).toMatchObject({ url: '/photos/g-fontainhas-1280.webp', credit: { provider: 'Wikimedia Commons', providerUrl: 'https://commons.wikimedia.org/' } })
     expect(found!.credit.photoUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
-    expect(await mockPlacePhotos.search({ name: 'Revolver Espresso', area: 'Bali' })).toBeNull()
+    expect(await mockPlacePhotos.search({ name: 'Corner Tea Stall', area: 'Goa' })).toBeNull()
   })
 
   it('match whole words only, and ignore accents and case', () => {
-    expect(mockPhotoId({ name: 'Sensō-ji Temple' })).toBe('j-senso-ji')
-    expect(mockPhotoId({ name: 'PETITENGET BEACH' })).toBe('p-seminyak-beach')
+    expect(mockPhotoId({ name: 'Basílica of Bom Jesus' })).toBe('p-bom-jesus')
+    expect(mockPhotoId({ name: 'FORT AGUADA lighthouse' })).toBe('g-fort-aguada')
     expect(mockPhotoId({ name: 'Bagan temples' })).toBeUndefined()
   })
 
   it('honour a cancelled request', async () => {
     const ctrl = new AbortController()
     ctrl.abort()
-    await expect(mockPlacePhotos.search({ name: 'Shibuya Crossing' }, ctrl.signal)).rejects.toThrow('Aborted')
+    await expect(mockPlacePhotos.search({ name: 'Gateway of India' }, ctrl.signal)).rejects.toThrow('Aborted')
   })
 })
 
@@ -42,10 +42,10 @@ describe('live place photos (through our function)', () => {
   it('asks the function with the name, area and ID token, and returns the photo', async () => {
     const fetchMock = stubFetch(() => Response.json({ photo }))
     const service = createLivePlacePhotos({ getToken: async () => 'id-token' })
-    expect(await service.search({ name: ' Tegallalang ', area: 'Bali' })).toEqual(photo)
+    expect(await service.search({ name: ' Fontainhas ', area: 'Goa' })).toEqual(photo)
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(new URL(url).pathname).toBe('/api/place-photos')
-    expect(Object.fromEntries(new URL(url).searchParams)).toEqual({ name: 'Tegallalang', area: 'Bali' })
+    expect(Object.fromEntries(new URL(url).searchParams)).toEqual({ name: 'Fontainhas', area: 'Goa' })
     expect((init.headers as Record<string, string>).Authorization).toBe('Bearer id-token')
   })
 
@@ -57,7 +57,7 @@ describe('live place photos (through our function)', () => {
   it('fails without retry when the function refuses or answers something unexpected', async () => {
     for (const res of [Response.json({ error: 'not_configured' }, { status: 503 }), new Response('x', { status: 401 }), Response.json({ photo: { ...photo, url: 'https://evil.example/x.jpg' } }), new Response('not json')]) {
       stubFetch(() => res)
-      const e = await createLivePlacePhotos().search({ name: 'Tegallalang' }).catch((x: unknown) => x)
+      const e = await createLivePlacePhotos().search({ name: 'Fontainhas' }).catch((x: unknown) => x)
       expect(e).toBeInstanceOf(PlacePhotoError)
       expect((e as PlacePhotoError).retryable).toBe(false)
     }
@@ -65,11 +65,11 @@ describe('live place photos (through our function)', () => {
 
   it('reports an unreachable network as retryable, and passes a cancellation through', async () => {
     stubFetch(() => { throw new TypeError('Failed to fetch') })
-    const e = await createLivePlacePhotos().search({ name: 'Tegallalang' }).catch((x: unknown) => x)
+    const e = await createLivePlacePhotos().search({ name: 'Fontainhas' }).catch((x: unknown) => x)
     expect((e as PlacePhotoError).retryable).toBe(true)
     const ctrl = new AbortController()
     stubFetch(() => { ctrl.abort(); throw new DOMException('Aborted', 'AbortError') })
-    await expect(createLivePlacePhotos().search({ name: 'Tegallalang' }, ctrl.signal)).rejects.toThrow('Aborted')
+    await expect(createLivePlacePhotos().search({ name: 'Fontainhas' }, ctrl.signal)).rejects.toThrow('Aborted')
   })
 
   it('reports a stored photo to the function (Unsplash download event), best effort', async () => {

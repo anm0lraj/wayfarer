@@ -24,7 +24,7 @@ npm run dev        # http://localhost:5173
 | `npm test` | Vitest unit, component and integration tests |
 | `npm run e2e` | Playwright at 390 / 820 / 1440 px against the production build (first time: `npx playwright install chromium`, or set `PW_CHANNEL=chrome` to use the Chrome you already have) |
 
-The app seeds a demo on first load: **5 Days in Bali** (12–16 Oct 2026, 2 travellers, ₹60,000), a past Goa trip with photos and a story, 8 destinations and 8 public itineraries. Settings has a **demo date simulator** (to preview Upcoming, Live and Completed), a switch to simulate the AI being unavailable, **Install the app**, notification switches, and **Reset demo data**.
+The app seeds a demo on first load: **5 Days in Goa** (12–16 Oct 2026, 2 travellers, ₹60,000), a past Jaipur trip with photos and a story, 49 Indian destinations and 8 public itineraries. Settings has a **demo date simulator** (to preview Upcoming, Live and Completed), a switch to simulate the AI being unavailable, **Install the app**, notification switches, and **Reset demo data**.
 
 ## How it's built
 

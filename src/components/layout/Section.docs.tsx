@@ -7,9 +7,9 @@ import { img } from '@/lib/photos'
 
 const places = [
   demoDestination,
-  { ...demoDestination, id: 'goa', name: 'Goa', region: undefined, country: 'India', heroImage: img('goa') },
-  { ...demoDestination, id: 'japan', name: 'Japan', region: undefined, country: 'Japan', heroImage: img('japan') },
-  { ...demoDestination, id: 'paris', name: 'Paris', region: 'Île-de-France', country: 'France', heroImage: img('paris') },
+  { ...demoDestination, id: 'jaipur', name: 'Jaipur', region: 'Rajasthan', country: 'India', heroImage: img('jaipur') },
+  { ...demoDestination, id: 'kochi', name: 'Kochi', region: 'Kerala', country: 'India', heroImage: img('kochi') },
+  { ...demoDestination, id: 'mumbai', name: 'Mumbai', region: 'Maharashtra', country: 'India', heroImage: img('mumbai') },
 ]
 
 const section = defineDoc({

@@ -5,7 +5,7 @@ import { toast } from '@/components/feedback/toast'
 import type { Example } from '../doc'
 import { Block, Code, Live, Rules } from '../ui'
 
-const DAY = ['09:00 Breakfast at Pagi Kitchen', '10:30 Uluwatu Temple', '13:00 Lunch at Warung Sari', '17:30 Sunset at Jimbaran Bay']
+const DAY = ['09:00 Breakfast at Candolim Bakery Café', '10:30 Basilica of Bom Jesus', '13:00 Lunch at Casa Xacuti', '17:30 Sunset at Fort Aguada']
 
 function DeleteWithUndo() {
   const [items, setItems] = useState(DAY)

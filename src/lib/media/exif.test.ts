@@ -54,7 +54,7 @@ describe('readExif', () => {
   it('reads the capture time', () => {
     expect(readExif(jpegWith({ date: '2026:10:13 17:42:09' })).takenAt).toEqual({ date: '2026-10-13', time: '17:42' })
   })
-  it('reads GPS and applies the hemisphere (south and east for Bali)', () => {
+  it('reads GPS and applies the hemisphere (south and east for Goa)', () => {
     const { point } = readExif(jpegWith({ gps: { latRef: 'S', lat: [8, 41, 0], lngRef: 'E', lng: [115, 9, 0] } }))
     expect(point!.lat).toBeCloseTo(-8.6833, 3)
     expect(point!.lng).toBeCloseTo(115.15, 3)

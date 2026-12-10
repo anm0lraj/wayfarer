@@ -10,15 +10,15 @@ import { itineraryRepo } from '@/data/repositories'
 import { resetDemoData } from '@/data/seed'
 import { useItineraryActions } from './useItineraryActions'
 
-const key = ['trips', 'trip-bali', 'plan']
+const key = ['trips', 'trip-goa', 'plan']
 
 async function setup() {
   const qc = new QueryClient()
-  const [days, items] = await Promise.all([itineraryRepo.listDays('trip-bali'), itineraryRepo.listItems('trip-bali')])
+  const [days, items] = await Promise.all([itineraryRepo.listDays('trip-goa'), itineraryRepo.listItems('trip-goa')])
   const plan = { days, items, bookings: [], progress: {} } as unknown as TripPlan
   qc.setQueryData(key, plan)
   const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={qc}>{children}</QueryClientProvider>
-  const { result } = renderHook(() => useItineraryActions('trip-bali'), { wrapper })
+  const { result } = renderHook(() => useItineraryActions('trip-goa'), { wrapper })
   return { qc, plan, actions: result.current }
 }
 

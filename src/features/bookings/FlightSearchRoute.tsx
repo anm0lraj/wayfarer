@@ -16,7 +16,7 @@ import { duration, flightDefaults, wall, type FlightLeg } from './flights'
 import type { Flight } from '@/types'
 
 const AIRPORTS = [
-  { code: 'BOM', label: 'Mumbai (BOM)' }, { code: 'DEL', label: 'Delhi (DEL)' }, { code: 'BLR', label: 'Bengaluru (BLR)' }, { code: 'DPS', label: 'Bali (DPS)' },
+  { code: 'BOM', label: 'Mumbai (BOM)' }, { code: 'DEL', label: 'Delhi (DEL)' }, { code: 'BLR', label: 'Bengaluru (BLR)' }, { code: 'GOI', label: 'Goa (GOI)' },
 ]
 
 function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flight: Flight; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void }) {
@@ -49,7 +49,7 @@ function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flig
   )
 }
 
-/** `/trips/:id/bookings/flights` — outbound and return legs, searched from the URL (`?leg=return&from=DPS&to=BOM&date=…`). */
+/** `/trips/:id/bookings/flights` — outbound and return legs, searched from the URL (`?leg=return&from=GOI&to=BOM&date=…`). */
 export function FlightSearch() {
   const trip = useOutletContext<TripWithState>()
   const [params, setParams] = useSearchParams()
@@ -116,7 +116,7 @@ export function FlightSearch() {
       ) : flights.isError ? (
         <ErrorState title="Couldn’t load flights" description="Check your connection and try again." onRetry={() => void flights.refetch()} />
       ) : flights.data.length === 0 ? (
-        <EmptyState art="plane" title="No flights found" description="The demo only has Mumbai ⇄ Bali on the trip dates. Try those, or another date." />
+        <EmptyState art="plane" title="No flights found" description="The demo only has Mumbai ⇄ Goa on the trip dates. Try those, or another date." />
       ) : (
         <section aria-label="Flight results" className="space-y-3">
           <p role="status" className="flex items-center gap-1 text-sm text-fg-muted">{flights.data.length} flights · {from} <ArrowRight aria-hidden className="size-3.5" /> {to}</p>

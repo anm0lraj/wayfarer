@@ -23,7 +23,7 @@ export default defineDoc({
       render: () => (
         <>
           <Cell label="card"><Card className="w-64 p-5"><h3 className="font-bold">Packing list</h3><p className="text-sm text-fg-muted">12 of 18 packed</p></Card></Cell>
-          <Cell label="card + action"><Card className="w-64 space-y-3 p-5"><h3 className="font-bold">No hotel yet</h3><p className="text-sm text-fg-muted">Find a stay near Seminyak.</p><Button variant="secondary" size="sm">Find hotels</Button></Card></Cell>
+          <Cell label="card + action"><Card className="w-64 space-y-3 p-5"><h3 className="font-bold">No hotel yet</h3><p className="text-sm text-fg-muted">Find a stay near Candolim.</p><Button variant="secondary" size="sm">Find hotels</Button></Card></Cell>
           <Cell label="inset panel (surface-2, no shadow)"><div className="w-64 rounded-lg bg-surface-2 p-5"><h3 className="font-bold">Inset</h3><p className="text-sm text-fg-muted">Use inside a card instead of a card in a card.</p></div></Cell>
           <Cell label="interactive (lift)"><a href="#card-basic" className="lift block w-64 rounded-lg border border-border bg-surface p-5 shadow-sm"><span className="font-bold">Open trip</span></a></Cell>
         </>

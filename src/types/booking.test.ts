@@ -5,7 +5,7 @@ import { bookingSchema, transitServiceSchema } from './booking'
 
 const now = '2026-10-01T00:00:00.000Z'
 const [train] = searchTransit('train', 'delhi', 'jaipur', '2026-10-12')
-const [bus] = searchTransit('bus', 'bali', 'surabaya', '2026-10-12')
+const [bus] = searchTransit('bus', 'kochi', 'munnar', '2026-10-12')
 const make = (s = train!, over: Record<string, unknown> = {}) => ({
   ...transitBookingInput(s, 'trip-1', 2), id: 'bk-1', provider: 'Demo provider', status: 'saved', mode: 'demo', createdAt: now, updatedAt: now, ...over,
 })

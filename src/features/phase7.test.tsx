@@ -9,7 +9,7 @@ import { renderApp } from '@/test/renderApp'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
 
-const JAPAN = '/t/7-days-in-japan-food-culture-k7p2'
+const KERALA = '/t/7-days-in-kerala-food-backwaters-k7p2'
 
 const signedOut = () => localStorage.setItem('demo-signed-out', '1')
 
@@ -26,29 +26,29 @@ afterEach(() => vi.restoreAllMocks())
 describe('Explore feed', () => {
   it('pages through public itineraries with infinite scroll', async () => {
     renderApp('/explore/itineraries')
-    expect(await screen.findByRole('link', { name: /7 Days in Japan/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /7 Days in Kerala/ })).toBeInTheDocument()
     // 8 are public; the page size is 6, so the rest arrive on demand.
     await waitFor(() => expect(screen.getByText('You’ve seen them all.')).toBeInTheDocument(), { timeout: 6000 })
-    expect(screen.getByRole('link', { name: /3 Days in Kyoto/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /3 Days in Mysuru/ })).toBeInTheDocument()
   })
 
   it('searches and filters by destination, with a way out of an empty result', async () => {
     renderApp('/explore/itineraries')
-    await screen.findByRole('link', { name: /7 Days in Japan/ })
+    await screen.findByRole('link', { name: /7 Days in Kerala/ })
     await userEvent.click(screen.getByRole('button', { name: 'Goa' }))
-    await waitFor(() => expect(screen.queryByRole('link', { name: /7 Days in Japan/ })).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByRole('link', { name: /7 Days in Kerala/ })).not.toBeInTheDocument())
     expect(await screen.findByRole('link', { name: /3-Day Goa Budget Trip/ })).toBeInTheDocument()
     await userEvent.type(screen.getByRole('searchbox', { name: 'Search itineraries' }), 'zzzz')
     expect(await screen.findByText('No itineraries match')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
-    expect(await screen.findByRole('link', { name: /7 Days in Japan/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /7 Days in Kerala/ })).toBeInTheDocument()
   })
 
   it('saves from the card and lists it under Saved trips', async () => {
     renderApp('/explore/itineraries')
-    await userEvent.click(await screen.findByRole('button', { name: 'Save 7 Days in Japan — Food & Culture' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Save 7 Days in Kerala — Food & Hills' }))
     await waitFor(async () => expect(await db.savedTrips.count()).toBe(1))
-    await waitFor(async () => expect((await db.publicTrips.get('pub-japan'))!.saveCount).toBe(1281))
+    await waitFor(async () => expect((await db.publicTrips.get('pub-kerala'))!.saveCount).toBe(1281))
   })
 
   it('shows saved trips, and an empty state when there are none', async () => {
@@ -61,29 +61,29 @@ describe('Explore feed', () => {
 describe('Public trip page', () => {
   it('shows the itinerary, budget, tips and sets link-preview tags (signed out)', async () => {
     signedOut()
-    renderApp(JAPAN)
-    expect(await screen.findByRole('heading', { level: 1, name: '7 Days in Japan — Food & Culture' })).toBeInTheDocument()
-    expect(screen.getByText('by Aiko Tanaka')).toBeInTheDocument()
+    renderApp(KERALA)
+    expect(await screen.findByRole('heading', { level: 1, name: '7 Days in Kerala — Food & Hills' })).toBeInTheDocument()
+    expect(screen.getByText('by Anjali Nair')).toBeInTheDocument()
     expect(screen.getByText('7 days')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Day 1 — Asakusa & Tsukiji/ })).toBeInTheDocument()
-    expect(screen.getByText('Buy a Suica card at the airport.')).toBeInTheDocument()
-    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe('7 Days in Japan — Food & Culture')
-    expect(document.title).toContain('7 Days in Japan')
+    expect(screen.getByRole('heading', { name: /Day 1 — Fort Kochi on foot/ })).toBeInTheDocument()
+    expect(screen.getByText('Book Kathakali seats early to watch the make-up.')).toBeInTheDocument()
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe('7 Days in Kerala — Food & Hills')
+    expect(document.title).toContain('7 Days in Kerala')
   })
 
   it('asks signed-out visitors to sign in only when they try to save or copy', async () => {
     signedOut()
-    const router = renderApp(JAPAN)
-    await screen.findByRole('heading', { level: 1, name: /7 Days in Japan/ })
-    expect(router.state.location.pathname).toBe(JAPAN) // viewing needed no account
+    const router = renderApp(KERALA)
+    await screen.findByRole('heading', { level: 1, name: /7 Days in Kerala/ })
+    expect(router.state.location.pathname).toBe(KERALA) // viewing needed no account
     await userEvent.click(screen.getByRole('button', { name: /^Save$/ }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/signin'))
-    expect((router.state.location.state as { from: string }).from).toBe(JAPAN)
+    expect((router.state.location.state as { from: string }).from).toBe(KERALA)
     expect(await db.savedTrips.count()).toBe(0)
   })
 
   it('likes and unlikes, adjusting the count', async () => {
-    renderApp(JAPAN)
+    renderApp(KERALA)
     const like = await screen.findByRole('button', { name: /Like — 942 likes/ })
     await userEvent.click(like)
     expect(await screen.findByRole('button', { name: /Unlike — 943 likes/ })).toHaveAttribute('aria-pressed', 'true')
@@ -92,8 +92,8 @@ describe('Public trip page', () => {
   })
 
   it('copies the itinerary into the visitor’s own trip and leaves the original alone', async () => {
-    const before = JSON.stringify((await db.publicTrips.get('pub-japan'))!.snapshot)
-    const router = renderApp(JAPAN)
+    const before = JSON.stringify((await db.publicTrips.get('pub-kerala'))!.snapshot)
+    const router = renderApp(KERALA)
     await userEvent.click(await screen.findByRole('button', { name: 'Use This Itinerary' }))
     const dialog = await screen.findByRole('dialog', { name: 'Use this itinerary' })
     const date = dialog.querySelector<HTMLInputElement>('input[type=date]')!
@@ -102,15 +102,15 @@ describe('Public trip page', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Copy to my trips' }))
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/trips\/[^/]+\/itinerary$/))
 
-    const copy = (await db.trips.toArray()).find((t) => t.copiedFromPublicTripId === 'pub-japan')!
+    const copy = (await db.trips.toArray()).find((t) => t.copiedFromPublicTripId === 'pub-kerala')!
     expect(copy).toMatchObject({ startDate: '2027-03-01', endDate: '2027-03-07', ownerId: 'user-demo' })
     expect(await db.days.where('tripId').equals(copy.id).count()).toBe(7)
     expect(await db.items.where('tripId').equals(copy.id).count()).toBeGreaterThan(10)
-    expect(JSON.stringify((await db.publicTrips.get('pub-japan'))!.snapshot)).toBe(before)
+    expect(JSON.stringify((await db.publicTrips.get('pub-kerala'))!.snapshot)).toBe(before)
   })
 
   it('asks for a start date when it is cleared instead of crashing', async () => {
-    renderApp(`${JAPAN}?use=1`)
+    renderApp(`${KERALA}?use=1`)
     const dialog = await screen.findByRole('dialog', { name: 'Use this itinerary' })
     fireEvent.change(dialog.querySelector<HTMLInputElement>('input[type=date]')!, { target: { value: '' } })
     expect(within(dialog).getByText('Choose a start date.')).toBeInTheDocument()
@@ -122,7 +122,7 @@ describe('Public trip page', () => {
   })
 
   it('opens the copy dialog from the feed’s “Use this itinerary” link', async () => {
-    renderApp(`${JAPAN}?use=1`)
+    renderApp(`${KERALA}?use=1`)
     expect(await screen.findByRole('dialog', { name: 'Use this itinerary' })).toBeInTheDocument()
   })
 
@@ -136,26 +136,26 @@ describe('Public trip page', () => {
 describe('Sharing a trip', () => {
   it('publishes a sanitised copy: link-only is reachable but unlisted; public is listed', async () => {
     // Private details that must never leave the trip.
-    await db.items.update('goa-item-1', { notes: 'Meet Raj at the back gate', bookingId: 'bk-secret' })
-    renderApp('/trips/trip-goa/share')
+    await db.items.update('jaipur-item-1', { notes: 'Meet Deepak at the back gate', bookingId: 'bk-secret' })
+    renderApp('/trips/trip-jaipur/share')
     await userEvent.click(await screen.findByRole('radio', { name: /Anyone with the link/ }))
     await userEvent.type(screen.getByLabelText('Description'), 'Three beach days with friends in Goa.')
     await userEvent.click(screen.getByRole('button', { name: 'Publish trip' }))
     expect(await screen.findByText('Your trip is live')).toBeInTheDocument()
 
-    const pub = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-goa')!
+    const pub = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-jaipur')!
     expect(pub.visibility).toBe('link')
     expect(pub.snapshot.items.length).toBe(5)
     for (const item of pub.snapshot.items) {
       expect(item).not.toHaveProperty('notes')
       expect(item).not.toHaveProperty('bookingId')
     }
-    expect(JSON.stringify(pub)).not.toContain('Raj')
+    expect(JSON.stringify(pub)).not.toContain('Deepak')
     expect(pub.snapshot.memories.every((m) => !('point' in m))).toBe(true)
 
     // Reachable by URL, absent from the feed.
     expect((await import('@/data/repositories')).publicTripRepo.listPage(null, 50)).resolves.toMatchObject({ items: expect.not.arrayContaining([expect.objectContaining({ id: pub.id })]) })
-    expect((await db.trips.get('trip-goa'))!.visibility).toBe('link')
+    expect((await db.trips.get('trip-jaipur'))!.visibility).toBe('link')
 
     await userEvent.click(screen.getByRole('radio', { name: /^Public/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Update public page' }))
@@ -165,20 +165,20 @@ describe('Sharing a trip', () => {
   })
 
   it('needs a description, and can make a trip private again', async () => {
-    renderApp('/trips/trip-goa/share')
+    renderApp('/trips/trip-jaipur/share')
     await userEvent.click(await screen.findByRole('radio', { name: /^Public/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Publish trip' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Add a short description')
     await userEvent.type(screen.getByLabelText('Description'), 'A long weekend in Goa with friends.')
     await userEvent.click(screen.getByRole('button', { name: 'Publish trip' }))
     await screen.findByText('Your trip is live')
-    const slug = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-goa')!.slug
+    const slug = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-jaipur')!.slug
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     await userEvent.click(screen.getByRole('radio', { name: /^Private/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Make private' }))
     await waitFor(async () => expect(await db.publicTrips.where('slug').equals(slug).count()).toBe(0))
-    await waitFor(async () => expect((await db.trips.get('trip-goa'))!.visibility).toBe('private'))
+    await waitFor(async () => expect((await db.trips.get('trip-jaipur'))!.visibility).toBe('private'))
   })
 })
 
@@ -188,12 +188,12 @@ describe('Profile', () => {
     expect(await screen.findByRole('heading', { name: 'Anmol' })).toBeInTheDocument()
     const stats = document.querySelector('dl[aria-label="Travel stats"]')!
     await waitFor(() => expect(within(stats as HTMLElement).getByText('Trips').previousSibling).toHaveTextContent('2'))
-    expect(within(stats as HTMLElement).getByText('Countries').previousSibling).toHaveTextContent('2') // Indonesia, India
-    expect(await screen.findByRole('link', { name: /5 Days in Bali/ })).toBeInTheDocument()
+    expect(within(stats as HTMLElement).getByText('Countries').previousSibling).toHaveTextContent('1') // both trips are in India
+    expect(await screen.findByRole('link', { name: /5 Days in Goa/ })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Published' }))
     expect(await screen.findByText('Share a trip, inspire a traveller')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Memories' }))
-    expect(await screen.findByRole('link', { name: 'Sunset at Baga Beach' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Courtyard of the City Palace' })).toBeInTheDocument()
   })
 
   it('redirects an unknown tab to My trips', async () => {

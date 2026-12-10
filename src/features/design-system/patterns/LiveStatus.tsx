@@ -29,7 +29,7 @@ export const examples: Example[] = [
       <Card className="w-full max-w-md space-y-4 border-live-border bg-live p-5">
         <Badge tone="accent" className="px-3 py-1"><span aria-hidden className="size-2 rounded-full bg-accent motion-safe:animate-pulse" />Happening now</Badge>
         <div>
-          <h3 className="text-xl font-bold">Uluwatu Temple</h3>
+          <h3 className="text-xl font-bold">Basilica of Bom Jesus</h3>
           <p className="text-fg-muted">Until 11:30 · <MapPin aria-hidden className="inline size-4" /> 20 min away</p>
         </div>
         <div className="flex flex-wrap gap-2"><Button>Mark done</Button><Button variant="secondary">Skip</Button></div>

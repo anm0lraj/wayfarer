@@ -20,11 +20,11 @@ function setup() {
       <ServicesProvider services={{ storage: { ...storageService, remove } }}>{children}</ServicesProvider>
     </QueryClientProvider>
   )
-  return renderHook(() => useMemoryActions('trip-bali'), { wrapper })
+  return renderHook(() => useMemoryActions('trip-goa'), { wrapper })
 }
 
 async function aPhotoMemory() {
-  return memoryRepo.add({ tripId: 'trip-bali', kind: 'photo', caption: 'Sunset', mediaKey: 'trips/trip-bali/memories/abc', capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
+  return memoryRepo.add({ tripId: 'trip-goa', kind: 'photo', caption: 'Sunset', mediaKey: 'trips/trip-goa/memories/abc', capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
 }
 
 beforeEach(async () => {
@@ -47,7 +47,7 @@ describe('deleting a memory', () => {
     await act(async () => { vi.advanceTimersByTime(UNDO_WINDOW_MS - 1) })
     expect(remove).not.toHaveBeenCalled()
     await act(async () => { vi.advanceTimersByTime(2) })
-    expect(remove).toHaveBeenCalledWith('trips/trip-bali/memories/abc')
+    expect(remove).toHaveBeenCalledWith('trips/trip-goa/memories/abc')
   })
 
   it('keeps the photo when the deletion is undone', async () => {
@@ -64,7 +64,7 @@ describe('deleting a memory', () => {
   })
 
   it('has nothing to clean up for a note', async () => {
-    const m = await memoryRepo.add({ tripId: 'trip-bali', kind: 'text', text: 'A note', capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
+    const m = await memoryRepo.add({ tripId: 'trip-goa', kind: 'text', text: 'A note', capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
     const { result } = setup()
     vi.useRealTimers() // drop the setup file's Date pin: a second fake-timers install would be ignored
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })

@@ -10,14 +10,14 @@ import { renderApp } from '@/test/renderApp'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
 
-const DAY1_MORNING = '2026-10-12T08:30:00+08:00'
-const DAY2_MIDMORNING = '2026-10-13T10:30:00+08:00' // Uluwatu Temple (10:00–12:00) is running
-const WEEK_BEFORE = '2026-10-05T09:00:00+08:00'
+const DAY1_MORNING = '2026-10-12T08:30:00+05:30'
+const DAY2_MIDMORNING = '2026-10-13T10:30:00+05:30' // Basilica of Bom Jesus (10:00–12:00) is running
+const WEEK_BEFORE = '2026-10-05T09:00:00+05:30'
 
 const simulate = (iso: string | null) => useClockStore.setState({ simulatedNow: iso })
 
 const geo = (over: Partial<Services['geolocation']>): Partial<Services> => ({
-  geolocation: { isSupported: () => true, permission: async () => 'prompt', getPosition: async () => ({ lat: -8.69, lng: 115.16 }), watch: () => () => {}, ...over },
+  geolocation: { isSupported: () => true, permission: async () => 'prompt', getPosition: async () => ({ lat: 15.52, lng: 73.76 }), watch: () => () => {}, ...over },
 })
 
 beforeAll(() => installMockApi())
@@ -33,32 +33,32 @@ afterEach(() => vi.restoreAllMocks())
 describe('Live Trip', () => {
   it('says the trip isn’t live yet, and points to the demo simulator', async () => {
     simulate(WEEK_BEFORE)
-    renderApp('/trips/trip-bali/live')
+    renderApp('/trips/trip-goa/live')
     expect(await screen.findByText('Live Trip starts on 12 Oct')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Try the demo date simulator' })).toHaveAttribute('href', '/settings')
   })
 
   it('greets with the first activity and offers directions to it', async () => {
     simulate(DAY1_MORNING)
-    renderApp('/trips/trip-bali/live')
-    expect(await screen.findByRole('heading', { level: 1, name: 'You’re in Bali' })).toBeInTheDocument()
+    renderApp('/trips/trip-goa/live')
+    expect(await screen.findByRole('heading', { level: 1, name: 'You’re in Goa' })).toBeInTheDocument()
     expect(screen.getByText('Good morning. Your first activity starts at 9:30 AM.')).toBeInTheDocument()
     const nav = await screen.findByRole('link', { name: /Navigate to Next/ })
-    expect(nav.getAttribute('href')).toMatch(/-8\.7467/) // Ngurah Rai airport
+    expect(nav.getAttribute('href')).toMatch(/15\.3808/) // Goa airport (Dabolim)
     expect(nav).toHaveAttribute('target', '_blank')
   })
 
   it('shows what is happening now and what is next, from the clock', async () => {
     simulate(DAY2_MIDMORNING)
-    renderApp('/trips/trip-bali/live')
+    renderApp('/trips/trip-goa/live')
     expect(await screen.findByText('Happening now')).toBeInTheDocument()
-    expect(screen.getAllByText('Uluwatu Temple').length).toBeGreaterThan(0)
-    expect(screen.getByText(/Up next: Seafood lunch at Jimbaran Grill House/)).toBeInTheDocument()
+    expect(screen.getAllByText('Basilica of Bom Jesus').length).toBeGreaterThan(0)
+    expect(screen.getByText(/Up next: Fish thali at Riverside Fish Thali House/)).toBeInTheDocument()
   })
 
   it('marks an activity done, saves it, and lets you undo', async () => {
     simulate(DAY2_MIDMORNING)
-    renderApp('/trips/trip-bali/live')
+    renderApp('/trips/trip-goa/live')
     await userEvent.click(await screen.findByRole('button', { name: /Mark done/ }))
     await waitFor(async () => expect((await db.items.get('item-d2-2'))?.status).toBe('completed'))
     expect(await screen.findByText('Next up')).toBeInTheDocument()
@@ -67,18 +67,18 @@ describe('Live Trip', () => {
   })
 
   it('never decides an old activity was completed — it asks', async () => {
-    simulate('2026-10-13T12:30:00+08:00')
-    renderApp('/trips/trip-bali/live')
+    simulate('2026-10-13T12:30:00+05:30')
+    renderApp('/trips/trip-goa/live')
     expect(await screen.findByText('Still marked upcoming')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Skip Uluwatu Temple' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Skip Basilica of Bom Jesus' }))
     await waitFor(async () => expect((await db.items.get('item-d2-2'))?.status).toBe('skipped'))
   })
 
   it('opens any of the five statuses from the timeline', async () => {
     simulate(DAY1_MORNING)
-    renderApp('/trips/trip-bali/live')
-    await userEvent.click(await screen.findByRole('button', { name: /Lunch at Warung Sari Rasa.*Change status/ }))
-    const sheet = await screen.findByRole('dialog', { name: 'Lunch at Warung Sari Rasa' })
+    renderApp('/trips/trip-goa/live')
+    await userEvent.click(await screen.findByRole('button', { name: /Lunch at Casa Xacuti.*Change status/ }))
+    const sheet = await screen.findByRole('dialog', { name: 'Lunch at Casa Xacuti' })
     expect(within(sheet).getAllByRole('button').filter((b) => b.hasAttribute('aria-pressed'))).toHaveLength(5)
     await userEvent.click(within(sheet).getByRole('button', { name: /On the way/ }))
     await waitFor(async () => expect((await db.items.get('item-d1-3'))?.status).toBe('on_the_way'))
@@ -86,17 +86,17 @@ describe('Live Trip', () => {
 
   it('shows emergency numbers that work offline', async () => {
     simulate(DAY1_MORNING)
-    renderApp('/trips/trip-bali/live')
+    renderApp('/trips/trip-goa/live')
     await userEvent.click(await screen.findByRole('button', { name: /Open emergency info/ }))
     const sheet = await screen.findByRole('dialog', { name: 'Emergency information' })
-    expect(within(sheet).getByRole('link', { name: 'Call Police, 110' })).toHaveAttribute('href', 'tel:110')
+    expect(within(sheet).getByRole('link', { name: 'Call Police, 100' })).toHaveAttribute('href', 'tel:100')
   })
 
   describe('location', () => {
     it('does not ask the browser until you press the button', async () => {
       simulate(DAY1_MORNING)
-      const getPosition = vi.fn(async () => ({ lat: -8.69, lng: 115.16 }))
-      renderApp('/trips/trip-bali/live', geo({ getPosition }))
+      const getPosition = vi.fn(async () => ({ lat: 15.52, lng: 73.76 }))
+      renderApp('/trips/trip-goa/live', geo({ getPosition }))
       expect(await screen.findByRole('heading', { name: /Use your location/ })).toBeInTheDocument()
       expect(getPosition).not.toHaveBeenCalled()
       await userEvent.click(screen.getByRole('button', { name: 'Use my location' }))
@@ -106,7 +106,7 @@ describe('Live Trip', () => {
 
     it('handles a denied permission without nagging', async () => {
       simulate(DAY1_MORNING)
-      renderApp('/trips/trip-bali/live', geo({ getPosition: () => Promise.reject({ code: 1 }) }))
+      renderApp('/trips/trip-goa/live', geo({ getPosition: () => Promise.reject({ code: 1 }) }))
       await userEvent.click(await screen.findByRole('button', { name: 'Use my location' }))
       expect(await screen.findByRole('heading', { name: 'Location is blocked' })).toBeInTheDocument()
       // The rest of the screen still works.
@@ -115,15 +115,15 @@ describe('Live Trip', () => {
 
     it('explains when the browser has no location support', async () => {
       simulate(DAY1_MORNING)
-      renderApp('/trips/trip-bali/live', geo({ isSupported: () => false }))
+      renderApp('/trips/trip-goa/live', geo({ isSupported: () => false }))
       expect(await screen.findByRole('heading', { name: 'Location isn’t available' })).toBeInTheDocument()
       expect(screen.queryByRole('button', { name: 'Use my location' })).not.toBeInTheDocument()
     })
 
     it('only suggests starting an activity when you are really at it', async () => {
       simulate(DAY1_MORNING)
-      // Standing at Ngurah Rai airport, where the first activity is.
-      renderApp('/trips/trip-bali/live', geo({ getPosition: async () => ({ lat: -8.7467, lng: 115.1668 }) }))
+      // Standing at Goa airport, where the first activity is.
+      renderApp('/trips/trip-goa/live', geo({ getPosition: async () => ({ lat: 15.3808, lng: 73.8314 }) }))
       await userEvent.click(await screen.findByRole('button', { name: 'Use my location' }))
       expect(await screen.findByText(/You look to be at/)).toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: 'Start it' }))
@@ -136,12 +136,12 @@ describe('Notifications', () => {
   it('delivers the 7-day countdown once, even across visits', async () => {
     simulate(WEEK_BEFORE)
     renderApp('/notifications')
-    expect(await screen.findByText('Your Bali trip starts in 7 days.')).toBeInTheDocument()
-    await waitFor(async () => expect(await db.notifications.filter((n) => n.key === 'countdown:trip-bali:7').count()).toBe(1))
+    expect(await screen.findByText('Your Goa trip starts in 7 days.')).toBeInTheDocument()
+    await waitFor(async () => expect(await db.notifications.filter((n) => n.key === 'countdown:trip-goa:7').count()).toBe(1))
     // A second session on the same day must not add a duplicate.
     renderApp('/notifications')
-    await screen.findAllByText('Your Bali trip starts in 7 days.')
-    expect(await db.notifications.filter((n) => n.key === 'countdown:trip-bali:7').count()).toBe(1)
+    await screen.findAllByText('Your Goa trip starts in 7 days.')
+    expect(await db.notifications.filter((n) => n.key === 'countdown:trip-goa:7').count()).toBe(1)
   })
 
   it('respects per-type switches', async () => {
@@ -151,7 +151,7 @@ describe('Notifications', () => {
     renderApp('/notifications')
     await screen.findByRole('heading', { name: 'Notifications' })
     await new Promise((r) => setTimeout(r, 300))
-    expect(await db.notifications.filter((n) => n.key === 'countdown:trip-bali:7').count()).toBe(0)
+    expect(await db.notifications.filter((n) => n.key === 'countdown:trip-goa:7').count()).toBe(0)
   })
 
   it('opens the notification and marks it read', async () => {

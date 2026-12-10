@@ -7,7 +7,7 @@ import { GET as imageGet } from '../../api/og-image'
 import indexHtml from '../../index.html?raw'
 
 const trip = (over: Partial<PreviewTrip> = {}): PreviewTrip => ({
-  id: 'pub_1', title: '5 Days in Bali', description: 'Beaches, temples and the best noodles.', ownerName: 'Ana', durationDays: 5, visibility: 'public', coverImage: '', ...over,
+  id: 'pub_1', title: '5 Days in Goa', description: 'Beaches, temples and the best noodles.', ownerName: 'Ana', durationDays: 5, visibility: 'public', coverImage: '', ...over,
 })
 
 const JPEG_COVER = `data:image/jpeg;base64,${Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString('base64')}`
@@ -31,7 +31,7 @@ describe('link preview tags', () => {
 
   it('describe the trip, who made it, and where it lives', () => {
     const { tags } = buildHead(trip(), 'bali-ab12', 'https://wayfarer.test')
-    expect(tags).toContain('<meta property="og:title" content="5 Days in Bali" />')
+    expect(tags).toContain('<meta property="og:title" content="5 Days in Goa" />')
     expect(tags).toContain('content="Beaches, temples and the best noodles. — by Ana"')
     expect(tags).toContain('<meta property="og:url" content="https://wayfarer.test/t/bali-ab12" />')
     expect(tags).toContain('<link rel="canonical" href="https://wayfarer.test/t/bali-ab12" />')
@@ -41,7 +41,7 @@ describe('link preview tags', () => {
   it('use the trip’s photo or stock photo as the picture, or the Wayfarer card when the cover is an illustration', () => {
     expect(buildHead(trip({ coverImage: JPEG_COVER }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/api/og-image?slug=x"')
     expect(buildHead(trip({ coverImage: 'data:image/svg+xml;utf8,<svg/>' }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/og-default.png"')
-    expect(buildHead(trip({ coverImage: '/photos/bali-cover-1280.webp' }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/photos/bali-cover-1280.webp"')
+    expect(buildHead(trip({ coverImage: '/photos/goa-cover-1280.webp' }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/photos/goa-cover-1280.webp"')
     expect(buildHead(trip({ coverImage: '/photos/../secret-1280.webp' }), 'x', 'https://w.test').tags).toContain('og-default.png')
     expect(coverIsPhoto(JPEG_COVER)).toBe(true)
     expect(coverIsPhoto('data:image/svg+xml;utf8,<svg/>')).toBe(false)
@@ -61,7 +61,7 @@ describe('link preview tags', () => {
 
   it('replace the generic title and description in the app’s HTML and keep everything else', () => {
     const out = injectHead(indexHtml, buildHead(trip(), 'x', 'https://w.test'))
-    expect(out).toContain('<title>5 Days in Bali · Wayfarer</title>')
+    expect(out).toContain('<title>5 Days in Goa · Wayfarer</title>')
     expect(out).not.toContain('<title>Wayfarer</title>')
     expect(out.match(/<meta name="description"/g)).toHaveLength(1)
     expect(out).toContain('<script type="module" src="/src/app/main.tsx"></script>')
@@ -79,7 +79,7 @@ describe('link preview tags', () => {
   })
 
   it('read the fields from a Firestore REST document', () => {
-    expect(parseTrip('pub_1', restDoc(trip({ visibility: 'link' })))).toMatchObject({ title: '5 Days in Bali', durationDays: 5, visibility: 'link' })
+    expect(parseTrip('pub_1', restDoc(trip({ visibility: 'link' })))).toMatchObject({ title: '5 Days in Goa', durationDays: 5, visibility: 'link' })
     expect(parseTrip('pub_1', {})).toBeUndefined()
   })
 })
@@ -106,7 +106,7 @@ describe('the preview endpoints', () => {
     const html = await res.text()
     expect(res.status).toBe(200)
     expect(res.headers.get('Cache-Control')).toContain('s-maxage')
-    expect(html).toContain('og:title" content="5 Days in Bali"')
+    expect(html).toContain('og:title" content="5 Days in Goa"')
     expect(html).toContain('og:image" content="https://wayfarer.test/api/og-image?slug=bali-ab12"')
   })
 

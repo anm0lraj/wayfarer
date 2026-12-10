@@ -35,28 +35,28 @@ describe('app shell', () => {
     expect(await screen.findByRole('heading', { name: /Good (morning|afternoon|evening), Anmol/ })).toBeInTheDocument()
     const nav = screen.getAllByRole('navigation', { name: 'Primary' })[0]!
     for (const label of ['Home', 'Trips', 'Explore', 'AI', 'Profile']) expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument()
-    expect(await screen.findByText('5 Days in Bali')).toBeInTheDocument()
+    expect(await screen.findByText('5 Days in Goa')).toBeInTheDocument()
   })
 
   it('offers Profile once, in the navigation, not also in the header', async () => {
     renderAt('/')
-    await screen.findByText('5 Days in Bali')
+    await screen.findByText('5 Days in Goa')
     expect(screen.getAllByRole('link', { name: /Profile/ })).toHaveLength(3) // one per nav pattern (bottom, rail, sidebar); none in the header
     expect(screen.queryByRole('link', { name: /Profile: / })).not.toBeInTheDocument()
   })
 
   it('adds a Live nav entry only while a trip is active (demo clock)', async () => {
     renderAt('/')
-    await screen.findByText('5 Days in Bali')
+    await screen.findByText('5 Days in Goa')
     expect(screen.queryByRole('link', { name: /^Live/ })).not.toBeInTheDocument()
-    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+08:00' })
+    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+05:30' })
     expect((await screen.findAllByRole('link', { name: /^Live/ })).length).toBeGreaterThan(0)
     expect(screen.getByText(/Demo date/)).toBeInTheDocument()
   })
 
   it('marks only Live Trip as the current page while on Live Trip', async () => {
-    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+08:00' })
-    renderAt('/trips/trip-bali/live')
+    useClockStore.setState({ simulatedNow: '2026-10-13T10:00:00+05:30' })
+    renderAt('/trips/trip-goa/live')
     await screen.findAllByRole('link', { name: /^Live/ })
     for (const nav of screen.getAllByRole('navigation', { name: 'Primary' })) {
       const current = within(nav).getAllByRole('link').filter((a) => a.getAttribute('aria-current') === 'page')
@@ -65,21 +65,21 @@ describe('app shell', () => {
   })
 
   it('renders the trip workspace with URL-reflected tabs', async () => {
-    const router = renderAt('/trips/trip-bali')
-    expect(await screen.findByRole('heading', { name: '5 Days in Bali', level: 1 })).toBeInTheDocument()
+    const router = renderAt('/trips/trip-goa')
+    expect(await screen.findByRole('heading', { name: '5 Days in Goa', level: 1 })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Itinerary' }))
-    await waitFor(() => expect(router.state.location.pathname).toBe('/trips/trip-bali/itinerary/day/1')) // after the index redirect
-    expect(await screen.findByRole('heading', { name: 'Day 1 · Arrival & Seminyak' })).toBeInTheDocument()
+    await waitFor(() => expect(router.state.location.pathname).toBe('/trips/trip-goa/itinerary/day/1')) // after the index redirect
+    expect(await screen.findByRole('heading', { name: 'Day 1 · Arrival & Candolim' })).toBeInTheDocument()
   })
 
   it('keeps the full trip header for Overview and a one-row header on other tabs (phone)', async () => {
-    const router = renderAt('/trips/trip-bali')
-    await screen.findByRole('heading', { name: '5 Days in Bali', level: 1 })
+    const router = renderAt('/trips/trip-goa')
+    await screen.findByRole('heading', { name: '5 Days in Goa', level: 1 })
     expect(await screen.findByText(/2 travellers/)).toBeInTheDocument()
-    await router.navigate('/trips/trip-bali/memories')
+    await router.navigate('/trips/trip-goa/memories')
     expect(await screen.findByRole('link', { name: 'All trips' })).toHaveAttribute('href', '/trips')
-    expect(screen.getByRole('heading', { name: '5 Days in Bali', level: 1 })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Assistant' })).toHaveAttribute('href', '/trips/trip-bali/ai')
+    expect(screen.getByRole('heading', { name: '5 Days in Goa', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Assistant' })).toHaveAttribute('href', '/trips/trip-goa/ai')
     expect(screen.queryByText(/2 travellers/)).not.toBeInTheDocument()
   })
 

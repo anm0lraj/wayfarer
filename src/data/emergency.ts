@@ -15,19 +15,20 @@ export interface EmergencyInfo {
  * country. Always shown with a reminder to verify, since numbers can change.
  */
 const BY_COUNTRY: Record<string, EmergencyInfo> = {
-  Indonesia: {
-    country: 'Indonesia',
+  India: {
+    country: 'India',
     contacts: [
-      { label: 'General emergency', number: '112' },
-      { label: 'Police', number: '110' },
-      { label: 'Ambulance', number: '118' },
-      { label: 'Fire', number: '113' },
-      { label: 'Search and rescue', number: '115' },
+      { label: 'All emergencies', number: '112' },
+      { label: 'Police', number: '100' },
+      { label: 'Ambulance', number: '108' },
+      { label: 'Fire', number: '101' },
+      { label: 'Women’s helpline', number: '1091' },
+      { label: 'Tourist helpline (24 hours, many languages)', number: '1363' },
     ],
     notes: [
-      'Keep a photo of your passport and visa on your phone and a paper copy in your hotel.',
+      'Keep a photo of your ID on your phone and a paper copy in your hotel.',
       'Check your travel insurance helpline number and policy number before you leave.',
-      'Your embassy or consulate can help with lost passports and serious emergencies.',
+      'Share your live location with someone you trust on long drives and treks.',
     ],
   },
 }

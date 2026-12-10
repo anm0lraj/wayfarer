@@ -22,8 +22,8 @@ async function collect(it: AsyncIterable<AIStreamEvent>) {
 }
 
 const context = {
-  trip: { id: 'trip-bali', title: '5 Days in Bali', startDate: '2026-10-12', endDate: '2026-10-16', travellers: { group: 'couple' as const, count: 2 }, budget: { tier: 'comfort' as const }, interests: ['food' as const] },
-  destination: { id: 'bali', name: 'Bali' }, today: '2026-10-14', days: 5, currentDay: 3, focusDay: 3, completed: [], upcoming: [],
+  trip: { id: 'trip-goa', title: '5 Days in Goa', startDate: '2026-10-12', endDate: '2026-10-16', travellers: { group: 'couple' as const, count: 2 }, budget: { tier: 'comfort' as const }, interests: ['food' as const] },
+  destination: { id: 'goa', name: 'Goa' }, today: '2026-10-14', days: 5, currentDay: 3, focusDay: 3, completed: [], upcoming: [],
 }
 
 describe('AI service (via mocked backend proxy)', () => {
@@ -39,11 +39,11 @@ describe('AI service (via mocked backend proxy)', () => {
   it('throws AIUnavailableError when the backend is down', async () => {
     localStorage.setItem('mock-ai-unavailable', '1')
     await expect(collect(aiService.streamChat({ conversationId: 'c', messages: [{ role: 'user', content: 'hi' }] }))).rejects.toBeInstanceOf(AIUnavailableError)
-    await expect(aiService.generateItinerary({ destinationId: 'bali', days: 2, interests: [] })).rejects.toBeInstanceOf(AIUnavailableError)
+    await expect(aiService.generateItinerary({ destinationId: 'goa', days: 2, interests: [] })).rejects.toBeInstanceOf(AIUnavailableError)
   })
 
   it('generates an itinerary preview without writing any data', async () => {
-    const preview = await aiService.generateItinerary({ destinationId: 'bali', days: 3, interests: ['food', 'beaches'] })
+    const preview = await aiService.generateItinerary({ destinationId: 'goa', days: 3, interests: ['food', 'beaches'] })
     expect(preview.days).toHaveLength(3)
     expect(preview.days[0]!.items.length).toBeGreaterThan(1)
   })
@@ -51,7 +51,7 @@ describe('AI service (via mocked backend proxy)', () => {
 
 describe('booking service', () => {
   it('filters hotels and never produces a confirmed live booking', async () => {
-    const cheap = await bookingService.searchHotels({ destinationId: 'bali', maxPrice: 4000, sort: 'price' })
+    const cheap = await bookingService.searchHotels({ destinationId: 'goa', maxPrice: 4000, sort: 'price' })
     expect(cheap.length).toBeGreaterThan(0)
     expect(cheap.every((h) => h.pricePerNight.amount <= 4000)).toBe(true)
     const result = await bookingService.createBooking({ tripId: 't', type: 'hotel', refId: 'h', title: 'x', price: { amount: 1, currency: 'INR' }, startAt: '2026-10-12T14:00:00+08:00' })
@@ -59,9 +59,9 @@ describe('booking service', () => {
   })
 
   it('searches flights by route', async () => {
-    const flights = await bookingService.searchFlights({ from: 'BOM', to: 'DPS', date: '2026-10-12' })
+    const flights = await bookingService.searchFlights({ from: 'BOM', to: 'GOI', date: '2026-10-12' })
     expect(flights.length).toBeGreaterThan(0)
-    expect(flights.every((f) => f.from.code === 'BOM' && f.to.code === 'DPS')).toBe(true)
+    expect(flights.every((f) => f.from.code === 'BOM' && f.to.code === 'GOI')).toBe(true)
   })
 })
 

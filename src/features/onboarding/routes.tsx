@@ -130,7 +130,7 @@ function Form({ user }: { user: User }) {
               <div role="group" aria-label="Preferred stay" className="flex flex-wrap gap-2">
                 {accommodationTypeSchema.options.map((a) => <Chip key={a} selected={d.accommodation === a} onClick={() => set('accommodation', d.accommodation === a ? undefined : a)}>{STAY_LABEL[a]}</Chip>)}
               </div>
-              <Input label="Places you’d love to visit" hint="Separate with commas, e.g. Japan, Bali, Goa." value={d.destinations} onChange={(e) => set('destinations', e.target.value)} />
+              <Input label="Places you’d love to visit" hint="Separate with commas, e.g. Goa, Kerala, Udaipur." value={d.destinations} onChange={(e) => set('destinations', e.target.value)} />
             </div>
           )}
 

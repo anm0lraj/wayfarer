@@ -10,7 +10,7 @@ import { settle } from '@/test/settle'
 import type { ItemCategory } from '@/types'
 import { attachPlacePhotos, photoQueryFor, resetAutoPhotoFailures, schedulePlacePhotos } from './autoPhotos'
 
-const TRIP = 'trip-bali'
+const TRIP = 'trip-goa'
 const unsplash: PlacePhotoResult = {
   url: 'https://images.unsplash.com/photo-1?ixid=a&w=1280&fm=webp&q=60', width: 1280, height: 853, alt: 'A cafe',
   credit: { name: 'Ana', profileUrl: 'https://unsplash.com/@ana?utm_source=a&utm_medium=referral', provider: 'Unsplash', providerUrl: 'https://unsplash.com/?utm_source=a&utm_medium=referral', photoUrl: 'https://unsplash.com/photos/1?utm_source=a&utm_medium=referral' },
@@ -22,7 +22,7 @@ function fakeService(search: PlacePhotoService['search'] = async () => unsplash)
 }
 
 const addCustom = (name: string, category: ItemCategory = 'food', dayId = 'day-1') =>
-  itineraryRepo.addItem(TRIP, dayId, { title: name, startTime: '16:00', durationMin: 60, category, customLocation: { name, point: { lat: -8.43, lng: 115.28 } } })
+  itineraryRepo.addItem(TRIP, dayId, { title: name, startTime: '16:00', durationMin: 60, category, customLocation: { name, point: { lat: 15.5, lng: 73.8 } } })
 
 let qc: QueryClient
 const run = (service: PlacePhotoService, online = () => true) => attachPlacePhotos({ tripId: TRIP, service, qc, online })
@@ -39,26 +39,26 @@ afterEach(async () => {
 
 describe('which stops get an automatic photo', () => {
   const base = { id: 'i', tripId: 't', dayId: 'd', position: 0, startTime: '10:00', durationMin: 60, title: 'Coffee', status: 'upcoming', source: 'user', createdAt: '2026-10-01T00:00:00Z', updatedAt: '2026-10-01T00:00:00Z' } as const
-  const at = { name: 'Revolver Espresso', point: { lat: 0, lng: 0 } }
+  const at = { name: 'Bodega Café', point: { lat: 0, lng: 0 } }
   it('only custom places, not catalogue stops, transport, stays or free time, and never ones with a real photo', () => {
-    expect(photoQueryFor({ ...base, category: 'food', customLocation: at }, 'Bali')).toMatchObject({ name: 'Revolver Espresso', area: 'Bali', key: 'Revolver Espresso, Bali' })
-    expect(photoQueryFor({ ...base, category: 'food' }, 'Bali')).toBeUndefined() // a name only, no place
-    expect(photoQueryFor({ ...base, category: 'food', placeId: 'p-x', customLocation: at }, 'Bali')).toBeUndefined()
-    for (const c of ['transport', 'lodging', 'free_time'] as const) expect(photoQueryFor({ ...base, category: c, customLocation: at }, 'Bali')).toBeUndefined()
-    expect(photoQueryFor({ ...base, category: 'food', customLocation: at, image: '/photos/bali-1280.webp' }, 'Bali')).toBeUndefined()
-    expect(photoQueryFor({ ...base, category: 'beach', customLocation: { ...at, name: 'Sanur Beach, Bali' } }, 'Bali')?.key).toBe('Sanur Beach, Bali')
+    expect(photoQueryFor({ ...base, category: 'food', customLocation: at }, 'Goa')).toMatchObject({ name: 'Bodega Café', area: 'Goa', key: 'Bodega Café, Goa' })
+    expect(photoQueryFor({ ...base, category: 'food' }, 'Goa')).toBeUndefined() // a name only, no place
+    expect(photoQueryFor({ ...base, category: 'food', placeId: 'p-x', customLocation: at }, 'Goa')).toBeUndefined()
+    for (const c of ['transport', 'lodging', 'free_time'] as const) expect(photoQueryFor({ ...base, category: c, customLocation: at }, 'Goa')).toBeUndefined()
+    expect(photoQueryFor({ ...base, category: 'food', customLocation: at, image: '/photos/bali-1280.webp' }, 'Goa')).toBeUndefined()
+    expect(photoQueryFor({ ...base, category: 'beach', customLocation: { ...at, name: 'Calangute Beach, Goa' } }, 'Goa')?.key).toBe('Calangute Beach, Goa')
   })
 })
 
 describe('attaching photos in the background', () => {
   it('searches a new custom stop once, stores the photo with its credit on the item, and tells the provider', async () => {
-    const item = await addCustom('Revolver Espresso')
+    const item = await addCustom('Bodega Café')
     const service = fakeService()
     expect(await run(service)).toBe(1)
     expect(service.search).toHaveBeenCalledOnce()
-    expect(service.search.mock.calls[0]![0]).toEqual({ name: 'Revolver Espresso', area: 'Bali' })
+    expect(service.search.mock.calls[0]![0]).toEqual({ name: 'Bodega Café', area: 'Goa' })
     const stored = (await db.items.get(item.id))!
-    expect(stored.autoPhoto).toEqual({ query: 'Revolver Espresso, Bali', photo: { url: unsplash.url, width: 1280, height: 853, alt: 'A cafe', credit: unsplash.credit } })
+    expect(stored.autoPhoto).toEqual({ query: 'Bodega Café, Goa', photo: { url: unsplash.url, width: 1280, height: 853, alt: 'A cafe', credit: unsplash.credit } })
     expect(JSON.stringify(stored)).not.toContain('download') // the download address is used once, never stored
     expect(service.track).toHaveBeenCalledWith(unsplash)
     // Stored, so it is never searched again, even in a fresh session.
@@ -74,13 +74,13 @@ describe('attaching photos in the background', () => {
     await run(service)
     await run(service)
     expect(service.search).toHaveBeenCalledOnce()
-    expect((await db.items.get(item.id))!.autoPhoto).toEqual({ query: 'Somewhere Nobody Photographs, Bali' })
+    expect((await db.items.get(item.id))!.autoPhoto).toEqual({ query: 'Somewhere Nobody Photographs, Goa' })
     expect(service.track).not.toHaveBeenCalled()
   })
 
   it('asks once for two stops at the same place', async () => {
-    const a = await addCustom('Revolver Espresso', 'food', 'day-1')
-    const b = await addCustom('Revolver Espresso', 'food', 'day-2')
+    const a = await addCustom('Bodega Café', 'food', 'day-1')
+    const b = await addCustom('Bodega Café', 'food', 'day-2')
     const service = fakeService()
     expect(await run(service)).toBe(2)
     expect(service.search).toHaveBeenCalledOnce()
@@ -88,7 +88,7 @@ describe('attaching photos in the background', () => {
   })
 
   it('does not search while offline, and does once the device is back online', async () => {
-    const item = await addCustom('Revolver Espresso')
+    const item = await addCustom('Bodega Café')
     const service = fakeService()
     expect(await run(service, () => false)).toBe(0)
     expect(service.search).not.toHaveBeenCalled()
@@ -97,7 +97,7 @@ describe('attaching photos in the background', () => {
   })
 
   it('stops on a network failure and tries again later, without storing anything', async () => {
-    const item = await addCustom('Revolver Espresso')
+    const item = await addCustom('Bodega Café')
     let offline = true
     const service = fakeService(async () => { if (offline) throw new PlacePhotoError('Network unavailable', true); return unsplash })
     expect(await run(service)).toBe(0)
@@ -108,7 +108,7 @@ describe('attaching photos in the background', () => {
   })
 
   it('does not retry a refused search in the same session, and stores nothing so a later session can', async () => {
-    const item = await addCustom('Revolver Espresso')
+    const item = await addCustom('Bodega Café')
     const service = fakeService(async () => { throw new PlacePhotoError('Photo search failed (503)', false) })
     await run(service)
     await run(service)
@@ -120,13 +120,13 @@ describe('attaching photos in the background', () => {
   })
 
   it('searches again when the stop moves to another place, and drops the photo when its place is cleared', async () => {
-    const item = await addCustom('Revolver Espresso')
+    const item = await addCustom('Bodega Café')
     const service = fakeService()
     await run(service)
-    await itineraryRepo.updateItem(item.id, { customLocation: { name: 'Sea Vu Play', point: { lat: -8.7, lng: 115.17 } } })
+    await itineraryRepo.updateItem(item.id, { customLocation: { name: 'Calangute Beach', point: { lat: 15.5, lng: 73.8 } } })
     await run(service)
     expect(service.search).toHaveBeenCalledTimes(2)
-    expect((await db.items.get(item.id))!.autoPhoto?.query).toBe('Sea Vu Play, Bali')
+    expect((await db.items.get(item.id))!.autoPhoto?.query).toBe('Calangute Beach, Goa')
     await itineraryRepo.updateItem(item.id, { customLocation: undefined })
     await run(service)
     expect((await db.items.get(item.id))!.autoPhoto).toBeUndefined()
@@ -140,7 +140,7 @@ describe('attaching photos in the background', () => {
   })
 
   it('never writes for someone who can only view the trip', async () => {
-    await addCustom('Revolver Espresso')
+    await addCustom('Bodega Café')
     setActorId('someone-else')
     const service = fakeService()
     expect(await run(service)).toBe(0)
@@ -148,15 +148,15 @@ describe('attaching photos in the background', () => {
   })
 
   it('runs one pass at a time per trip', async () => {
-    await addCustom('Revolver Espresso')
+    await addCustom('Bodega Café')
     const service = fakeService()
     await Promise.all([schedulePlacePhotos({ tripId: TRIP, service, qc, online: () => true }), schedulePlacePhotos({ tripId: TRIP, service, qc, online: () => true })])
     expect(service.search).toHaveBeenCalledOnce()
   })
 
   it('with the demo adapter, a known place gets its catalogue photo, credited', async () => {
-    const item = await addCustom('Tegallalang Rice Terrace', 'sightseeing')
+    const item = await addCustom('Shri Mangueshi Temple', 'sightseeing')
     await run(mockPlacePhotos)
-    expect((await db.items.get(item.id))!.autoPhoto?.photo).toMatchObject({ url: '/photos/p-tegallalang-1280.webp', credit: { provider: 'Wikimedia Commons' } })
+    expect((await db.items.get(item.id))!.autoPhoto?.photo).toMatchObject({ url: '/photos/p-mangueshi-1280.webp', credit: { provider: 'Wikimedia Commons' } })
   })
 })

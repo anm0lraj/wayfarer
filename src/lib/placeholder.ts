@@ -27,20 +27,20 @@ function rng(seed: number): () => number {
 type Scene = 'coast' | 'temple' | 'shrine' | 'fort' | 'terraces' | 'mountains' | 'city' | 'food' | 'hotel'
 
 /**
- * First match wins, so the more specific scenes come first. The seed is usually an id (`p-uluwatu-temple`, `delhi`,
+ * First match wins, so the more specific scenes come first. The seed is usually an id (`p-mangueshi`, `delhi`,
  * `h-coral-resort1`); seeded memories also pass their caption, so "Fish thali" draws food and "Painted houses" a town.
  */
 const KEYWORDS: Array<[Scene, RegExp]> = [
-  ['food', /^(r-|g-shack|j-ramen|j-tsukiji|j-nishiki|j-kaiseki)|restaurant|cafe|warung|thali|food|dinner|lunch|breakfast/],
+  ['food', /^(r-|g-shack)|restaurant|cafe|thali|food|dinner|lunch|breakfast/],
   ['hotel', /^h-|hotel|villa|resort|homestay/],
-  ['shrine', /senso|fushimi|meiji|kinkaku|gion|torii|shrine|kyoto|pagoda/],
-  ['coast', /aguada|lighthouse/],
-  ['fort', /delhi|jaipur|jodhpur|udaipur|agra|rajasthan|fort|palace/],
-  ['terraces', /tegallalang|sidemen|campuhan|monkey|tukad|ubud|terrace|rice/],
-  ['temple', /temple|uluwatu|tirta|tanah|kecak|pura/],
-  ['mountains', /^japan$|pub-japan|manali|himalaya|mountain|arashiyama|valley/],
-  ['city', /paris|tokyo|shibuya|market|village|fontainhas|yanaka|teamlab|city|houses|town|street/],
-  ['coast', /bali|beach|bay|goa|sanur|seminyak|jimbaran|batu|palolem|baga|coast|cover|sunset|lighthouse/],
+  ['shrine', /torii|shrine|pagoda/],
+  ['coast', /aguada|lighthouse|beach/],
+  ['fort', /delhi|jaipur|jodhpur|udaipur|jaisalmer|bikaner|agra|rajasthan|fort|palace|mahal|golconda|charminar|imambara|darwaza/],
+  ['terraces', /munnar|tea|spice|plantation|coffee|estate|terrace|rice|paddy/],
+  ['temple', /temple|mangueshi|cathedral|basilica|church|ghat|aarti|kamakhya|vishwanath|srirangam|brihadeeswarar|rathas|stupa|sarnath|mandir/],
+  ['mountains', /manali|shimla|kullu|kasol|mcleodganj|dharamshala|himalaya|mountain|valley|peak|trek|hill|ooty|kodaikanal|yercaud|lonavala|triund|kheerganga|solang/],
+  ['city', /market|village|city|houses|town|street|bazaar|chowk|fontainhas|mumbai|kolkata|chennai|bengaluru|hyderabad|pune|ahmedabad|surat|lucknow|noida|gurugram|patna|ranchi|chandigarh/],
+  ['coast', /beach|bay|goa|coast|cover|sunset|lighthouse|varkala|gokarna|kochi|alibaug|pondicherry|mahabalipuram|rameswaram|kutch|island|river|lake|falls|cruise|kayak/],
 ]
 
 export function sceneFor(seed: string, h = 0): Scene {
@@ -258,7 +258,7 @@ function boat(x: number, y: number, s: number, stripe: string): string {
 function coast(c: Ctx): string {
   const { w, ht, p, r, sx, h, seed } = c
   // Palm beaches and rocky headlands with boats; known places get the right one, others alternate by id.
-  const cliffs = /^goa$|uluwatu|nyang|cliff|aguada|lighthouse|jimbaran|batu/.test(seed) || (!/seminyak|sanur|palolem|baga|kuta|beach/.test(seed) && (h >> 6) % 2 === 1)
+  const cliffs = /^goa$|varkala|gokarna|chapora|cabo|cliff|aguada|lighthouse/.test(seed) || (!/candolim|sinquerim|palolem|baga|beach/.test(seed) && (h >> 6) % 2 === 1)
   const lighthouse = /aguada|lighthouse/.test(seed)
   const hz = ht * 0.56
   const side = r() > 0.5
@@ -269,7 +269,7 @@ function coast(c: Ctx): string {
   }).join('')
   const sail = (x: number) => `<path d="M${n(x)} ${n(hz - ht * 0.005)} L${n(x)} ${n(hz - ht * 0.08)} L${n(x + ht * 0.05)} ${n(hz - ht * 0.005)}Z" fill="${WHITE}"/><path d="M${n(x - ht * 0.02)} ${n(hz)} L${n(x + ht * 0.06)} ${n(hz)}" stroke="${p.ink}" stroke-width="${n(ht * 0.008)}"/>`
   const shore = `M0 ${n(ht * 0.8)} Q${n(w * 0.3)} ${n(ht * 0.74)} ${n(w * 0.62)} ${n(ht * 0.82)} T${w} ${n(ht * 0.79)}`
-  const rock = lighthouse ? '#d9763a' : /uluwatu|nyang/.test(seed) ? '#f0d3a0' : '#e58a45'
+  const rock = lighthouse ? '#d9763a' : /varkala|cabo/.test(seed) ? '#f0d3a0' : '#e58a45'
   const [rockDef, rockFill] = lit(c, rock)
   const headland = rockDef +
     `<path d="M${L(0)} ${n(ht * 0.86)} L${L(0)} ${n(ht * 0.3)} Q${n(L(w * 0.12))} ${n(ht * 0.26)} ${n(L(w * 0.2))} ${n(ht * 0.4)} L${n(L(w * 0.25))} ${n(ht * 0.6)} Q${n(L(w * 0.31))} ${n(ht * 0.66)} ${n(L(w * 0.28))} ${n(ht * 0.76)}Z" fill="${rockFill}"/>` +
@@ -521,7 +521,7 @@ function mountains(c: Ctx): string {
     : ''
   const tent = `<polygon points="${n(w * 0.32)},${n(ht * 0.9)} ${n(w * 0.38)},${n(ht * 0.8)} ${n(w * 0.44)},${n(ht * 0.9)}" fill="${p.accent}"/><polygon points="${n(w * 0.37)},${n(ht * 0.9)} ${n(w * 0.38)},${n(ht * 0.84)} ${n(w * 0.39)},${n(ht * 0.9)}" fill="${deepen(p.accent, 0.3)}"/>`
   const m1 = r()
-  const range = /japan|arashiyama/.test(seed) ? '#4f7fe8' : p.far
+  const range = /shimla|manali|kasol|kullu|mcleodganj/.test(seed) ? '#4f7fe8' : p.far
   return (
     sky(c, ht * 0.38) +
     peak(w * (0.68 + m1 * 0.1), ht * 0.16, w * 0.36, deepen(range, 0.05)) +
@@ -584,11 +584,7 @@ function city(c: Ctx): string {
     return out
   }
   const dx = w * (0.4 + r() * 0.2)
-  const lm = /paris/.test(seed)
-    ? // An iron lattice tower.
-      `<path d="M${n(dx - ht * 0.13)} ${n(ht * 0.76)} Q${n(dx - ht * 0.03)} ${n(ht * 0.5)} ${n(dx - ht * 0.01)} ${n(ht * 0.14)} L${n(dx + ht * 0.01)} ${n(ht * 0.14)} Q${n(dx + ht * 0.03)} ${n(ht * 0.5)} ${n(dx + ht * 0.13)} ${n(ht * 0.76)} L${n(dx + ht * 0.07)} ${n(ht * 0.76)} Q${n(dx)} ${n(ht * 0.62)} ${n(dx - ht * 0.07)} ${n(ht * 0.76)}Z" fill="#9a5a34"/>` +
-      `<rect x="${n(dx - ht * 0.07)}" y="${n(ht * 0.55)}" width="${n(ht * 0.14)}" height="${n(ht * 0.015)}" fill="#9a5a34"/><rect x="${n(dx - ht * 0.04)}" y="${n(ht * 0.38)}" width="${n(ht * 0.08)}" height="${n(ht * 0.012)}" fill="#9a5a34"/>`
-    : /tokyo|shibuya|teamlab/.test(seed) || r() > 0.5
+  const lm = r() > 0.5
       ? // A red-and-white broadcast tower.
         `<polygon points="${n(dx - ht * 0.08)},${n(ht * 0.76)} ${n(dx - ht * 0.012)},${n(ht * 0.16)} ${n(dx + ht * 0.012)},${n(ht * 0.16)} ${n(dx + ht * 0.08)},${n(ht * 0.76)}" fill="#ff4a1f"/>` +
         [0.34, 0.5, 0.64].map((y) => `<rect x="${n(dx - ht * (0.02 + (y - 0.16) * 0.11))}" y="${n(ht * y)}" width="${n(ht * (0.04 + (y - 0.16) * 0.22))}" height="${n(ht * 0.025)}" fill="${WHITE}"/>`).join('') +

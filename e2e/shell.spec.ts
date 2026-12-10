@@ -35,16 +35,16 @@ test('navigates between primary areas with real URLs and back/forward', async ({
   await expect(page).toHaveURL(/\/explore$/)
 })
 
-test('trip workspace tabs are URLs and the seeded Bali trip loads', async ({ page }) => {
+test('trip workspace tabs are URLs and the seeded Goa trip loads', async ({ page }) => {
   // Several links on Home mention the trip (its card, "continue planning", similarly named public itineraries), so
   // pick the trip's own card by its URL rather than by a name that may match more as the page fills in.
-  // Home lists only trips still ahead, so pin the demo date before the Bali trip (the real date is past it).
-  await page.addInitScript(() => localStorage.setItem('demo-clock', JSON.stringify({ state: { simulatedNow: '2026-10-01T10:00:00+08:00' }, version: 0 })))
+  // Home lists only trips still ahead, so pin the demo date before the Goa trip (the real date is past it).
+  await page.addInitScript(() => localStorage.setItem('demo-clock', JSON.stringify({ state: { simulatedNow: '2026-10-01T10:00:00+05:30' }, version: 0 })))
   await page.goto('/')
-  await page.locator('a[href="/trips/trip-bali"]').first().click()
-  await expect(page).toHaveURL(/\/trips\/trip-bali$/)
+  await page.locator('a[href="/trips/trip-goa"]').first().click()
+  await expect(page).toHaveURL(/\/trips\/trip-goa$/)
   await page.getByRole('link', { name: 'Map' }).click()
-  await expect(page).toHaveURL(/\/trips\/trip-bali\/map$/)
+  await expect(page).toHaveURL(/\/trips\/trip-goa\/map$/)
 })
 
 test('dark mode applies and persists across reload', async ({ page }) => {
@@ -68,7 +68,7 @@ test('unknown URLs show the 404 state', async ({ page }) => {
 
 // A scrolling row whose hidden (sr-only) children sit outside it used to widen the whole page on phones.
 test('no page scrolls sideways', async ({ page }) => {
-  for (const path of ['/', '/explore', '/trips', '/trips/trip-bali', '/trips/trip-bali/itinerary/day/1', '/trips/trip-bali/bookings']) {
+  for (const path of ['/', '/explore', '/trips', '/trips/trip-goa', '/trips/trip-goa/itinerary/day/1', '/trips/trip-goa/bookings']) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
     const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }))

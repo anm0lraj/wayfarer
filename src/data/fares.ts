@@ -27,7 +27,7 @@ export interface FareTable {
   modes: Partial<Record<Exclude<LocalMode, 'metro'>, ModeFare>>
 }
 
-export const INR_PER_UNIT: Record<string, number> = { INR: 1, IDR: 0.0053, JPY: 0.58, EUR: 94, USD: 88 }
+export const INR_PER_UNIT: Record<string, number> = { INR: 1, USD: 88 }
 
 const metered = (base: number, perKm: number, minFare: number, maxKm: number, kmh: number, overheadMin: number, highwayKmh?: number): MeteredFare =>
   ({ kind: 'metered', base, perKm, minFare, maxKm, kmh, overheadMin, highwayKmh })
@@ -41,15 +41,6 @@ const INDIA: FareTable = {
     ride_hailing: metered(50, 13, 90, 60, 24, 8, 45),
     scooter: metered(350, 4, 350, 40, 28, 15),
     city_bus: banded([[5, 10, 20], [10, 15, 30], [20, 20, 45], [40, 30, 60]], 40, 16, 15),
-  },
-}
-const INDONESIA: FareTable = {
-  currency: 'IDR',
-  modes: {
-    cab: metered(15000, 7000, 50000, 350, 24, 10, 45),
-    ride_hailing: metered(8000, 4500, 20000, 60, 24, 8, 45),
-    scooter: metered(80000, 1500, 80000, 60, 30, 15),
-    city_bus: banded([[10, 3500, 4500], [30, 5000, 9000]], 30, 18, 15),
   },
 }
 /** When nothing better is known. */
@@ -77,32 +68,17 @@ const BY_DESTINATION: Record<string, FareTable> = {
   jodhpur: withModes(INDIA, { cab: metered(50, 15, 130, 350, 26, 10, 50) }),
   goa: without(withModes(INDIA, { cab: metered(100, 22, 300, 350, 26, 10, 45), scooter: metered(400, 4, 400, 60, 30, 15) }), 'auto', 'ride_hailing'),
   manali: without(withModes(INDIA, { cab: metered(100, 30, 300, 350, 25, 10, 35), scooter: metered(800, 5, 800, 60, 25, 15) }), 'auto', 'ride_hailing'),
-  bali: INDONESIA,
-  japan: {
-    currency: 'JPY',
-    modes: {
-      cab: metered(500, 400, 1000, 350, 22, 8, 50),
-      ride_hailing: metered(500, 380, 900, 60, 22, 8, 45),
-      city_bus: banded([[5, 210, 210], [10, 220, 260], [30, 260, 400]], 30, 16, 12),
-    },
-  },
-  paris: {
-    currency: 'EUR',
-    modes: {
-      cab: metered(4, 1.3, 8, 350, 18, 8, 50),
-      ride_hailing: metered(3, 1.1, 7, 60, 18, 8, 45),
-      city_bus: banded([[999, 2.5, 2.5]], 30, 14, 12),
-    },
-  },
 }
-const BY_COUNTRY: Record<string, FareTable> = { IN: INDIA, ID: INDONESIA }
+const BY_COUNTRY: Record<string, FareTable> = { IN: INDIA }
 
-/** Metro fares where a metro exists (Delhi, Mumbai, Japan, Paris), in the city's own currency. */
+/** A typical Indian metro fare ladder (₹10–60 by distance), for cities whose own one is not listed. */
+const CITY_METRO = { currency: 'INR', fare: banded([[2, 10, 10], [5, 20, 20], [12, 30, 30], [21, 40, 40], [32, 50, 50], [999, 60, 60]], 40, 32, 14) }
+
+/** Metro fares where a metro exists, in INR. */
 export const METRO: Record<string, { currency: string; fare: BandedFare }> = {
   delhi: { currency: 'INR', fare: banded([[2, 10, 10], [5, 20, 20], [12, 30, 30], [21, 40, 40], [32, 50, 50], [999, 60, 60]], 60, 33, 14) },
   mumbai: { currency: 'INR', fare: banded([[3, 10, 10], [12, 20, 30], [999, 40, 80]], 40, 32, 14) },
-  japan: { currency: 'JPY', fare: banded([[6, 180, 180], [11, 220, 220], [19, 260, 260], [999, 300, 330]], 50, 35, 12) },
-  paris: { currency: 'EUR', fare: banded([[999, 2.5, 2.5]], 50, 30, 12) },
+  ...Object.fromEntries(['noida', 'gurugram', 'navi-mumbai', 'pune', 'bengaluru', 'chennai', 'kolkata', 'hyderabad', 'kochi', 'ahmedabad', 'surat', 'jaipur', 'lucknow'].map((id) => [id, CITY_METRO])),
 }
 
 export type FareScope = 'destination' | 'country' | 'generic'

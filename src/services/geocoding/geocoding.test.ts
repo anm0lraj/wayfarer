@@ -4,42 +4,43 @@ import { mockGeocoding } from './mock'
 import { createNominatim, MIN_GAP_MS, parseRows } from './nominatim'
 
 const bali = { lat: -8.65, lng: 115.2 }
+const candolim = { lat: 15.52, lng: 73.76 }
 
 describe('mock geocoder', () => {
   it('finds places by name, address or area, ignoring case and accents', async () => {
-    expect((await mockGeocoding.search('CAFE de flore')).map((r) => r.name)).toEqual(['Café de Flore'])
-    expect((await mockGeocoding.search('seminyak')).map((r) => r.name)).toEqual(['Petitenget Beach'])
+    expect((await mockGeocoding.search('CAFE mondegar')).map((r) => r.name)).toEqual(['Café Mondegar'])
+    expect((await mockGeocoding.search('calangute')).map((r) => r.name)).toEqual(['Calangute Beach'])
     expect(await mockGeocoding.search('zzzz nothing')).toEqual([])
     expect(await mockGeocoding.search('   ')).toEqual([])
   })
 
   it('sorts by distance to the trip and is deterministic', async () => {
-    const nearBali = await mockGeocoding.search('bali', bali)
-    expect(nearBali.map((r) => r.id)).toEqual((await mockGeocoding.search('bali', bali)).map((r) => r.id))
-    expect(nearBali[0]!.name).toBe('Petitenget Beach') // Seminyak is the closest of the four
-    const nearUbud = await mockGeocoding.search('bali', { lat: -8.5, lng: 115.26 })
-    expect(nearUbud[0]!.name).toBe('Warung Babi Guling Ibu Oka')
+    const nearCandolim = await mockGeocoding.search('goa', candolim)
+    expect(nearCandolim.map((r) => r.id)).toEqual((await mockGeocoding.search('goa', candolim)).map((r) => r.id))
+    expect(nearCandolim[0]!.name).toBe('Fisherman’s Wharf')
+    const nearPanaji = await mockGeocoding.search('goa', { lat: 15.49, lng: 73.83 })
+    expect(nearPanaji[0]!.name).toBe('Fontainhas Latin Quarter')
     const rajasthan = await mockGeocoding.search('rajasthan', { lat: 24.58, lng: 73.68 })
     expect(rajasthan[0]!.name).toBe('City Palace Udaipur')
   })
 
   it('covers the demo destinations and returns at most five', async () => {
-    for (const q of ['bali', 'goa', 'tokyo', 'paris', 'jaipur', 'delhi', 'udaipur']) expect((await mockGeocoding.search(q)).length, q).toBeGreaterThan(0)
+    for (const q of ['goa', 'mumbai', 'kochi', 'jaipur', 'delhi', 'udaipur']) expect((await mockGeocoding.search(q)).length, q).toBeGreaterThan(0)
     expect((await mockGeocoding.search('a')).length).toBeLessThanOrEqual(5)
   })
 
   it('names a spot that is next to a known place, and has nothing for open sea', async () => {
-    const hit = await mockGeocoding.reverse({ lat: 48.8607, lng: 2.3377 })
-    expect(hit?.name).toBe('Louvre Museum')
-    expect(hit?.point).toEqual({ lat: 48.8607, lng: 2.3377 })
+    const hit = await mockGeocoding.reverse({ lat: 18.9221, lng: 72.8348 })
+    expect(hit?.name).toBe('Gateway of India')
+    expect(hit?.point).toEqual({ lat: 18.9221, lng: 72.8348 })
     expect(await mockGeocoding.reverse({ lat: 0, lng: 0 })).toBeUndefined()
   })
 
   it('honours a cancelled request', async () => {
     const ctl = new AbortController()
     ctl.abort()
-    await expect(mockGeocoding.search('bali', undefined, ctl.signal)).rejects.toMatchObject({ name: 'AbortError' })
-    await expect(mockGeocoding.reverse(bali, ctl.signal)).rejects.toMatchObject({ name: 'AbortError' })
+    await expect(mockGeocoding.search('goa', undefined, ctl.signal)).rejects.toMatchObject({ name: 'AbortError' })
+    await expect(mockGeocoding.reverse(candolim, ctl.signal)).rejects.toMatchObject({ name: 'AbortError' })
   })
 })
 

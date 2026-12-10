@@ -33,10 +33,10 @@ export default defineDoc({
       title: 'Ratios',
       render: () => (
         <>
-          <Cell label="4/3 (default)"><div className="w-64"><ImageCard src={img('p-uluwatu-temple')} alt="" title="Uluwatu Temple" subtitle="Clifftop temple · sunset Kecak" /></div></Cell>
-          <Cell label="16/9 + meta"><div className="w-72"><ImageCard src={img('bali')} alt="" ratio="16/9" title="Bali" subtitle="Indonesia" meta="from ₹4,500/day" /></div></Cell>
-          <Cell label="3/4 + badge"><div className="w-48"><ImageCard src={img('p-tegallalang')} alt="" ratio="3/4" title="Tegallalang" badge={<Badge tone="primary" className="bg-surface/95 shadow-sm">Nature</Badge>} /></div></Cell>
-          <Cell label="1/1"><div className="w-48"><ImageCard src={img('r-warung-sari')} alt="" ratio="1/1" title="Warung Sari" subtitle="Balinese · ₹₹" /></div></Cell>
+          <Cell label="4/3 (default)"><div className="w-64"><ImageCard src={img('p-bom-jesus')} alt="" title="Basilica of Bom Jesus" subtitle="Baroque basilica · Old Goa" /></div></Cell>
+          <Cell label="16/9 + meta"><div className="w-72"><ImageCard src={img('goa')} alt="" ratio="16/9" title="Goa" subtitle="India" meta="from ₹4,500/day" /></div></Cell>
+          <Cell label="3/4 + badge"><div className="w-48"><ImageCard src={img('p-spice-farm')} alt="" ratio="3/4" title="Spice Plantation" badge={<Badge tone="primary" className="bg-surface/95 shadow-sm">Nature</Badge>} /></div></Cell>
+          <Cell label="1/1"><div className="w-48"><ImageCard src={img('r-casa-xacuti')} alt="" ratio="1/1" title="Casa Xacuti" subtitle="Goan · ₹₹" /></div></Cell>
         </>
       ),
     },
@@ -47,7 +47,7 @@ export default defineDoc({
       render: () => (
         <>
           <Cell label="generated illustration"><div className="w-64"><ImageCard src={placeholderImage('ds-temple-hike', '', [4, 3])} alt="" title="Hidden temple hike" subtitle="Custom activity" /></div></Cell>
-          <Cell label="long text"><div className="w-64"><ImageCard src={img('p-tanah-lot')} alt="" title="Tanah Lot Temple at low tide, west coast" subtitle="A sea temple on a rock just off the shore, reachable on foot when the tide is out. Busy at sunset." /></div></Cell>
+          <Cell label="long text"><div className="w-64"><ImageCard src={img('alibaug-kolaba-fort')} alt="" title="Kolaba Fort at low tide, Alibaug" subtitle="A Maratha sea fort just off the shore, reachable on foot when the tide is out. Busy at sunset." /></div></Cell>
         </>
       ),
     },

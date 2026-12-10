@@ -28,7 +28,7 @@ export default defineDoc({
       render: () => (
         <>
           <Cell label="title + description" wide><PageHeader title="Your trips" description="Your next adventure starts here." /></Cell>
-          <Cell label="with actions" wide><PageHeader title="Bookings" description="Everything you’ve saved for Bali." actions={<Button><Plus aria-hidden className="size-5" />Add booking</Button>} /></Cell>
+          <Cell label="with actions" wide><PageHeader title="Bookings" description="Everything you’ve saved for Goa." actions={<Button><Plus aria-hidden className="size-5" />Add booking</Button>} /></Cell>
         </>
       ),
     },

@@ -67,7 +67,7 @@ function ShareForm({ trip, published }: { trip: TripWithState; published?: Publi
           <div className="space-y-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="share-desc" className="text-sm font-medium">Description</label>
-              <textarea id="share-desc" rows={3} maxLength={400} value={description} onChange={(e) => setDescription(e.target.value)} className={field} placeholder="Five days of sunsets, temples and street food in Bali…" />
+              <textarea id="share-desc" rows={3} maxLength={400} value={description} onChange={(e) => setDescription(e.target.value)} className={field} placeholder="Five days of sunsets, churches and seafood in Goa…" />
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="share-tips" className="text-sm font-medium">Tips for other travellers (one per line, optional)</label>

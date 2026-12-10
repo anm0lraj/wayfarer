@@ -9,7 +9,7 @@ function DeleteTripConfirm() {
   return (
     <>
       <Button variant="danger" onClick={() => setOpen(true)}>Delete trip</Button>
-      <ResponsiveSheet open={open} onOpenChange={setOpen} wide="dialog" title="Delete “5 Days in Bali”?" description="Its days, bookings and memories are removed from this device and every device you sync with. This can’t be undone.">
+      <ResponsiveSheet open={open} onOpenChange={setOpen} wide="dialog" title="Delete “5 Days in Goa”?" description="Its days, bookings and memories are removed from this device and every device you sync with. This can’t be undone.">
         <div className="flex flex-wrap justify-end gap-2 pt-2">
           <Button variant="secondary" onClick={() => setOpen(false)}>Keep trip</Button>
           <Button variant="danger" onClick={() => setOpen(false)}>Delete trip</Button>

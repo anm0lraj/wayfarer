@@ -20,12 +20,12 @@ afterEach(() => { vi.unstubAllGlobals(); Reflect.deleteProperty(navigator, 'medi
 
 describe('what can be captured depends on where it will be stored', () => {
   it('offers video when files stay on the device', async () => {
-    renderApp('/trips/trip-bali/memories/new')
+    renderApp('/trips/trip-goa/memories/new')
     expect(await screen.findByRole('button', { name: /Video/ })).toBeInTheDocument()
   })
 
   it('hides video when the backend only stores photos and voice notes', async () => {
-    renderApp('/trips/trip-bali/memories/new', { storage: { ...storageService, limits: FIRESTORE_MEDIA_LIMITS } })
+    renderApp('/trips/trip-goa/memories/new', { storage: { ...storageService, limits: FIRESTORE_MEDIA_LIMITS } })
     expect(await screen.findByRole('button', { name: /Photo/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Voice note/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Video/ })).toBeNull()
@@ -35,7 +35,7 @@ describe('what can be captured depends on where it will be stored', () => {
     // jsdom cannot record; pretend the browser can so the recording screen shows.
     vi.stubGlobal('MediaRecorder', class {})
     Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: vi.fn() }, configurable: true })
-    renderApp('/trips/trip-bali/memories/new', { storage: { ...storageService, limits: FIRESTORE_MEDIA_LIMITS } })
+    renderApp('/trips/trip-goa/memories/new', { storage: { ...storageService, limits: FIRESTORE_MEDIA_LIMITS } })
     await userEvent.click(await screen.findByRole('button', { name: /Voice note/ }))
     expect(await screen.findByText(/up to 90 seconds/)).toBeInTheDocument()
   })

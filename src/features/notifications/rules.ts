@@ -14,7 +14,7 @@ export interface NotificationCandidate {
 }
 
 export interface RuleContext {
-  trip: { id: string; /** Destination name, e.g. "Bali". */ place: string; title: string; startDate: string; endDate: string; timezone: string; effectiveState: TripState }
+  trip: { id: string; /** Destination name, e.g. "Goa". */ place: string; title: string; startDate: string; endDate: string; timezone: string; effectiveState: TripState }
   days: ItineraryDay[]
   items: ItineraryItem[]
   bookings: Booking[]

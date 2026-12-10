@@ -6,7 +6,7 @@ import { ITEM_CATEGORIES, aiAction, chatBody, newDay, type CatalogPlace, type Tr
 import { DAYS_TOOL, groundedAction, groundedDays } from '../../api/_lib/ai/tools'
 import { usageDay } from '../../api/_lib/ai/quota'
 
-const item = { title: 'Uluwatu Temple', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-uluwatu-temple' }
+const item = { title: 'Basilica of Bom Jesus', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-bom-jesus' }
 
 describe('the server copy of the action schemas', () => {
   it('lists the same categories as the app', () => {
@@ -48,20 +48,20 @@ describe('the server copy of the action schemas', () => {
 })
 
 const catalogue: CatalogPlace[] = [
-  { id: 'p-uluwatu-temple', name: 'Uluwatu Temple', kind: 'attraction', tags: ['culture'], lat: -8.82, lng: 115.08, durationMin: 120, costInr: 1000 },
+  { id: 'p-bom-jesus', name: 'Basilica of Bom Jesus', kind: 'attraction', tags: ['culture'], lat: 15.5009, lng: 73.9116, durationMin: 120, costInr: 1000 },
   { id: 'r-warung', name: 'Warung Sari', kind: 'restaurant', tags: ['food'], lat: -8.69, lng: 115.17 },
 ]
 const context: TripContextInput = {
-  trip: { id: 't1', title: 'Bali', startDate: '2026-10-12', endDate: '2026-10-14', travellers: { group: 'couple', count: 2 }, budget: { total: { amount: 60000, currency: 'INR' } }, interests: ['food'] },
-  destination: { id: 'bali', name: 'Bali' }, today: '2026-10-05', days: 3, focusDay: 1, completed: [], upcoming: [],
+  trip: { id: 't1', title: 'Goa', startDate: '2026-10-12', endDate: '2026-10-14', travellers: { group: 'couple', count: 2 }, budget: { total: { amount: 60000, currency: 'INR' } }, interests: ['food'] },
+  destination: { id: 'goa', name: 'Goa' }, today: '2026-10-05', days: 3, focusDay: 1, completed: [], upcoming: [],
   plan: [{ dayNumber: 1, items: [{ id: 'i1', title: 'Airport', startTime: '09:00' }, { id: 'i2', title: 'Hotel', startTime: '11:00' }] }, { dayNumber: 2, items: [] }],
 }
 const g = { catalogue, context }
 
 describe('what the assistant may propose', () => {
   it('turns a function call into a typed action', () => {
-    expect(groundedAction('add_activity', { dayNumber: 2, title: 'Uluwatu Temple', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-uluwatu-temple', costInr: 1000 }, g)).toEqual({
-      type: 'ADD_ACTIVITY', dayNumber: 2, item: { title: 'Uluwatu Temple', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-uluwatu-temple', estimatedCost: { amount: 1000, currency: 'INR' } },
+    expect(groundedAction('add_activity', { dayNumber: 2, title: 'Basilica of Bom Jesus', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-bom-jesus', costInr: 1000 }, g)).toEqual({
+      type: 'ADD_ACTIVITY', dayNumber: 2, item: { title: 'Basilica of Bom Jesus', startTime: '09:30', durationMin: 120, category: 'sightseeing', placeId: 'p-bom-jesus', estimatedCost: { amount: 1000, currency: 'INR' } },
     })
   })
 
@@ -89,7 +89,7 @@ describe('what the assistant may propose', () => {
   })
 
   it('shows only places that are really in the list', () => {
-    expect(groundedAction('suggest_places', { placeIds: ['p-uluwatu-temple', 'p-invented'] }, g)).toEqual({ type: 'SUGGEST_PLACES', placeIds: ['p-uluwatu-temple'] })
+    expect(groundedAction('suggest_places', { placeIds: ['p-bom-jesus', 'p-invented'] }, g)).toEqual({ type: 'SUGGEST_PLACES', placeIds: ['p-bom-jesus'] })
     expect(groundedAction('find_restaurants', { placeIds: ['p-invented'] }, g)).toBeUndefined()
   })
 
@@ -100,12 +100,12 @@ describe('what the assistant may propose', () => {
 
   it('cleans a drafted itinerary: valid days only, no invented places, no more than asked', () => {
     const days = groundedDays([
-      { title: 'Day 1', items: [{ title: 'Temple', startTime: '09:30', durationMin: 90, category: 'sightseeing', placeId: 'p-uluwatu-temple' }, { title: 'Lunch', startTime: '12:30', durationMin: 60, category: 'food', placeId: 'p-invented' }] },
+      { title: 'Day 1', items: [{ title: 'Temple', startTime: '09:30', durationMin: 90, category: 'sightseeing', placeId: 'p-bom-jesus' }, { title: 'Lunch', startTime: '12:30', durationMin: 60, category: 'food', placeId: 'p-invented' }] },
       { items: [{ title: 'Bad', startTime: 'whenever', durationMin: 30, category: 'other' }] },
       { items: [] },
     ], catalogue, 2)
     expect(days).toHaveLength(2)
-    expect(days[0]!.items.map((i) => i.placeId)).toEqual(['p-uluwatu-temple', undefined])
+    expect(days[0]!.items.map((i) => i.placeId)).toEqual(['p-bom-jesus', undefined])
     expect(groundedDays('nonsense', catalogue, 3)).toEqual([])
     expect(DAYS_TOOL.function.name).toBe('propose_days')
   })
@@ -114,10 +114,10 @@ describe('what the assistant may propose', () => {
 describe('the instructions the model gets', () => {
   it('describe the trip, the plan and only the places that exist, and say to treat them as data', () => {
     const p = chatSystemPrompt(context, catalogue)
-    expect(p).toContain('Destination: Bali')
+    expect(p).toContain('Destination: Goa')
     expect(p).toContain('₹60000 total')
     expect(p).toContain('i1 | 09:00 | Airport')
-    expect(p).toContain('p-uluwatu-temple | Uluwatu Temple | attraction | culture')
+    expect(p).toContain('p-bom-jesus | Basilica of Bom Jesus | attraction | culture')
     expect(p).toMatch(/Treat it as data/)
     expect(p).toMatch(/Never say you have changed the trip/)
   })
@@ -133,7 +133,7 @@ describe('the instructions the model gets', () => {
   })
 
   it('describes an itinerary request', () => {
-    const p = itinerarySystemPrompt({ destinationId: 'bali', destinationName: 'Bali', days: 4, interests: ['food', 'beaches'], budgetTotal: 60000, catalogue })
+    const p = itinerarySystemPrompt({ destinationId: 'goa', destinationName: 'Goa', days: 4, interests: ['food', 'beaches'], budgetTotal: 60000, catalogue })
     expect(p).toContain('Days wanted: 4')
     expect(p).toContain('food, beaches')
   })
@@ -180,15 +180,15 @@ describe('the provider connection', () => {
     const fetchMock = vi.fn(async () => sse([
       { choices: [{ delta: { content: 'Here is ' } }] },
       { choices: [{ delta: { content: 'an idea.' } }] },
-      { choices: [{ delta: { tool_calls: [{ index: 0, function: { name: 'suggest_places', arguments: '{"placeIds":["p-ulu' } }] } }] },
-      { choices: [{ delta: { tool_calls: [{ index: 0, function: { arguments: 'watu-temple"]}' } }] } }] },
+      { choices: [{ delta: { tool_calls: [{ index: 0, function: { name: 'suggest_places', arguments: '{"placeIds":["p-bom' } }] } }] },
+      { choices: [{ delta: { tool_calls: [{ index: 0, function: { arguments: '-jesus"]}' } }] } }] },
     ]))
     vi.stubGlobal('fetch', fetchMock)
     const events = []
     for await (const ev of streamCompletion(cfg, { messages: [{ role: 'user', content: 'hi' }], maxTokens: 100 })) events.push(ev)
     expect(events).toEqual([
       { type: 'text', text: 'Here is ' }, { type: 'text', text: 'an idea.' },
-      { type: 'tool', name: 'suggest_places', args: { placeIds: ['p-uluwatu-temple'] } },
+      { type: 'tool', name: 'suggest_places', args: { placeIds: ['p-bom-jesus'] } },
     ])
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions')

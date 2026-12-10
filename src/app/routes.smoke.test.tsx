@@ -12,14 +12,14 @@ import { useTripDraft } from '@/features/trips/create/draftStore'
  * no crash. This is the cheap guard against a screen silently regressing to a stub or an error boundary.
  */
 const SIGNED_IN = [
-  '/', '/trips', '/trips/new/destination', '/explore', '/explore/itineraries', '/explore/bali', '/ai', '/profile', '/profile/saved', '/saved',
+  '/', '/trips', '/trips/new/destination', '/explore', '/explore/itineraries', '/explore/goa', '/ai', '/profile', '/profile/saved', '/saved',
   '/settings', '/notifications', '/onboarding/you',
-  '/trips/trip-bali', '/trips/trip-bali/itinerary', '/trips/trip-bali/itinerary/day/2', '/trips/trip-bali/map', '/trips/trip-bali/bookings',
-  '/trips/trip-bali/bookings/hotels', '/trips/trip-bali/bookings/hotels/h-sunset-boutique', '/trips/trip-bali/bookings/flights', '/trips/trip-bali/bookings/trains', '/trips/trip-bali/bookings/buses', '/trips/trip-bali/bookings/local', '/trips/trip-bali/checklist',
-  '/trips/trip-bali/memories', '/trips/trip-bali/memories/new', '/trips/trip-bali/stories/new', '/trips/trip-bali/share', '/trips/trip-bali/ai',
-  '/trips/trip-goa/stories/story-goa-1',
+  '/trips/trip-goa', '/trips/trip-goa/itinerary', '/trips/trip-goa/itinerary/day/2', '/trips/trip-goa/map', '/trips/trip-goa/bookings',
+  '/trips/trip-goa/bookings/hotels', '/trips/trip-goa/bookings/hotels/h-sunset-boutique', '/trips/trip-goa/bookings/flights', '/trips/trip-goa/bookings/trains', '/trips/trip-goa/bookings/buses', '/trips/trip-goa/bookings/local', '/trips/trip-goa/checklist',
+  '/trips/trip-goa/memories', '/trips/trip-goa/memories/new', '/trips/trip-goa/stories/new', '/trips/trip-goa/share', '/trips/trip-goa/ai',
+  '/trips/trip-jaipur/stories/story-jaipur-1',
 ]
-const PUBLIC = ['/t/7-days-in-japan-food-culture-k7p2', '/signin', '/explore/itineraries', '/privacy', '/terms', '/credits']
+const PUBLIC = ['/t/7-days-in-kerala-food-backwaters-k7p2', '/signin', '/explore/itineraries', '/privacy', '/terms', '/credits']
 
 beforeAll(() => installMockApi())
 beforeEach(async () => {
@@ -49,13 +49,13 @@ describe('routes render real screens', () => {
   })
 
   it('Live Trip renders while a trip is active', async () => {
-    useClockStore.setState({ simulatedNow: '2026-10-13T10:30:00+08:00' })
-    renderApp('/trips/trip-bali/live')
+    useClockStore.setState({ simulatedNow: '2026-10-13T10:30:00+05:30' })
+    renderApp('/trips/trip-goa/live')
     await expectRealScreen()
   })
 
   // A page that is nothing but a state (not found, not live, error) still needs a level-1 heading that names it.
-  it.each(['/trips/nope', '/trips/trip-bali/live', '/explore/atlantis', '/definitely/not/here', '/trips/nope/live'])('state-only page %s has an h1', async (path) => {
+  it.each(['/trips/nope', '/trips/trip-goa/live', '/explore/atlantis', '/definitely/not/here', '/trips/nope/live'])('state-only page %s has an h1', async (path) => {
     renderApp(path)
     await waitFor(() => expect(document.querySelectorAll('h1').length).toBe(1), { timeout: 4000 })
   })

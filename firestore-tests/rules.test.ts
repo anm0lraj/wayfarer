@@ -17,11 +17,11 @@ const google = (uid: string, email: string) => as(uid, { email, email_verified: 
 /** A published page with every field the app defines. */
 const page = (id: string, over: Record<string, unknown> = {}) => ({
   id, slug: `${id}-slug`, ownerId: 'owner', ownerName: 'Owner', visibility: 'public', title: 'Public', description: 'A trip.', coverImage: '',
-  destinationIds: ['bali'], durationDays: 3, budgetRange: [], travelStyle: 'Budget', tips: [], likeCount: 0, saveCount: 0, publishedAt: '2026-10-01T00:00:00.000Z',
+  destinationIds: ['goa'], durationDays: 3, budgetRange: [], travelStyle: 'Budget', tips: [], likeCount: 0, saveCount: 0, publishedAt: '2026-10-01T00:00:00.000Z',
   snapshot: { days: [], items: [], places: [], memories: [] }, ...over,
 })
 
-const trip = (extra: Record<string, unknown> = {}) => ({ id: 't1', ownerId: 'owner', title: 'Bali', members: { owner: 'owner' }, ...extra })
+const trip = (extra: Record<string, unknown> = {}) => ({ id: 't1', ownerId: 'owner', title: 'Goa', members: { owner: 'owner' }, ...extra })
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({ projectId: 'demo-wayfarer', firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 } })
@@ -35,7 +35,7 @@ beforeEach(async () => {
     const db = ctx.firestore()
     await db.doc('trips/t1').set(trip({ members: { owner: 'owner', ed: 'editor', vw: 'viewer' } }))
     await db.doc('trips/t1/items/i1').set({ id: 'i1', tripId: 't1', title: 'Temple' })
-    await db.doc('invites/t1__amy@example.com').set({ tripId: 't1', tripTitle: 'Bali', email: 'amy@example.com', role: 'editor', status: 'pending', invitedBy: 'owner' })
+    await db.doc('invites/t1__amy@example.com').set({ tripId: 't1', tripTitle: 'Goa', email: 'amy@example.com', role: 'editor', status: 'pending', invitedBy: 'owner' })
     await db.doc('publicTrips/p1').set(page('p1', { title: 'Public' }))
     await db.doc('publicTrips/p-link').set(page('p-link', { title: 'Unlisted', visibility: 'link' }))
   })
@@ -56,9 +56,9 @@ describe('trips', () => {
   })
 
   it('the owner can edit and share; an editor can edit but not change who has access or who owns it', async () => {
-    await assertSucceeds(as('owner').doc('trips/t1').update({ title: 'Bali!' }))
+    await assertSucceeds(as('owner').doc('trips/t1').update({ title: 'Goa!' }))
     await assertSucceeds(as('owner').doc('trips/t1').update({ 'members.new': 'viewer' }))
-    await assertSucceeds(as('ed').doc('trips/t1').update({ title: 'Bali edit' }))
+    await assertSucceeds(as('ed').doc('trips/t1').update({ title: 'Goa edit' }))
     await assertFails(as('ed').doc('trips/t1').update({ 'members.ed': 'owner' }))
     await assertFails(as('ed').doc('trips/t1').update({ ownerId: 'ed' }))
     await assertFails(as('vw').doc('trips/t1').update({ title: 'nope' }))
@@ -208,16 +208,16 @@ describe('finding published trips', () => {
   })
 
   it('a short link opens its page without being listable', async () => {
-    await env.withSecurityRulesDisabled(async (ctx) => { await ctx.firestore().doc('publicSlugs/bali-ab12').set({ publicTripId: 'p-link', ownerId: 'owner' }) })
-    await assertSucceeds(as(null).doc('publicSlugs/bali-ab12').get())
+    await env.withSecurityRulesDisabled(async (ctx) => { await ctx.firestore().doc('publicSlugs/goa-ab12').set({ publicTripId: 'p-link', ownerId: 'owner' }) })
+    await assertSucceeds(as(null).doc('publicSlugs/goa-ab12').get())
     await assertFails(as(null).collection('publicSlugs').get())
     await assertSucceeds(as('owner').doc('publicSlugs/new-1').set({ publicTripId: 'p1', ownerId: 'owner' }))
     await assertFails(as('amy').doc('publicSlugs/new-2').set({ publicTripId: 'p1', ownerId: 'owner' })) // not yours to claim
-    await assertSucceeds(as('owner').doc('publicSlugs/bali-ab12').set({ publicTripId: 'p-link', ownerId: 'owner' })) // republishing rewrites it
-    await assertFails(as('amy').doc('publicSlugs/bali-ab12').set({ publicTripId: 'p1', ownerId: 'amy' })) // not hers to take over
-    await assertFails(as('owner').doc('publicSlugs/bali-ab12').set({ publicTripId: 'p-link', ownerId: 'amy' })) // nor to hand away
-    await assertFails(as('amy').doc('publicSlugs/bali-ab12').delete())
-    await assertSucceeds(as('owner').doc('publicSlugs/bali-ab12').delete())
+    await assertSucceeds(as('owner').doc('publicSlugs/goa-ab12').set({ publicTripId: 'p-link', ownerId: 'owner' })) // republishing rewrites it
+    await assertFails(as('amy').doc('publicSlugs/goa-ab12').set({ publicTripId: 'p1', ownerId: 'amy' })) // not hers to take over
+    await assertFails(as('owner').doc('publicSlugs/goa-ab12').set({ publicTripId: 'p-link', ownerId: 'amy' })) // nor to hand away
+    await assertFails(as('amy').doc('publicSlugs/goa-ab12').delete())
+    await assertSucceeds(as('owner').doc('publicSlugs/goa-ab12').delete())
   })
 
   it('photos on a published page are readable by anyone, writable only by the publisher, and kept small', async () => {
@@ -400,12 +400,12 @@ describe('feedback', () => {
 describe('everything else', () => {
   it('is closed', async () => {
     await assertFails(as('owner').doc('admin/config').get())
-    await assertFails(as('owner').doc('places/p-dps').set({ name: 'x' }))
+    await assertFails(as('owner').doc('places/p-goi').set({ name: 'x' }))
   })
 })
 
 describe('invitations', () => {
-  const invite = (over: Record<string, unknown> = {}) => ({ tripId: 't1', tripTitle: 'Bali', email: 'bob@example.com', role: 'viewer', status: 'pending', invitedBy: 'owner', ...over })
+  const invite = (over: Record<string, unknown> = {}) => ({ tripId: 't1', tripTitle: 'Goa', email: 'bob@example.com', role: 'viewer', status: 'pending', invitedBy: 'owner', ...over })
 
   it('only the trip owner can invite, by email, as editor or viewer', async () => {
     await assertSucceeds(as('owner').doc('invites/t1__bob@example.com').set(invite()))

@@ -12,7 +12,7 @@ function SheetDemo({ wide, phone }: { wide?: 'panel' | 'dialog'; phone?: 'sheet'
       <Button variant="secondary" onClick={() => setOpen(true)}>Add activity</Button>
       <ResponsiveSheet open={open} onOpenChange={setOpen} title="Add activity" description="Day 2 · Tue 13 Oct" wide={wide} phone={phone}>
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setOpen(false) }}>
-          <Input label="Name" defaultValue="Sunset at Tanah Lot" />
+          <Input label="Name" defaultValue="Sunset at Chapora Fort" />
           <Input label="Start time" type="time" defaultValue="17:30" />
           <Button type="submit">Add to Day 2</Button>
         </form>

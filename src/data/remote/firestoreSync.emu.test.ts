@@ -58,7 +58,7 @@ const existsAsAdmin = async (path: string) =>
   (await fetch(`http://127.0.0.1:8080/v1/projects/demo-wayfarer/databases/(default)/documents/${path}`, { headers: { Authorization: 'Bearer owner' } })).status === 200
 
 const T0 = '2026-10-01T10:00:00.000Z'
-const trip = (ownerId: string) => ({ id: 't1', ownerId, title: 'Bali', state: 'planning', createdAt: T0, updatedAt: T0 })
+const trip = (ownerId: string) => ({ id: 't1', ownerId, title: 'Goa', state: 'planning', createdAt: T0, updatedAt: T0 })
 const item = (title: string, updatedAt = T0) => ({ id: 'i1', tripId: 't1', dayId: 'd1', title, position: 0, createdAt: T0, updatedAt })
 
 beforeAll(async () => {
@@ -84,7 +84,7 @@ describe('sending local changes', () => {
   it('stores a trip under its owner, its contents beneath it, and records who may see it', async () => {
     await ownerCreatesSharedTrip()
     expect(await remote('trips/t1')).toMatchObject({
-      title: 'Bali', ownerId: people.owner.uid,
+      title: 'Goa', ownerId: people.owner.uid,
       members: { [people.owner.uid]: 'owner', [people.editor.uid]: 'editor', [people.viewer.uid]: 'viewer' },
     })
     expect(await remote('trips/t1/items/i1')).toMatchObject({ title: 'Temple', tripId: 't1' })
@@ -171,7 +171,7 @@ describe('pulling remote changes', () => {
     await ownerCreatesSharedTrip()
     await onDevice('editor')
     expect(await pullFromFirestore(people.editor.uid)).toBeGreaterThan(0)
-    expect(await db.trips.get('t1')).toMatchObject({ title: 'Bali' })
+    expect(await db.trips.get('t1')).toMatchObject({ title: 'Goa' })
     expect((await db.trips.get('t1')) as object).not.toHaveProperty('members')
     expect(await db.items.get('i1')).toMatchObject({ title: 'Temple' })
   })

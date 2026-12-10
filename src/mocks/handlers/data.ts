@@ -34,7 +34,7 @@ export const dataHandlers = [
     const p = new URL(request.url).searchParams
     const list = (p.get('amenities') ?? '').split(',').filter(Boolean)
     const types = (p.get('propertyTypes') ?? '').split(',').filter(Boolean)
-    let hotels = await db.hotels.where('destinationId').equals(p.get('destinationId') ?? 'bali').toArray()
+    let hotels = await db.hotels.where('destinationId').equals(p.get('destinationId') ?? 'goa').toArray()
     hotels = hotels.filter((h) =>
       (!p.get('minPrice') || h.pricePerNight.amount >= Number(p.get('minPrice'))) &&
       (!p.get('maxPrice') || h.pricePerNight.amount <= Number(p.get('maxPrice'))) &&

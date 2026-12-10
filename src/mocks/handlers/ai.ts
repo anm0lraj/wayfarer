@@ -85,7 +85,7 @@ interface Reply { text: string; actions: AIAction[] }
 async function reply(prompt: string, ctx?: TripContext): Promise<Reply> {
   const q = prompt.toLowerCase()
   const where = ctx?.destination?.name ?? 'your destination'
-  const places = await placesFor(ctx?.destination?.id ?? 'bali')
+  const places = await placesFor(ctx?.destination?.id ?? 'goa')
   const day = dayFor(q, ctx)
   const evening = /evening|tonight|sunset/.test(q)
 

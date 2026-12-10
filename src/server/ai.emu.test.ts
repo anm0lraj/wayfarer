@@ -63,8 +63,8 @@ afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 
 const catalogue = [{ id: 'p-ulu', name: 'Uluwatu', kind: 'attraction', tags: ['culture'], lat: -8.8, lng: 115.0 }]
 const context = {
-  trip: { id: 't1', title: 'Bali', startDate: '2026-10-12', endDate: '2026-10-14', travellers: { group: 'couple', count: 2 }, budget: {}, interests: [] },
-  destination: { id: 'bali', name: 'Bali' }, today: '2026-10-05', days: 3, focusDay: 1, completed: [], upcoming: [],
+  trip: { id: 't1', title: 'Goa', startDate: '2026-10-12', endDate: '2026-10-14', travellers: { group: 'couple', count: 2 }, budget: {}, interests: [] },
+  destination: { id: 'goa', name: 'Goa' }, today: '2026-10-05', days: 3, focusDay: 1, completed: [], upcoming: [],
 }
 const ask = (path: string, body: unknown, bearer: string | null = token) =>
   new Request(`https://wayfarer.test${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}) }, body: JSON.stringify(body) })
@@ -160,7 +160,7 @@ describe('POST /api/ai/chat', () => {
 
 describe('POST /api/ai/itinerary and /regenerate-day', () => {
   const plan = { choices: [{ message: { tool_calls: [{ function: { arguments: JSON.stringify({ summary: 'A relaxed start.', days: [{ title: 'Day 1', items: [{ title: 'Temple', startTime: '09:30', durationMin: 90, category: 'sightseeing', placeId: 'p-ulu' }, { title: 'Dinner', startTime: '19:00', durationMin: 60, category: 'food', placeId: 'p-made-up' }] }] }) } }] } }] }
-  const body = { destinationId: 'bali', destinationName: 'Bali', days: 1, interests: ['food'], catalogue }
+  const body = { destinationId: 'goa', destinationName: 'Goa', days: 1, interests: ['food'], catalogue }
 
   it('returns a checked draft and charges three credits, only once it has one', async () => {
     providerReply = () => Response.json(plan)

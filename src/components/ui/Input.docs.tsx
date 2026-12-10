@@ -27,13 +27,13 @@ const input = defineDoc({
       stack: true,
       render: () => (
         <>
-          <Cell label="default + hint" wide><Input label="Trip name" hint="You can change this later." defaultValue="5 Days in Bali" /></Cell>
+          <Cell label="default + hint" wide><Input label="Trip name" hint="You can change this later." defaultValue="5 Days in Goa" /></Cell>
           <Cell label="placeholder" wide><Input label="Home city" placeholder="e.g. Bengaluru" /></Cell>
           <Cell label="hover" force="hover" wide><Input label="Travellers" type="number" defaultValue={2} /></Cell>
           <Cell label="focus-visible" force="focus" wide><Input label="Budget" defaultValue="60,000" /></Cell>
           <Cell label="error / invalid" wide><Input label="Budget" error="Enter an amount in rupees, like 60000." defaultValue="sixty" /></Cell>
           <Cell label="disabled" wide><Input label="Currency" defaultValue="INR" disabled /></Cell>
-          <Cell label="read-only" wide><Input label="Trip link" defaultValue="wayfarer.app/t/5-days-in-bali-ab12" readOnly /></Cell>
+          <Cell label="read-only" wide><Input label="Trip link" defaultValue="wayfarer.app/t/5-days-in-goa-ab12" readOnly /></Cell>
         </>
       ),
     },
@@ -76,7 +76,7 @@ const search = defineDoc({
       render: () => (
         <>
           <Cell label="empty" wide><SearchField label="Search destinations" placeholder="Where do you want to go?" /></Cell>
-          <Cell label="filled" wide><SearchField label="Search itineraries" defaultValue="Bali" /></Cell>
+          <Cell label="filled" wide><SearchField label="Search itineraries" defaultValue="Goa" /></Cell>
           <Cell label="focus-visible" force="focus" wide><SearchField label="Search places" placeholder="Temples, cafés, beaches…" /></Cell>
         </>
       ),

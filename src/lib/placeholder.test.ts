@@ -6,20 +6,21 @@ const svg = (url: string) => decodeURIComponent(url.replace('data:image/svg+xml;
 
 describe('generated illustrations', () => {
   it('are deterministic and differ per place', () => {
-    expect(placeholderImage('p-seminyak-beach')).toBe(placeholderImage('p-seminyak-beach'))
-    expect(placeholderImage('p-seminyak-beach')).not.toBe(placeholderImage('p-sanur-beach'))
+    expect(placeholderImage('p-candolim-beach')).toBe(placeholderImage('p-candolim-beach'))
+    expect(placeholderImage('p-candolim-beach')).not.toBe(placeholderImage('p-sinquerim'))
   })
 
   it('pick a scene that suits the kind of place', () => {
-    expect(svg(placeholderImage('r-warung-sari'))).toContain('<circle') // a plate
+    expect(svg(placeholderImage('r-casa-xacuti'))).toContain('<circle') // a plate
     expect(svg(placeholderImage('h-coral-resort1'))).toContain('rx=') // a pool
-    expect(svg(placeholderImage('p-tegallalang'))).not.toBe(svg(placeholderImage('p-uluwatu-temple')))
+    expect(svg(placeholderImage('p-spice-farm'))).not.toBe(svg(placeholderImage('p-mangueshi')))
   })
 
   it('match the scene to the place', () => {
     expect(sceneFor('delhi')).toBe('fort')
     expect(sceneFor('jodhpur')).toBe('fort')
-    expect(sceneFor('j-fushimi')).toBe('shrine')
+    expect(sceneFor('p-mangueshi')).toBe('temple')
+    expect(sceneFor('munnar-tea-gardens')).toBe('terraces')
     expect(sceneFor('manali')).toBe('mountains')
     expect(sceneFor('g-fort-aguada')).toBe('coast') // a sea fort with a lighthouse, not a Rajput palace
     expect(sceneFor('goa-3:Fish thali at the shack')).toBe('food') // seeded memories pass their caption
@@ -50,14 +51,13 @@ describe('generated illustrations', () => {
       if (/beach/.test(p.id)) expect(scene, p.id).toBe('coast')
     }
     for (const id of ['jaipur', 'udaipur', 'delhi']) expect(sceneFor(id)).toBe('fort')
-    for (const id of ['p-tegallalang', 'p-sidemen']) expect(sceneFor(id)).toBe('terraces')
-    expect(sceneFor('paris')).toBe('city')
-    expect(sceneFor('h-kayu-homestay1')).toBe('hotel')
+    for (const id of ['p-spice-farm', 'munnar-tea-gardens']) expect(sceneFor(id)).toBe('terraces')
+    expect(sceneFor('mumbai')).toBe('city')
+    expect(sceneFor('h-casa-homestay1')).toBe('hotel')
   })
 
   it('show the right landmark for known places', () => {
     expect(svg(placeholderImage('jodhpur'))).toMatch(/#2f6bff|#5a95ff|#8fb8ff|#3d7fe6/) // blue houses below the fort
-    expect(svg(placeholderImage('paris'))).toContain('#9a5a34') // an iron lattice tower
     expect(svg(placeholderImage('g-fort-aguada'))).toContain('#ff4b3a') // a striped lighthouse
     expect(svg(placeholderImage('goa-3:Fish thali at the shack'))).toContain('#c9d2df') // steel bowls of a thali
   })

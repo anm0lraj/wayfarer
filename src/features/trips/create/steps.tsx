@@ -66,7 +66,7 @@ export function DestinationStep() {
                 ))}
               </ol>
             )}
-            <SearchField label="Search destinations" placeholder="Goa, Japan, Paris, Bali…" value={term} onChange={(e) => setTerm(e.target.value)} />
+            <SearchField label="Search destinations" placeholder="Goa, Kochi, Jaipur, Manali…" value={term} onChange={(e) => setTerm(e.target.value)} />
             <div className="mt-3">
               {isPending ? (
                 <div className="space-y-2"><Skeleton className="h-12" /><Skeleton className="h-12" /></div>

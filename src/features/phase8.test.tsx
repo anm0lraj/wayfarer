@@ -23,14 +23,14 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('Available offline', () => {
   it('marks the trip, reports what is stored, and can be turned off', async () => {
-    renderApp('/trips/trip-bali')
+    renderApp('/trips/trip-goa')
     await userEvent.click(await screen.findByRole('button', { name: 'Make available offline' }))
     expect(await screen.findByRole('heading', { name: 'Available offline' })).toBeInTheDocument()
-    expect((await db.trips.get('trip-bali'))!.offlineAvailable).toBe(true)
+    expect((await db.trips.get('trip-goa'))!.offlineAvailable).toBe(true)
     expect(await screen.findByText(/5 days · \d+ stops · \d+ stays/)).toBeInTheDocument()
     expect(screen.getByText(/Map tiles are cached as you view them/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Turn off' }))
-    await waitFor(async () => expect((await db.trips.get('trip-bali'))!.offlineAvailable).toBe(false))
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))!.offlineAvailable).toBe(false))
   })
 })
 
@@ -78,8 +78,8 @@ describe('Navigation accessibility', () => {
   })
 
   it('moves focus when navigating between layouts, not only within one', async () => {
-    const router = renderApp('/t/7-days-in-japan-food-culture-k7p2') // public layout
-    await screen.findByRole('heading', { level: 1, name: /7 Days in Japan/ })
+    const router = renderApp('/t/7-days-in-kerala-food-backwaters-k7p2') // public layout
+    await screen.findByRole('heading', { level: 1, name: /7 Days in Kerala/ })
     await new Promise((r) => setTimeout(r, 500)) // first load: handled, no focus move
     expect(document.getElementById('main')).not.toHaveFocus()
     await act(() => router.navigate('/explore')) // app shell
@@ -89,8 +89,8 @@ describe('Navigation accessibility', () => {
   })
 
   it('names the trip tab in the title', async () => {
-    renderApp('/trips/trip-bali/itinerary')
-    await waitFor(() => expect(document.title).toBe('Itinerary · 5 Days in Bali · Wayfarer'), { timeout: 4000 })
+    renderApp('/trips/trip-goa/itinerary')
+    await waitFor(() => expect(document.title).toBe('Itinerary · 5 Days in Goa · Wayfarer'), { timeout: 4000 })
   })
 
   it('titles onboarding, which sits outside the app shell', async () => {
@@ -100,7 +100,7 @@ describe('Navigation accessibility', () => {
   })
 
   it('does not steal focus from an open sheet (itinerary details are a sheet on the same page)', async () => {
-    renderApp('/trips/trip-bali/itinerary/items/item-d1-3')
+    renderApp('/trips/trip-goa/itinerary/items/item-d1-3')
     const dialog = await screen.findByRole('dialog')
     await new Promise((r) => setTimeout(r, 500))
     expect(dialog.contains(document.activeElement)).toBe(true)

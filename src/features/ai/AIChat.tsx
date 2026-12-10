@@ -19,7 +19,7 @@ import { buildTripContext } from './context'
 import { useChat } from './useChat'
 
 const TRIP_PROMPTS = ['What should I do next?', 'Add a sunset viewpoint to Day 3', 'Suggest vegetarian restaurants near my last stop', 'Make Day 2 less hectic', 'I don’t want to wake up early on Day 2', 'Find the shortest route for Day 3']
-const GENERAL_PROMPTS = ['Plan a 5-day trip to Bali under ₹60,000', 'What should I do in Japan for 4 days?', 'Suggest vegetarian restaurants in Bali']
+const GENERAL_PROMPTS = ['Plan a 5-day trip to Goa under ₹60,000', 'What should I do in Kerala for 4 days?', 'Suggest vegetarian restaurants in Goa']
 
 interface AIChatProps {
   trip?: TripWithState

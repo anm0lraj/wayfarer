@@ -130,6 +130,9 @@ export function sociableHour(now: Date, timeZone: string): boolean {
   return h >= QUIET.from && h < QUIET.to
 }
 
-/** "bali" → "Bali": destination ids in this app are the lowercase place name (the catalogue is not stored on the server). */
+/** "goa" → "Goa": destination ids in this app are the lowercase place name (the catalogue is not stored on the server). */
+/** Names that are not just the id in title case. */
+const NAMES: Record<string, string> = { mcleodganj: 'McLeod Ganj' }
+
 export const placeName = (destinationId: string | undefined) =>
-  destinationId ? destinationId.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : 'your'
+  destinationId ? NAMES[destinationId] ?? destinationId.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : 'your'

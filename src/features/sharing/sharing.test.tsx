@@ -33,8 +33,8 @@ vi.mock('@/data/repositories', () => ({ collaboratorRepo: { list: async () => mo
 import { InvitationsCard } from './InvitationsCard'
 import { SharePeopleSheet } from './SharePeopleSheet'
 
-const trip = { id: 't1', title: '5 Days in Bali', ownerId: 'u1' } as TripWithState
-const invite = (over: Partial<Invite> = {}): Invite => ({ id: 't9__me@example.com', tripId: 't9', tripTitle: 'Goa Weekend', email: 'me@example.com', role: 'editor', status: 'pending', invitedBy: 'u2', inviterName: 'Ana', createdAt: '2026-10-01T00:00:00.000Z', ...over })
+const trip = { id: 't1', title: '5 Days in Goa', ownerId: 'u1' } as TripWithState
+const invite = (over: Partial<Invite> = {}): Invite => ({ id: 't9__me@example.com', tripId: 't9', tripTitle: 'Jaipur Weekend', email: 'me@example.com', role: 'editor', status: 'pending', invitedBy: 'u2', inviterName: 'Ana', createdAt: '2026-10-01T00:00:00.000Z', ...over })
 
 function renderWith(ui: React.ReactElement) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -59,14 +59,14 @@ describe('invitations on Home', () => {
     const user = userEvent.setup()
     renderWith(<InvitationsCard />)
 
-    expect(screen.getByText(/Ana invited you to “Goa Weekend”/)).toBeInTheDocument()
+    expect(screen.getByText(/Ana invited you to “Jaipur Weekend”/)).toBeInTheDocument()
     expect(screen.getByText(/Someone invited you to “Kyoto”/)).toBeInTheDocument()
     expect(screen.getByText('You can edit the trip')).toBeInTheDocument()
     expect(screen.getByText('You can view the trip')).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: 'Accept' })[0]!)
     expect(mocks.accept).toHaveBeenCalledWith(expect.objectContaining({ tripId: 't9', role: 'editor' }))
-    expect(await screen.findByText('You joined “Goa Weekend”')).toBeInTheDocument()
+    expect(await screen.findByText('You joined “Jaipur Weekend”')).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: 'Decline' })[1]!)
     expect(mocks.decline).toHaveBeenCalledWith('t8__me@example.com')
@@ -90,7 +90,7 @@ describe('sharing a trip', () => {
     await user.click(screen.getByRole('radio', { name: 'Can view' }))
     await user.click(screen.getByRole('button', { name: 'Send invitation' }))
 
-    await waitFor(() => expect(mocks.send).toHaveBeenCalledWith({ tripId: 't1', tripTitle: '5 Days in Bali', email: 'Friend@Example.com', role: 'viewer' }))
+    await waitFor(() => expect(mocks.send).toHaveBeenCalledWith({ tripId: 't1', tripTitle: '5 Days in Goa', email: 'Friend@Example.com', role: 'viewer' }))
     expect(await screen.findByText('Invitation sent')).toBeInTheDocument()
   })
 

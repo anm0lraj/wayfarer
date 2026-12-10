@@ -34,7 +34,7 @@ beforeEach(async () => {
   await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-wayfarer/databases/(default)/documents', { method: 'DELETE' })
   await db.blobs.clear()
   const { owner, editor, viewer } = people
-  await setDoc(doc(owner.fs, 'trips/t1'), { id: 't1', ownerId: owner.uid, title: 'Bali', members: { [owner.uid]: 'owner' } })
+  await setDoc(doc(owner.fs, 'trips/t1'), { id: 't1', ownerId: owner.uid, title: 'Goa', members: { [owner.uid]: 'owner' } })
   await updateDoc(doc(owner.fs, 'trips/t1'), { [`members.${editor.uid}`]: 'editor', [`members.${viewer.uid}`]: 'viewer' })
 })
 
