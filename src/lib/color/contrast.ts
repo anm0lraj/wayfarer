@@ -32,7 +32,9 @@ export function channelTokens(css: string): Record<string, RGB> {
 }
 
 /** The light and dark colour blocks of tokens.css (`:root, [data-theme='light']` and `[data-theme='dark']`). */
-export function themeBlocks(css: string): { light: string; dark: string } {
+export function themeBlocks(raw: string): { light: string; dark: string } {
+  // A Windows checkout (core.autocrlf) gives the file CRLF line endings.
+  const css = raw.replace(/\r\n/g, '\n')
   const light = css.indexOf(":root,\n[data-theme='light']")
   const dark = css.indexOf(":root[data-theme='dark']")
   if (light < 0 || dark < 0) throw new Error('tokens.css: theme blocks not found')

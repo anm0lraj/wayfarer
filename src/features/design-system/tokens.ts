@@ -1,4 +1,4 @@
-import tokensCss from '@/styles/tokens.css?raw'
+import rawTokensCss from '@/styles/tokens.css?raw'
 import { channelTokens, contrastRatio, over, themeBlocks, type RGB } from '@/lib/color/contrast'
 
 /*
@@ -6,6 +6,8 @@ import { channelTokens, contrastRatio, over, themeBlocks, type RGB } from '@/lib
  * ratio on these pages is computed from the real tokens and updates when they change.
  */
 
+// A Windows checkout (core.autocrlf) gives the file CRLF line endings.
+const tokensCss = rawTokensCss.replace(/\r\n/g, '\n')
 const blocks = themeBlocks(tokensCss)
 const base = tokensCss.slice(tokensCss.indexOf('/* Design tokens'), tokensCss.indexOf(":root,\n[data-theme='light']"))
 
