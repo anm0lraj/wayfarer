@@ -1,4 +1,4 @@
-import { Input } from './Input'
+import { DateField } from './DateField'
 import { addDays, tripLengthDays } from '@/lib/dates'
 
 interface DateRangeFieldProps {
@@ -10,19 +10,19 @@ interface DateRangeFieldProps {
 }
 
 /**
- * Start/end date pair built on native date inputs (accessible, and the best picker on phones).
- * Moving the start past the end pulls the end along; the duration is always shown.
+ * Start/end date pair on the app's own calendar (`DateField`, keyboard-operable). The end calendar opens on the
+ * start's month and can't go before it. Moving the start past the end pulls the end along; the duration is always shown.
  */
 export function DateRangeField({ start, end, onChange, min, errors }: DateRangeFieldProps) {
   const days = start && end && end >= start ? tripLengthDays(start, end) : null
   return (
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        <Input
-          label="Start date" type="date" value={start} min={min} error={errors?.start}
-          onChange={(e) => { const v = e.target.value; onChange({ start: v, end: end && end < v ? v : end }) }}
+        <DateField
+          label="Start date" value={start} min={min} error={errors?.start}
+          onChange={(v) => onChange({ start: v, end: end && end < v ? v : end })}
         />
-        <Input label="End date" type="date" value={end} min={start || min} error={errors?.end} onChange={(e) => onChange({ start, end: e.target.value })} />
+        <DateField label="End date" value={end} min={start || min} defaultMonth={start} error={errors?.end} onChange={(v) => onChange({ start, end: v })} />
       </div>
       <p aria-live="polite" className="text-sm font-medium text-primary">
         {days ? `${days} ${days === 1 ? 'day' : 'days'} · ${Math.max(days - 1, 0)} ${days === 2 ? 'night' : 'nights'}` : ' '}

@@ -34,19 +34,22 @@ export function useMemoryActions(tripId: string) {
   const refresh = useMemoryRefresh()
   const { storage } = useServices()
   return {
-    remove: async (m: Memory) => {
-      await memoryRepo.remove(m.id)
+    /** Deletes one memory or a whole post (photos added together), with one Undo for all of it. */
+    remove: async (target: Memory | Memory[]) => {
+      const post = Array.isArray(target) ? target : [target]
+      for (const m of post) await memoryRepo.remove(m.id)
       await refresh(tripId)
-      // The stored photo has to survive the Undo, so it is only deleted once that window has closed.
-      // The toast pauses while hovered or focused, so it is closed here too: Undo is never offered after the photo is gone.
+      // The stored photos have to survive the Undo, so they are only deleted once that window has closed.
+      // The toast pauses while hovered or focused, so it is closed here too: Undo is never offered after the photos are gone.
       let toastId = 0
-      const cleanup = m.mediaKey
-        ? setTimeout(() => { dismissToast(toastId); void storage.remove(m.mediaKey!).catch(() => undefined) }, UNDO_WINDOW_MS)
+      const keys = post.flatMap((m) => (m.mediaKey ? [m.mediaKey] : []))
+      const cleanup = keys.length
+        ? setTimeout(() => { dismissToast(toastId); for (const k of keys) void storage.remove(k).catch(() => undefined) }, UNDO_WINDOW_MS)
         : undefined
       toastId = toast({
-        title: 'Memory deleted',
+        title: post.length > 1 ? `${post.length} photos deleted` : 'Memory deleted',
         durationMs: UNDO_WINDOW_MS,
-        action: { label: 'Undo', onClick: () => { clearTimeout(cleanup); void memoryRepo.restore(m).then(() => refresh(tripId)) } },
+        action: { label: 'Undo', onClick: () => { clearTimeout(cleanup); void Promise.all(post.map((m) => memoryRepo.restore(m))).then(() => refresh(tripId)) } },
       })
     },
     retry: async () => {

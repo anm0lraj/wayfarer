@@ -11,6 +11,7 @@ import { settle } from '@/test/settle'
 import { renderApp } from '@/test/renderApp'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
+import { chooseOption } from '@/test/pickers'
 
 const realMatchMedia = window.matchMedia
 /** Pretend the viewport is desktop-wide (≥1024px) so split view and the docked assistant are used. */
@@ -454,9 +455,9 @@ describe('AI assistant', () => {
 
   it('general chat defaults to the trip you are most likely on and lets you switch to none', async () => {
     renderApp('/ai')
-    const select = (await screen.findByLabelText('Trip for context')) as HTMLSelectElement
-    await waitFor(() => expect(select.value).toBe('trip-goa'))
-    await userEvent.selectOptions(select, 'none')
+    const select = await screen.findByRole('combobox', { name: 'Trip for context' })
+    await waitFor(() => expect(select).toHaveTextContent(/Goa/))
+    await chooseOption('Trip for context', 'General questions')
     expect(await screen.findByText(/General travel questions/)).toBeInTheDocument()
   })
 

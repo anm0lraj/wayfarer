@@ -13,7 +13,7 @@ export default defineDoc({
   title: 'DateRangeField',
   group: 'inputs',
   source: 'src/components/ui/DateRangeField.tsx',
-  summary: 'Start and end dates on native date inputs (the best picker on phones, accessible everywhere). It keeps the end on or after the start, shows the length in days and nights, and offers 3 / 5 / 7-day shortcuts.',
+  summary: 'Start and end dates, each a DateField with the styled calendar (the end opens on the start’s month and can’t go before it). It keeps the end on or after the start, shows the length in days and nights, and offers 3 / 5 / 7-day shortcuts.',
   parts: [
     part('DateRangeField', DateRangeField, {
       props: {
@@ -40,13 +40,13 @@ export default defineDoc({
     },
   ],
   a11y: {
-    keyboard: [['Tab', 'Start date → end date → the three shortcuts'], ['Arrow keys / typing', 'Native date editing']],
-    aria: ['Two labelled Inputs (“Start date”, “End date”)', 'The length line is aria-live="polite", so “6 days · 5 nights” is read after a change'],
+    keyboard: [['Tab', 'Start date → end date → the three shortcuts'], ['Enter, then arrow keys', 'Open a calendar and move by day; see DateField']],
+    aria: ['Two labelled DateFields (“Start date”, “End date”)', 'The length line is aria-live="polite", so “6 days · 5 nights” is read after a change'],
     announces: 'The new length after either date changes.',
     pointer: 'Shortcut buttons are 44 px pills.',
   },
   guidance: {
     do: ['Pass `min` so past dates can’t be picked.', 'Show the result in the trip’s timezone (trip dates are wall-clock dates).'],
-    dont: ['Don’t replace the native inputs with a custom calendar without full keyboard support.'],
+    dont: ['Don’t go back to native date inputs: their popups can’t be styled.'],
   },
 })

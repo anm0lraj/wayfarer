@@ -147,6 +147,13 @@ export function useCopyItinerary() {
   })
 }
 
+/** The public page of one of your trips, or null when it isn't published. */
+export const usePublishedPage = (trip: Pick<Trip, 'publicTripId'>) =>
+  useQuery({
+    queryKey: ['public-trip-of', trip.publicTripId ?? null],
+    queryFn: async () => (trip.publicTripId ? (await publicTripRepo.get(trip.publicTripId)) ?? null : null),
+  })
+
 export function usePublishTrip(tripId: string) {
   const done = useInvalidatePublic()
   return {

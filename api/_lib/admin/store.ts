@@ -5,10 +5,10 @@ import { accessToken } from './google.js'
  * Firestore over REST with the service account (administrator access, so the security rules do not apply). Values come
  * back in Firestore's typed form and are turned into plain objects here.
  */
-export interface Doc { path: string; id: string; data: Record<string, unknown> }
+export interface Doc { path: string; id: string; data: Record<string, unknown>; updateTime?: string }
 
 type Value = {
-  nullValue?: null; booleanValue?: boolean; integerValue?: string; doubleValue?: number; stringValue?: string; timestampValue?: string
+  nullValue?: null; booleanValue?: boolean; integerValue?: string; doubleValue?: number; stringValue?: string; timestampValue?: string; bytesValue?: string
   arrayValue?: { values?: Value[] }; mapValue?: { fields?: Record<string, Value> }
 }
 
@@ -19,6 +19,7 @@ export function decodeValue(v: Value | undefined): unknown {
   if ('doubleValue' in v) return v.doubleValue
   if ('booleanValue' in v) return v.booleanValue
   if ('timestampValue' in v) return v.timestampValue
+  if ('bytesValue' in v) return new Uint8Array(Buffer.from(v.bytesValue ?? '', 'base64'))
   if ('arrayValue' in v) return (v.arrayValue?.values ?? []).map(decodeValue)
   if ('mapValue' in v) return decodeFields(v.mapValue?.fields)
   return null
@@ -28,15 +29,17 @@ export function decodeFields(fields: Record<string, Value> | undefined): Record<
   return Object.fromEntries(Object.entries(fields ?? {}).map(([k, v]) => [k, decodeValue(v)]))
 }
 
-const encode = (v: string | number | boolean): Value =>
-  typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v } : { integerValue: String(Math.round(v)) }
+type Plain = string | number | boolean | Uint8Array
+const encode = (v: Plain): Value =>
+  typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v }
+    : v instanceof Uint8Array ? { bytesValue: Buffer.from(v).toString('base64') } : { integerValue: String(Math.round(v)) }
 
 /** `projects/x/databases/(default)/documents` from a REST base URL. */
 const documentsRoot = (base: string) => base.replace(/^https?:\/\/[^/]+\/v1\//, '')
 
-const toDoc = (d: { name: string; fields?: Record<string, Value> }): Doc => {
+const toDoc = (d: { name: string; fields?: Record<string, Value>; updateTime?: string }): Doc => {
   const path = d.name.slice(d.name.indexOf('/documents/') + '/documents/'.length)
-  return { path, id: path.slice(path.lastIndexOf('/') + 1), data: decodeFields(d.fields) }
+  return { path, id: path.slice(path.lastIndexOf('/') + 1), data: decodeFields(d.fields), updateTime: d.updateTime }
 }
 
 async function call(url: string, init: RequestInit = {}): Promise<Response> {
@@ -151,3 +154,43 @@ export async function removeMapEntry(path: string, mapField: string, key: string
 }
 
 export { documentsRoot }
+
+/**
+ * Overwrites some fields of a document. With `ifUpdateTime` the write only happens if nobody changed the document since
+ * it was read (false is returned instead), so a one-off fix never clobbers a newer upload.
+ */
+export async function updateFields(path: string, fields: Record<string, Plain>, ifUpdateTime?: string): Promise<boolean> {
+  const base = firestoreBase()
+  // A commit, not a PATCH: the emulator ignores `currentDocument.updateTime` given as a query parameter.
+  const res = await call(`${base}:commit`, {
+    method: 'POST',
+    body: JSON.stringify({ writes: [{
+      update: { name: `${documentsRoot(base)}/${path}`, fields: Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, encode(v)])) },
+      updateMask: { fieldPaths: Object.keys(fields) },
+      currentDocument: ifUpdateTime ? { updateTime: ifUpdateTime } : { exists: true },
+    }] }),
+  })
+  if (res.ok) return true
+  const status = ((await res.json().catch(() => ({}))) as { error?: { status?: string } }).error?.status
+  if (status === 'FAILED_PRECONDITION' || status === 'NOT_FOUND') return false
+  throw new Error(`Firestore update failed (${res.status})`)
+}
+
+/**
+ * The paths of every document in collections named `collectionId`, anywhere in the database (e.g. every `media`
+ * collection under trips and published pages), without downloading the documents. Paged by document name.
+ */
+export async function listGroupPaths(collectionId: string, pageSize = 500): Promise<string[]> {
+  const root = documentsRoot(firestoreBase())
+  const out: string[] = []
+  for (;;) {
+    const after = out[out.length - 1]
+    const page = await runQuery('', {
+      from: [{ collectionId, allDescendants: true }], select: { fields: [{ fieldPath: '__name__' }] },
+      orderBy: [{ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }], limit: pageSize,
+      ...(after ? { startAt: { values: [{ referenceValue: `${root}/${after}` }], before: false } } : {}),
+    })
+    out.push(...page.map((d) => d.path))
+    if (page.length < pageSize) return out
+  }
+}

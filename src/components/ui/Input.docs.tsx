@@ -39,11 +39,11 @@ const input = defineDoc({
     },
   ],
   a11y: {
-    keyboard: [['Tab', 'Moves into the field'], ['Typing', 'Edits; native behaviour for date, number and search types']],
+    keyboard: [['Tab', 'Moves into the field'], ['Typing', 'Edits; native behaviour for number and search types']],
     aria: ['<label for> tied to the input (useId)', 'aria-describedby → hint or error', 'aria-invalid="true" while there is an error'],
     announces: 'Label, value, then the hint or the error text.',
     focus: 'Global focus outline plus a blue edge.',
-    pointer: '44 px tall; native pickers on phones for date/time.',
+    pointer: '44 px tall. For dates, times and choices use DateField, TimeField and Select, not type="date"/"time" or <select>.',
   },
   guidance: {
     do: ['Write the error next to the field and say how to fix it.', 'Validate with Zod through React Hook Form (see Patterns → Forms).', 'Use the right type (number, date, email) for the phone keyboard.'],

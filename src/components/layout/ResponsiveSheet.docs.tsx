@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Cell } from '@/features/design-system/Cell'
 import { defineDoc, part } from '@/features/design-system/doc'
+import { TimeField } from '@/components/ui/TimeField'
 
 function SheetDemo({ wide, phone }: { wide?: 'panel' | 'dialog'; phone?: 'sheet' | 'full' }) {
   const [open, setOpen] = useState(false)
@@ -13,7 +14,7 @@ function SheetDemo({ wide, phone }: { wide?: 'panel' | 'dialog'; phone?: 'sheet'
       <ResponsiveSheet open={open} onOpenChange={setOpen} title="Add activity" description="Day 2 · Tue 13 Oct" wide={wide} phone={phone}>
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setOpen(false) }}>
           <Input label="Name" defaultValue="Sunset at Chapora Fort" />
-          <Input label="Start time" type="time" defaultValue="17:30" />
+          <TimeField label="Start time" value="17:30" onChange={() => {}} />
           <Button type="submit">Add to Day 2</Button>
         </form>
       </ResponsiveSheet>

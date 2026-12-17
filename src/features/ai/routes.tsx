@@ -11,6 +11,7 @@ import { aiRepo } from '@/data/repositories'
 import { cn } from '@/lib/cn'
 import type { AIConversation } from '@/types'
 import { AIChat } from './AIChat'
+import { Select } from '@/components/ui/Select'
 
 /** `/ai`, `/ai/:conversationId`, `/trips/:tripId/ai[/:conversationId]` — the full-page assistant. */
 export default function AIRoute() {
@@ -77,13 +78,10 @@ export default function AIRoute() {
           <h1 className="text-2xl font-bold">AI Assistant</h1>
           <div className="flex items-center gap-2">
             {!routeTripId && (
-              <div className="flex items-center gap-2">
-                <label htmlFor="ai-trip" className="sr-only">Trip for context</label>
-                <select id="ai-trip" value={tripId ?? 'none'} onChange={(e) => pickTrip(e.target.value)} className="min-h-touch max-w-48 rounded-md border border-border-strong bg-surface px-2 text-sm">
-                  <option value="none">General questions</option>
-                  {trips.data?.filter((t) => t.effectiveState !== 'archived').map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}
-                </select>
-              </div>
+              <Select
+                id="ai-trip" label="Trip for context" hideLabel value={tripId ?? 'none'} onValueChange={pickTrip} className="max-w-48 text-sm"
+                options={[{ value: 'none', label: 'General questions' }, ...(trips.data ?? []).filter((t) => t.effectiveState !== 'archived').map((t) => ({ value: t.id, label: t.title }))]}
+              />
             )}
             <Button variant="secondary" className="lg:hidden" onClick={() => setHistoryOpen(true)}><History aria-hidden className="size-4" /> History</Button>
           </div>

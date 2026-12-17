@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { db } from '@/data/db'
@@ -8,6 +8,7 @@ import { useClockStore } from '@/services/clock/clock'
 import { renderApp } from '@/test/renderApp'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
+import { pickDate } from '@/test/pickers'
 
 const KERALA = '/t/7-days-in-kerala-food-backwaters-k7p2'
 
@@ -96,8 +97,7 @@ describe('Public trip page', () => {
     const router = renderApp(KERALA)
     await userEvent.click(await screen.findByRole('button', { name: 'Use This Itinerary' }))
     const dialog = await screen.findByRole('dialog', { name: 'Use this itinerary' })
-    const date = dialog.querySelector<HTMLInputElement>('input[type=date]')!
-    fireEvent.change(date, { target: { value: '2027-03-01' } })
+    await pickDate('When do you want to start?', '2027-03-01', dialog)
     expect(within(dialog).getByText(/7 days · 1–7 Mar/)).toBeInTheDocument()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Copy to my trips' }))
     await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/trips\/[^/]+\/itinerary$/))
@@ -109,13 +109,12 @@ describe('Public trip page', () => {
     expect(JSON.stringify((await db.publicTrips.get('pub-kerala'))!.snapshot)).toBe(before)
   })
 
-  it('asks for a start date when it is cleared instead of crashing', async () => {
+  it('offers a start date and moves the copy when another is picked', async () => {
     renderApp(`${KERALA}?use=1`)
     const dialog = await screen.findByRole('dialog', { name: 'Use this itinerary' })
-    fireEvent.change(dialog.querySelector<HTMLInputElement>('input[type=date]')!, { target: { value: '' } })
-    expect(within(dialog).getByText('Choose a start date.')).toBeInTheDocument()
-    expect(within(dialog).getByRole('button', { name: 'Copy to my trips' })).toBeDisabled()
-    fireEvent.change(dialog.querySelector<HTMLInputElement>('input[type=date]')!, { target: { value: '2027-03-01' } })
+    // The calendar has no way to clear the date, so the copy button can't be reached without one.
+    expect(within(dialog).getByRole('button', { name: 'Copy to my trips' })).toBeEnabled()
+    await pickDate('When do you want to start?', '2027-03-01', dialog)
     expect(within(dialog).getByText(/7 days · 1–7 Mar/)).toBeInTheDocument()
     expect(within(dialog).queryByText('Choose a start date.')).not.toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Copy to my trips' })).toBeEnabled()

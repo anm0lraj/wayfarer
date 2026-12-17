@@ -18,8 +18,9 @@ import { DemoBadge } from './BookingCard'
 import { duration, wall } from './flights'
 import { LocalOptionsPanel } from './LocalOptionsPanel'
 import { MODE_COPY, parseTransitParams, SORTS, sortServices, TIMETABLE_NOTICE, transitBookingInput } from './transit'
+import { Select } from '@/components/ui/Select'
+import { DateField } from '@/components/ui/DateField'
 
-const selectClass = 'min-h-touch w-full rounded-md border border-border-strong bg-surface px-3'
 
 function ServiceCard({ service: s, travellers, saved, busy, onAdd, onRemove }: { service: TransitService; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void }) {
   const dep = wall(s.departAt)
@@ -99,14 +100,12 @@ export function TransitSearch({ mode }: { mode: TransitMode }) {
   const filters = (
     <form onSubmit={(e) => e.preventDefault()} aria-label={`${Noun} search`} className="grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-4 sm:grid-cols-4 lg:grid-cols-1">
       {(['from', 'to'] as const).map((field) => (
-        <div key={field} className="flex flex-col gap-1.5">
-          <label htmlFor={`tr-${field}`} className="text-sm font-medium">{field === 'from' ? 'From' : 'To'}</label>
-          <select id={`tr-${field}`} value={q[field]} onChange={(e) => full({ [field]: e.target.value })} className={selectClass}>
-            {TRANSIT_CITIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
-        </div>
+        <Select
+          key={field} id={`tr-${field}`} label={field === 'from' ? 'From' : 'To'} value={q[field]}
+          onValueChange={(v) => full({ [field]: v })} options={TRANSIT_CITIES.map((c) => ({ value: c.id, label: c.name }))}
+        />
       ))}
-      <Input label="Date" type="date" value={q.date} onChange={(e) => e.target.value && full({ date: e.target.value })} />
+      <DateField label="Date" value={q.date} onChange={(v) => full({ date: v })} />
       <Input label="Travellers" type="number" min={1} max={9} value={q.travellers} onChange={(e) => full({ travellers: String(Math.min(9, Math.max(1, Number(e.target.value) || 1))) })} />
     </form>
   )

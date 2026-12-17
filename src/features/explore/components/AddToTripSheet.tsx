@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import { ResponsiveSheet } from '@/components/layout/ResponsiveSheet'
 import { toast } from '@/components/feedback/toast'
 import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
 import { itineraryRepo } from '@/data/repositories'
 import { useTripPlan } from '@/data/queries/plan'
 import { useTrips } from '@/data/queries/trips'
@@ -12,6 +11,8 @@ import { itemCategoryForPlace } from '@/features/itinerary/placeCategory'
 import { formatDateRange } from '@/lib/dates'
 import { cn } from '@/lib/cn'
 import type { Place } from '@/types'
+import { Select } from '@/components/ui/Select'
+import { TimeField } from '@/components/ui/TimeField'
 
 /** Pick one of your trips to this destination, a day and a start time; the place becomes an itinerary item. */
 export function AddToTripSheet({ place, onClose }: { place: Place | null; onClose: () => void }) {
@@ -75,13 +76,11 @@ export function AddToTripSheet({ place, onClose }: { place: Place | null; onClos
             ))}
           </fieldset>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="add-day" className="text-sm font-medium">Day</label>
-              <select id="add-day" value={dayId ?? ''} onChange={(e) => setDayId(e.target.value)} className="min-h-touch rounded-md border border-border-strong bg-surface px-3" disabled={!plan.data}>
-                {plan.data?.days.map((d) => <option key={d.id} value={d.id}>Day {d.dayNumber}{d.title ? ` — ${d.title}` : ''}</option>)}
-              </select>
-            </div>
-            <Input label="Start time" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+            <Select
+              id="add-day" label="Day" value={dayId ?? ''} onValueChange={setDayId} disabled={!plan.data}
+              options={(plan.data?.days ?? []).map((d) => ({ value: d.id, label: `Day ${d.dayNumber}${d.title ? ` — ${d.title}` : ''}` }))}
+            />
+            <TimeField label="Start time" value={time} onChange={setTime} />
           </div>
           <Button className="w-full" disabled={busy || !dayId || !time} onClick={() => void add()}>{busy ? 'Adding…' : 'Add to itinerary'}</Button>
         </div>

@@ -14,6 +14,8 @@ import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
 import { HotelCard } from './HotelCard'
 import { HotelFilters } from './HotelFilters'
 import { activeFilterCount, nightsBetween, parseHotelSearch, serializeHotelSearch, toHotelQuery, validStay, type HotelSearchState, type HotelSort } from './filters'
+import { Select } from '@/components/ui/Select'
+import { DateField } from '@/components/ui/DateField'
 
 const SORT_LABELS: Record<HotelSort, string> = { recommended: 'Recommended', price: 'Lowest price', rating: 'Top rated', distance: 'Closest to centre' }
 
@@ -53,8 +55,8 @@ export function HotelSearch() {
       </div>
 
       <form onSubmit={(e) => e.preventDefault()} aria-label="Stay details" className="grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-4 sm:grid-cols-3">
-        <Input label="Check-in" type="date" value={search.checkIn} onChange={(e) => update({ ...search, checkIn: e.target.value })} />
-        <Input label="Check-out" type="date" value={search.checkOut} min={search.checkIn} onChange={(e) => update({ ...search, checkOut: e.target.value })} error={stayOk ? undefined : 'Check-out must be after check-in'} />
+        <DateField label="Check-in" value={search.checkIn} onChange={(v) => update({ ...search, checkIn: v })} />
+        <DateField label="Check-out" value={search.checkOut} min={search.checkIn} defaultMonth={search.checkIn} onChange={(v) => update({ ...search, checkOut: v })} error={stayOk ? undefined : 'Check-out must be after check-in'} />
         <div className="col-span-2 sm:col-span-1"><Input label="Guests" type="number" min={1} max={12} value={search.guests} onChange={(e) => update({ ...search, guests: Math.max(1, Number(e.target.value) || 1) })} /></div>
       </form>
 
@@ -66,12 +68,7 @@ export function HotelSearch() {
             <p role="status" className="text-sm text-fg-muted">{hotels.data ? `${hotels.data.length} stay${hotels.data.length === 1 ? '' : 's'}` : ' '}</p>
             <div className="flex items-center gap-2">
               {!desktop && <Button variant="secondary" size="sm" onClick={() => setFiltersOpen(true)}><SlidersHorizontal aria-hidden className="size-4" /> Filters{count ? ` (${count})` : ''}</Button>}
-              <label className="flex items-center gap-2 text-sm">
-                <span className="text-fg-muted">Sort</span>
-                <select value={search.sort} onChange={(e) => update({ ...search, sort: e.target.value as HotelSort })} className="min-h-touch rounded-md border border-border-strong bg-surface px-2">
-                  {Object.entries(SORT_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </select>
-              </label>
+              <Select inline label="Sort" value={search.sort} onValueChange={(v) => update({ ...search, sort: v as HotelSort })} options={Object.entries(SORT_LABELS).map(([v, l]) => ({ value: v, label: l }))} />
             </div>
           </div>
 

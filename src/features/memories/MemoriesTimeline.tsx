@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
+import { useSession } from '@/app/providers/session'
 import { Camera, Clapperboard, Globe, Lock, Users } from 'lucide-react'
 import { EmptyState, ErrorState } from '@/components/feedback/States'
 import { Button } from '@/components/ui/Button'
@@ -11,6 +12,8 @@ import type { TripWithState } from '@/data/queries/trips'
 import { useOnline } from '@/lib/hooks/useOnline'
 import type { Memory, Story } from '@/types'
 import { MemoryCard } from './components/MemoryCard'
+import { toPosts } from './posts'
+import { ShareMemorySheet } from './share/ShareMemorySheet'
 import { thumbnail } from '@/lib/photos/responsive'
 
 const visibilityMeta = { private: { label: 'Private', icon: Lock }, friends: { label: 'Friends', icon: Users }, public: { label: 'Public', icon: Globe } } as const
@@ -37,15 +40,17 @@ export function MemoriesTimeline() {
   const plan = useTripPlan(trip.id)
   const actions = useMemoryActions(trip.id)
   const online = useOnline()
+  const session = useSession()
+  const [params, setParams] = useSearchParams()
   const base = `/trips/${trip.id}`
 
   const groups = useMemo(() => {
     const days = plan.data?.days ?? []
     const list = memories.data ?? []
-    const out = days.map((d) => ({ key: d.id, title: `Day ${d.dayNumber}${d.title ? ` — ${d.title}` : ''}`, memories: list.filter((m) => m.dayId === d.id) }))
+    const out = days.map((d) => ({ key: d.id, title: `Day ${d.dayNumber}${d.title ? ` — ${d.title}` : ''}`, posts: toPosts(list.filter((m) => m.dayId === d.id)) }))
     const loose = list.filter((m) => !m.dayId || !days.some((d) => d.id === m.dayId))
-    if (loose.length) out.push({ key: 'other', title: 'Other moments', memories: loose })
-    return out.filter((g) => g.memories.length > 0)
+    if (loose.length) out.push({ key: 'other', title: 'Other moments', posts: toPosts(loose) })
+    return out.filter((g) => g.posts.length > 0)
   }, [plan.data?.days, memories.data])
 
   if (memories.isPending || plan.isPending) {
@@ -61,12 +66,20 @@ export function MemoriesTimeline() {
   const all = memories.data
   const items = new Map(plan.data.items.map((i) => [i.id, i.title]))
   const waiting = all.filter((m) => m.uploadState === 'queued' || m.uploadState === 'uploading').length
+  const count = toPosts(all).length // photos added together count as one memory
   const canAdd = trip.effectiveState !== 'archived'
+  // Travellers share their own memories only: a co-traveller's photos aren't theirs to post.
+  const mine = (post: Memory[]) => post[0]?.authorId === session?.user.id
+  const sharing = params.get('share')
+  const sharedPost = sharing ? groups.flatMap((g) => g.posts).find((p) => p.some((m) => m.id === sharing)) : undefined
+  // Opening pushes a history entry, so Back closes the sheet; closing drops the parameters.
+  const openShare = (post: Memory[]) => setParams((p) => { p.set('share', post[0]!.id); p.delete('new'); return p })
+  const closeShare = () => setParams((p) => { p.delete('share'); p.delete('new'); return p }, { replace: true })
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-fg-muted">{all.length === 0 ? 'Nothing captured yet.' : `${all.length} ${all.length === 1 ? 'memory' : 'memories'}`}</p>
+        <p className="text-fg-muted">{all.length === 0 ? 'Nothing captured yet.' : `${count} ${count === 1 ? 'memory' : 'memories'}`}</p>
         <div className="flex flex-wrap gap-2">
           {canAdd && <Button asChild><Link to={`${base}/memories/new`}><Camera aria-hidden className="size-4" /> Add memory</Link></Button>}
           {all.length > 0 && <Button asChild variant="secondary"><Link to={`${base}/stories/new`}><Clapperboard aria-hidden className="size-4" /> Create story</Link></Button>}
@@ -100,12 +113,22 @@ export function MemoriesTimeline() {
           <section key={g.key} aria-labelledby={`h-${g.key}`}>
             <h2 id={`h-${g.key}`} className="mb-3 text-xl font-semibold">{g.title}</h2>
             <div className="sm:columns-2 sm:gap-4 xl:columns-3">
-              {g.memories.map((m) => (
-                <MemoryCard key={m.id} memory={m} timeZone={trip.timezone} activity={m.itemId ? items.get(m.itemId) : undefined} canEdit={canAdd} onDelete={(x) => void actions.remove(x)} onRetry={() => void actions.retry()} />
+              {g.posts.map((post) => (
+                <MemoryCard
+                  key={post[0]!.id} memories={post} timeZone={trip.timezone} activity={post[0]!.itemId ? items.get(post[0]!.itemId) : undefined}
+                  canEdit={canAdd} canShare={mine(post)} onDelete={(x) => void actions.remove(x)} onShare={openShare} onRetry={() => void actions.retry()}
+                />
               ))}
             </div>
           </section>
         ))
+      )}
+
+      {sharedPost && mine(sharedPost) && (
+        <ShareMemorySheet
+          key={sharedPost[0]!.id} trip={trip} post={sharedPost} justSaved={params.get('new') === '1'} onClose={closeShare}
+          activity={sharedPost[0]!.itemId ? items.get(sharedPost[0]!.itemId) : undefined}
+        />
       )}
     </div>
   )

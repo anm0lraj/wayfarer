@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Check, Plus, Star } from 'lucide-react'
@@ -18,6 +18,8 @@ import { itemCategoryForPlace } from '../placeCategory'
 import { suggestNextStart } from '../schedule'
 import type { useItineraryActions } from '../useItineraryActions'
 import { thumbnail } from '@/lib/photos/responsive'
+import { Select } from '@/components/ui/Select'
+import { TimeField } from '@/components/ui/TimeField'
 
 type Actions = ReturnType<typeof useItineraryActions>
 
@@ -131,15 +133,10 @@ export function AddActivitySheet({ trip, day, dayItems, open, onClose, actions, 
           <form noValidate onSubmit={(e) => void addCustom(e)} className="space-y-4">
             <Input label="Name" placeholder="Beach picnic" error={form.formState.errors.title?.message} {...form.register('title')} />
             <div className="grid grid-cols-2 gap-3">
-              <Input label="Start time" type="time" error={form.formState.errors.startTime?.message} {...form.register('startTime')} />
+              <Controller control={form.control} name="startTime" render={({ field }) => <TimeField label="Start time" name={field.name} value={field.value ?? ''} onChange={field.onChange} onBlur={field.onBlur} error={form.formState.errors.startTime?.message} />} />
               <Input label="Duration (min)" inputMode="numeric" error={form.formState.errors.duration?.message} {...form.register('duration')} />
             </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="custom-category" className="text-sm font-medium">Category</label>
-              <select id="custom-category" className="min-h-touch rounded-md border border-border-strong bg-surface px-3" {...form.register('category')}>
-                {itemCategorySchema.options.map((c) => <option key={c} value={c}>{CATEGORY_META[c].label}</option>)}
-              </select>
-            </div>
+            <Controller control={form.control} name="category" render={({ field }) => <Select id="custom-category" label="Category" name={field.name} value={field.value ?? ''} onValueChange={field.onChange} options={itemCategorySchema.options.map((c) => ({ value: c, label: CATEGORY_META[c].label }))} />} />
             <LocationPicker value={location} onChange={setLocation} near={near} nameOnly={nameOnly} onNameOnlyChange={setNameOnly} fallbackName={form.watch('title')} />
             <Input label="Estimated cost, ₹ (optional)" inputMode="numeric" error={form.formState.errors.cost?.message} {...form.register('cost')} />
             <div className="flex flex-col gap-1.5">

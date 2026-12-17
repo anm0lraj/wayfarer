@@ -12,6 +12,7 @@ import { settle } from '@/test/settle'
 import { summariseOffline } from './offline/offlineTrip'
 import { transitBookingInput } from './bookings/transit'
 import { localOptionStop, localOptions } from './bookings/localTransport'
+import { chooseOption } from '@/test/pickers'
 
 beforeAll(() => installMockApi())
 beforeEach(async () => {
@@ -161,8 +162,9 @@ describe('Local options page', () => {
   it('lets you pick two stops when none are in the URL', async () => {
     const router = renderApp('/trips/trip-goa/bookings/local')
     expect(await screen.findByText('Choose two stops')).toBeInTheDocument()
-    await userEvent.selectOptions(await screen.findByLabelText('From stop'), 'item-d1-3')
-    await userEvent.selectOptions(screen.getByLabelText('To stop'), 'item-d1-4')
+    const [a, b] = [(await db.items.get('item-d1-3'))!, (await db.items.get('item-d1-4'))!]
+    await chooseOption('From stop', `${a.startTime} · ${a.title}`)
+    await chooseOption('To stop', `${b.startTime} · ${b.title}`)
     await waitFor(() => expect(router.state.location.search).toBe('?fromItem=item-d1-3&toItem=item-d1-4'))
     expect(await screen.findByRole('region', { name: 'Local options' })).toBeInTheDocument()
   })
@@ -189,7 +191,7 @@ describe('Local options page', () => {
   it('compares two cities and says when they are too far apart', async () => {
     renderApp('/trips/trip-goa/bookings/local?by=cities&from=delhi&to=mumbai')
     expect(await screen.findByText('Too far for local transport')).toBeInTheDocument()
-    await userEvent.selectOptions(screen.getByLabelText('To'), 'jaipur')
+    await chooseOption('To', 'Jaipur')
     const local = await screen.findByRole('region', { name: 'Local options' })
     expect(within(local).getByText('Cab')).toBeInTheDocument()
     expect(within(local).getByLabelText('Add to day')).toBeInTheDocument()

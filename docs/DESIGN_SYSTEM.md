@@ -93,7 +93,10 @@ Each has a page at `/_design/components/<id>` with live variants and states, a p
 | Actions | ThemeToggle (`theme-toggle`) | default, hover, focus | `className` | aria-label names current and next theme; announces change |
 | Inputs | Input (`input`) | default + hint, placeholder, hover, focus, error, disabled, read-only | `label` (required), `hint`, `error`, `hideLabel` + input attrs | label for, aria-describedby, aria-invalid |
 | Inputs | SearchField (`search-field`) | empty, filled, focus | `label` (default “Search”), `hint`, `error` | type=search, hidden label |
-| Inputs | DateRangeField (`date-range-field`) | interactive, empty, error | `start`, `end`, `onChange`, `min`, `errors` | two labelled native dates; length is aria-live |
+| Inputs | DateRangeField (`date-range-field`) | interactive, empty, error | `start`, `end`, `onChange`, `min`, `errors` | two labelled DateFields; length is aria-live |
+| Inputs | DateField (`date-field`) | interactive, empty, error, disabled | `label`, `value`, `onChange`, `min`, `max`, `defaultMonth`, `error` | styled calendar popover; grid named by month, days named by full date; arrows / PageUp / PageDown / Home / End |
+| Inputs | TimeField (`time-field`) | interactive, error, disabled | `label`, `value`, `onChange`, `onBlur`, `step`, `error` | typed 24 h time tidied on blur, plus a listbox of `step`-minute slots |
+| Inputs | Select (`select`) | interactive, placeholder + groups, inline, error, disabled | `label`, `value`, `onValueChange`, `options`, `placeholder`, `inline`, `hideLabel` | Radix Select: labelled combobox + listbox, typeahead; never a native `<select>` |
 | Selection | Chip (`chip`) | default, hover, focus, selected, selected + focus, disabled; filter group | `selected` + button attrs | aria-pressed; group with aria-label |
 | Selection | OptionCard (`option-card`) | interactive group; default, hover, focus, selected | `selected`, `onSelect`, `title`, `description`, `icon` | role=radio in a labelled radiogroup; arrow keys |
 | Selection | Tabs (`tabs`) | interactive; active, default, hover, focus, disabled | Radix Tabs props | tablist/tab/tabpanel, arrow keys |

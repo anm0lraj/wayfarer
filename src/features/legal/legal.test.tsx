@@ -37,6 +37,13 @@ describe('privacy notice', () => {
     expect(document.body.textContent).toMatch(/loaded by your browser, and by the browser of anyone viewing a page you publish, from Unsplash’s image servers/)
   })
 
+  it('says that sharing a memory sends it to the app the traveller picks, without GPS', async () => {
+    renderApp('/privacy')
+    await screen.findByRole('heading', { level: 1 })
+    expect(document.body.textContent).toMatch(/its photos and caption go from your device to the app you pick/)
+    expect(document.body.textContent).toMatch(/Shared photos carry no GPS location/)
+  })
+
   it('says what the assistant is sent and that notes are not', async () => {
     renderApp('/privacy')
     await screen.findByRole('heading', { name: 'The travel assistant' })

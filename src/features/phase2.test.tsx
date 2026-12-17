@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { db } from '@/data/db'
@@ -7,6 +7,8 @@ import { installMockApi } from '@/mocks/install'
 import { useClockStore } from '@/services/clock/clock'
 import { renderApp } from '@/test/renderApp'
 import { useTripDraft } from './trips/create/draftStore'
+import { pickDate } from '@/test/pickers'
+import { clickToastAction } from '@/test/toast'
 
 beforeAll(() => installMockApi())
 beforeEach(async () => {
@@ -84,8 +86,7 @@ describe('Destination page', () => {
     const before = await db.items.count()
     await userEvent.click(within(dialog).getByRole('button', { name: 'Add to itinerary' }))
     await waitFor(async () => expect(await db.items.count()).toBe(before + 1))
-    const undo = await screen.findByRole('button', { name: 'Undo' })
-    await userEvent.click(undo)
+    await clickToastAction('Undo')
     await waitFor(async () => expect(await db.items.count()).toBe(before))
     expect(router.state.location.pathname).toBe('/explore/goa')
   })
@@ -135,8 +136,8 @@ describe('Create trip', () => {
     expect(await screen.findByRole('heading', { name: 'When are you travelling?' })).toBeInTheDocument()
     await next()
     expect(await screen.findByText('Pick a start date')).toBeInTheDocument()
-    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2027-01-10' } })
-    fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2027-01-12' } })
+    await pickDate('Start date', '2027-01-10')
+    await pickDate('End date', '2027-01-12')
     expect(await screen.findByText('3 days · 2 nights')).toBeInTheDocument()
     await next()
 
@@ -179,13 +180,20 @@ describe('Create trip', () => {
     first.dispose()
   })
 
-  it('rejects an end date before the start date', async () => {
+  it('does not let the end date go before the start date', async () => {
     renderApp('/trips/new/dates?destination=goa')
     await screen.findByRole('heading', { name: 'When are you travelling?' })
-    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2027-02-10' } })
-    fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2027-02-08' } })
+    await pickDate('Start date', '2027-02-10')
+    // The end calendar opens at the start date's month and earlier days can't be picked.
+    await userEvent.click(screen.getByRole('button', { name: /^End date/ }))
+    const calendar = await screen.findByRole('dialog', { name: 'Choose end date' })
+    const before = within(calendar).getByRole('button', { name: 'Monday, 8 February 2027' })
+    expect(before).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.click(before)
+    expect(calendar).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
     await next()
-    expect(await screen.findByText('End date must be on or after the start date')).toBeInTheDocument()
+    expect(await screen.findByText('Pick an end date')).toBeInTheDocument()
   })
 })
 
@@ -220,7 +228,7 @@ describe('Trip overview', () => {
     expect(screen.getAllByText('Upcoming').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Open trip checklist' })).toBeInTheDocument()
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    await clickToastAction('Undo')
     // The Undo write runs after the archive's refetch of every query; on a loaded CI runner that can pass the 1 s default.
     await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('planning'), { timeout: 5000 })
     expect(await screen.findByRole('button', { name: 'Mark as ready' })).toBeInTheDocument()
@@ -235,7 +243,7 @@ describe('Trip overview', () => {
     const router = renderApp('/trips/trip-goa')
     await userEvent.click(await screen.findByRole('button', { name: 'Archive trip' }))
     await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('archived'))
-    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    await clickToastAction('Undo')
     // The Undo write runs after the archive's refetch of every query; on a loaded CI runner that can pass the 1 s default.
     await waitFor(async () => expect((await db.trips.get('trip-goa'))?.state).toBe('planning'), { timeout: 5000 })
 

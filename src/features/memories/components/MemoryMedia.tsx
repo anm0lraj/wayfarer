@@ -5,15 +5,24 @@ import { useServices } from '@/services'
 import type { Memory } from '@/types'
 import { CARD_SIZES, responsiveImage } from '@/lib/photos/responsive'
 
+interface Props {
+  memory: Memory
+  className?: string
+  /** Square crop, for the photo grid of a post with several photos. */
+  square?: boolean
+  /** Alt text for a photo; defaults to its caption. */
+  label?: string
+}
+
 /** The content of one memory. Fixed aspect ratios for photos/video so the timeline doesn't jump as media loads. */
-export function MemoryMedia({ memory, className = '' }: { memory: Memory; className?: string }) {
+export function MemoryMedia({ memory, className = '', square = false, label = memory.caption ?? 'Photo' }: Props) {
   const url = useMediaUrl(memory.mediaKey)
   const { maps } = useServices()
-  const label = memory.caption ?? 'Photo'
+  const ratio = square ? 'aspect-square' : 'aspect-[4/3]'
 
   switch (memory.kind) {
     case 'photo':
-      return url ? <img {...responsiveImage(url, CARD_SIZES)} alt={label} loading="lazy" className={`aspect-[4/3] w-full object-cover ${className}`} /> : <Skeleton className={`aspect-[4/3] w-full ${className}`} />
+      return url ? <img {...responsiveImage(url, CARD_SIZES)} alt={label} loading="lazy" className={`${ratio} w-full object-cover ${className}`} /> : <Skeleton className={`${ratio} w-full ${className}`} />
     case 'video':
       return url ? <video src={url} controls preload="metadata" aria-label={memory.caption ?? 'Video'} className={`aspect-video w-full bg-black ${className}`} /> : <Skeleton className={`aspect-video w-full ${className}`} />
     case 'voice':

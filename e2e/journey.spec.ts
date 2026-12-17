@@ -59,9 +59,15 @@ test.describe('Goa journey', () => {
     await expect(page.getByText('Landed. Humid, golden light.')).toBeVisible()
 
     await page.getByRole('link', { name: 'Add memory' }).click()
-    await page.getByLabel('Choose a photo').setInputFiles({ name: 'sunset.png', mimeType: 'image/png', buffer: PNG })
+    await page.getByLabel('Choose photos').setInputFiles({ name: 'sunset.png', mimeType: 'image/png', buffer: PNG })
     await page.getByLabel('Caption (optional)').fill('Sunset at Candolim Beach')
     await page.getByRole('button', { name: 'Save memory' }).click()
+    // Saving offers to share the photo to other apps; the photo is ready once the platform buttons are enabled.
+    const share = page.getByRole('dialog', { name: 'Saved. Share it too?' })
+    await expect(share.getByRole('button', { name: 'Instagram' })).toBeEnabled({ timeout: 15_000 })
+    await expect(share.getByLabel('Caption')).toHaveValue('Sunset at Candolim Beach')
+    await share.getByRole('button', { name: 'Not now' }).click()
+    await expect(share).toBeHidden()
     await expect(page.getByRole('img', { name: 'Sunset at Candolim Beach' })).toBeVisible()
     await expect(page.getByText('Waiting to upload')).toHaveCount(0, { timeout: 15_000 })
 
@@ -94,7 +100,13 @@ test.describe('Goa journey', () => {
     await expect(page.getByRole('img', { name: 'Sunset at Candolim Beach' })).toBeVisible() // their photo is on the public page
     await page.getByRole('button', { name: 'Use This Itinerary' }).click()
     const dialog = page.getByRole('dialog', { name: 'Use this itinerary' })
-    await dialog.locator('input[type=date]').fill('2027-02-01')
+    // Open the calendar, page forward to February 2027 and pick the 1st.
+    await dialog.getByRole('button', { name: /^When do you want to start\?/ }).click()
+    const calendar = page.getByRole('dialog', { name: 'Choose when do you want to start?' })
+    for (let i = 0; i < 36 && !(await calendar.getByRole('grid', { name: 'February 2027' }).isVisible()); i++) {
+      await calendar.getByRole('button', { name: 'Next month' }).click()
+    }
+    await calendar.getByRole('button', { name: 'Monday, 1 February 2027' }).click()
     await dialog.getByRole('button', { name: 'Copy to my trips' }).click()
     // Copying writes every day and activity to the device; Playwright's WebKit (in-memory IndexedDB) takes ~8 s for it, real browsers far less.
     await expect(page).toHaveURL(/\/trips\/[^/]+\/itinerary(\/day\/1)?$/, { timeout: 30_000 }) // the itinerary opens on its first day

@@ -63,6 +63,27 @@ describe('deleting a memory', () => {
     expect(remove).not.toHaveBeenCalled()
   })
 
+  it('deletes a whole post with one Undo, and removes every photo afterwards', async () => {
+    const add = (i: number) => memoryRepo.add({ tripId: 'trip-goa', kind: 'photo', caption: 'Fort', mediaKey: `trips/trip-goa/memories/p${i}`, capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true, groupId: 'grp_1' })
+    const post = [await add(1), await add(2), await add(3)]
+    const { result } = setup()
+    vi.useRealTimers()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    await act(async () => { await result.current.remove(post) })
+    expect(await memoryRepo.list('trip-goa')).not.toContainEqual(expect.objectContaining({ groupId: 'grp_1' }))
+    const t = useToastStore.getState().items.at(-1)!
+    expect(t.title).toBe('3 photos deleted')
+
+    await act(async () => { t.action!.onClick() })
+    expect((await memoryRepo.list('trip-goa')).filter((m) => m.groupId === 'grp_1')).toHaveLength(3)
+    await act(async () => { vi.advanceTimersByTime(UNDO_WINDOW_MS * 2) })
+    expect(remove).not.toHaveBeenCalled()
+
+    await act(async () => { await result.current.remove(post) })
+    await act(async () => { vi.advanceTimersByTime(UNDO_WINDOW_MS + 1) })
+    expect(remove.mock.calls.map((c) => (c as unknown[])[0])).toEqual(['trips/trip-goa/memories/p1', 'trips/trip-goa/memories/p2', 'trips/trip-goa/memories/p3'])
+  })
+
   it('has nothing to clean up for a note', async () => {
     const m = await memoryRepo.add({ tripId: 'trip-goa', kind: 'text', text: 'A note', capturedAt: '2026-10-13T10:00:00.000Z', uploadState: 'done', stripLocationOnPublic: true })
     const { result } = setup()

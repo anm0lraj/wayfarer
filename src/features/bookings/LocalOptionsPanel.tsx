@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn'
 import { formatMoney } from '@/lib/money'
 import type { GeoPoint } from '@/types'
 import { fareRangeText, insertStartTime, localOptions, localOptionStop, minutesText, type LocalOption } from './localTransport'
+import { Select } from '@/components/ui/Select'
 
 const ICONS: Record<LocalMode, LucideIcon> = { cab: CarTaxiFront, auto: Car, ride_hailing: Smartphone, scooter: Bike, metro: TramFront, city_bus: BusFront }
 
@@ -104,11 +105,11 @@ export function LocalOptionsPanel({ trip, from, to, placeId, insert }: PanelProp
       ) : (
         <>
           {!insert && days.length > 1 && (
-            <div className="flex max-w-xs flex-col gap-1.5">
-              <label htmlFor="local-day" className="text-sm font-medium">Add to day</label>
-              <select id="local-day" value={chosenDay?.id ?? ''} onChange={(e) => { setDayId(e.target.value); setAdded(new Set()) }} className="min-h-touch rounded-md border border-border-strong bg-surface px-3">
-                {days.map((d) => <option key={d.id} value={d.id}>Day {d.dayNumber}{d.title ? ` · ${d.title}` : ''}</option>)}
-              </select>
+            <div className="max-w-xs">
+              <Select
+                id="local-day" label="Add to day" value={chosenDay?.id ?? ''} onValueChange={(v) => { setDayId(v); setAdded(new Set()) }}
+                options={days.map((d) => ({ value: d.id, label: `Day ${d.dayNumber}${d.title ? ` · ${d.title}` : ''}` }))}
+              />
             </div>
           )}
           <ul className={cn('grid gap-3', estimate.options.length > 1 && 'sm:grid-cols-2 xl:grid-cols-3')}>

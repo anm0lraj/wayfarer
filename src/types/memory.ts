@@ -16,6 +16,8 @@ export const memorySchema = z
     itemId: idSchema.optional(),
     uploadState: z.enum(['queued', 'uploading', 'done', 'failed']),
     stripLocationOnPublic: z.boolean(),
+    /** Photos added together (one post) share an id; the timeline shows them as one card and shares them together. */
+    groupId: idSchema.optional(),
   })
   .merge(timestampsSchema)
 export type Memory = z.infer<typeof memorySchema>

@@ -4,7 +4,7 @@ import { memorySchema, storySchema } from '@/types'
 import type { Memory, Story } from '@/types'
 
 export type NewMemoryInput = Pick<Memory, 'tripId' | 'kind'> &
-  Partial<Pick<Memory, 'caption' | 'text' | 'mediaKey' | 'capturedAt' | 'point' | 'dayId' | 'itemId' | 'uploadState' | 'stripLocationOnPublic'>>
+  Partial<Pick<Memory, 'caption' | 'text' | 'mediaKey' | 'capturedAt' | 'point' | 'dayId' | 'itemId' | 'uploadState' | 'stripLocationOnPublic' | 'groupId'>>
 
 export const memoryRepo = {
   async list(tripId: string): Promise<Memory[]> {

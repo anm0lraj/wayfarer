@@ -14,6 +14,8 @@ import { formatMoney } from '@/lib/money'
 import { DemoBadge } from './BookingCard'
 import { duration, flightDefaults, wall, type FlightLeg } from './flights'
 import type { Flight } from '@/types'
+import { Select } from '@/components/ui/Select'
+import { DateField } from '@/components/ui/DateField'
 
 const AIRPORTS = [
   { code: 'BOM', label: 'Mumbai (BOM)' }, { code: 'DEL', label: 'Delhi (DEL)' }, { code: 'BLR', label: 'Bengaluru (BLR)' }, { code: 'GOI', label: 'Goa (GOI)' },
@@ -98,14 +100,12 @@ export function FlightSearch() {
 
       <form onSubmit={(e) => e.preventDefault()} aria-label="Flight search" className="grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-4 lg:grid-cols-4">
         {(['from', 'to'] as const).map((field) => (
-          <div key={field} className="flex flex-col gap-1.5">
-            <label htmlFor={`fl-${field}`} className="text-sm font-medium">{field === 'from' ? 'From' : 'To'}</label>
-            <select id={`fl-${field}`} value={field === 'from' ? from : to} onChange={(e) => set({ [field]: e.target.value })} className="min-h-touch rounded-md border border-border-strong bg-surface px-3">
-              {AIRPORTS.map((a) => <option key={a.code} value={a.code}>{a.label}</option>)}
-            </select>
-          </div>
+          <Select
+            key={field} id={`fl-${field}`} label={field === 'from' ? 'From' : 'To'} value={field === 'from' ? from : to}
+            onValueChange={(v) => set({ [field]: v })} options={AIRPORTS.map((a) => ({ value: a.code, label: a.label }))}
+          />
         ))}
-        <Input label="Date" type="date" value={date} onChange={(e) => set({ date: e.target.value })} />
+        <DateField label="Date" value={date} onChange={(v) => set({ date: v })} />
         <Input label="Travellers" type="number" min={1} max={9} value={travellers} onChange={(e) => set({ travellers: String(Math.max(1, Number(e.target.value) || 1)) })} />
       </form>
 

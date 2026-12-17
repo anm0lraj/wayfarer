@@ -65,6 +65,7 @@ export function PrivacyPage() {
 
       <H>Sharing and published pages</H>
       <p>Trips are private. If you publish one, its page is visible to anyone: with “Anyone with the link” it is not listed, with “Public” it appears in the feed. A published page contains the itinerary and the photos you chose, and leaves out your notes, booking details and the GPS location of photos. You can unpublish it at any time and the page, its photos and its link are removed. People you invite to a trip can see and (if you allow it) edit that trip.</p>
+      <p>When you share a memory to Instagram, Facebook, X, WhatsApp or another app, its photos and caption go from your device to the app you pick, and that app’s own privacy terms apply. We don’t post anything for you and don’t learn whether you posted. Shared photos carry no GPS location, because the app removes it when you save them.</p>
 
       <H>Your choices</H>
       <List items={[

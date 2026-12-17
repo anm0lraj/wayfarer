@@ -17,7 +17,7 @@ Conventions: ids are strings (`trip_x7k2…`), dates are `YYYY-MM-DD`, times are
 | Hotel | `destinationId` | Destination |
 | Flight | — (catalog entry) | — |
 | Booking | `tripId`, `type`, `refId?` | Trip, Hotel \| Flight \| Place |
-| Memory | `tripId`, `authorId`, `dayId?`, `itemId?`, `mediaKey?` | Trip, User, ItineraryDay, ItineraryItem, blob storage |
+| Memory | `tripId`, `authorId`, `dayId?`, `itemId?`, `mediaKey?`, `groupId?` (photos added together share it: one post) | Trip, User, ItineraryDay, ItineraryItem, blob storage |
 | Story | `tripId`, `authorId`, `dayId?`, `slides[].memoryId?` | Trip, User, Memory |
 | PublicTrip | `tripId?`, `ownerId`, `snapshot` | Trip (snapshot is a sanitised copy, not a live view) |
 | SavedTrip | `userId`, `publicTripId?` \| `tripId?` | User, PublicTrip \| Trip |

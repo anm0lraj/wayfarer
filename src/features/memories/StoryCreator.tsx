@@ -14,6 +14,7 @@ import { cn } from '@/lib/cn'
 import type { Memory, Story } from '@/types'
 import { MemoryThumb } from './components/MemoryThumb'
 import { StoryViewer } from './components/StoryViewer'
+import { Select } from '@/components/ui/Select'
 
 type Slide = Story['slides'][number]
 type Visibility = Story['visibility']
@@ -24,7 +25,6 @@ const VISIBILITY: Array<{ value: Visibility; label: string; hint: string }> = [
   { value: 'friends', label: 'Friends only', hint: 'People you invite to this trip.' },
   { value: 'public', label: 'Public', hint: 'Shown on your public trip page once you publish the trip.' },
 ]
-const field = 'min-h-touch w-full rounded-md border border-border-strong bg-surface px-3 text-base'
 
 function SlideRow({ slide, index, count, memory, items, onChange, onMove, onRemove }: {
   slide: Slide; index: number; count: number; memory?: Memory; items: Array<{ id: string; title: string; startTime: string }>
@@ -46,13 +46,10 @@ function SlideRow({ slide, index, count, memory, items, onChange, onMove, onRemo
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <Input label="Location label" value={slide.location ?? ''} onChange={(e) => onChange({ location: e.target.value || undefined })} />
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={`hl-${slide.id}`} className="text-sm font-medium">Itinerary highlight</label>
-          <select id={`hl-${slide.id}`} value={slide.itemId ?? ''} onChange={(e) => onChange({ itemId: e.target.value || undefined })} className={field}>
-            <option value="">None</option>
-            {items.map((i) => <option key={i.id} value={i.id}>{i.startTime} {i.title}</option>)}
-          </select>
-        </div>
+        <Select
+          id={`hl-${slide.id}`} label="Itinerary highlight" value={slide.itemId ?? ''} onValueChange={(v) => onChange({ itemId: v || undefined })}
+          options={[{ value: '', label: 'None' }, ...items.map((i) => ({ value: i.id, label: `${i.startTime} ${i.title}` }))]}
+        />
       </div>
     </li>
   )
@@ -99,13 +96,10 @@ function StoryForm({ trip, initial }: { trip: TripWithState; initial?: Story }) 
       <div className="space-y-5">
         <h2 className="text-xl font-semibold">{initial ? 'Edit story' : 'Create a story'}</h2>
         <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={`Day 1 — ${trip.title}`} maxLength={60} />
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="story-day" className="text-sm font-medium">Show memories from</label>
-          <select id="story-day" value={dayId} onChange={(e) => setDayId(e.target.value)} className={field}>
-            <option value="">The whole trip</option>
-            {days.map((d) => <option key={d.id} value={d.id}>Day {d.dayNumber}</option>)}
-          </select>
-        </div>
+        <Select
+          id="story-day" label="Show memories from" value={dayId} onValueChange={setDayId}
+          options={[{ value: '', label: 'The whole trip' }, ...days.map((d) => ({ value: d.id, label: `Day ${d.dayNumber}` }))]}
+        />
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">Who can see it</legend>
           {VISIBILITY.map((v) => (

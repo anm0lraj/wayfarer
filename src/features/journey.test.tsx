@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { db } from '@/data/db'
@@ -8,6 +8,7 @@ import { useClockStore } from '@/services/clock/clock'
 import { renderApp } from '@/test/renderApp'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
+import { pickDate } from '@/test/pickers'
 
 const at = (iso: string | null) => act(() => useClockStore.setState({ simulatedNow: iso }))
 
@@ -88,7 +89,7 @@ describe('Goa journey: prepare → live → capture → publish → reuse', () =
     // Signed in again (the demo sign-in), the same click now opens the copy dialog.
     await act(() => router.navigate(`/t/${published.slug}?use=1`))
     const dialog = await screen.findByRole('dialog', { name: 'Use this itinerary' })
-    fireEvent.change(dialog.querySelector('input[type=date]')!, { target: { value: '2027-02-01' } })
+    await pickDate('When do you want to start?', '2027-02-01', dialog)
     await userEvent.click(within(dialog).getByRole('button', { name: 'Copy to my trips' }))
     await waitFor(async () => expect(await db.trips.count()).toBe(countBefore + 1))
     const copy = (await db.trips.toArray()).find((t) => t.copiedFromPublicTripId === published.id)!

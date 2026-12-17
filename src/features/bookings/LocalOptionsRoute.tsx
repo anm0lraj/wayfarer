@@ -10,24 +10,17 @@ import { useItemPoints } from '@/features/map/useMapData'
 import type { ItineraryDay, ItineraryItem } from '@/types'
 import { LocalOptionsPanel } from './LocalOptionsPanel'
 import { parseTransitParams } from './transit'
+import { Select } from '@/components/ui/Select'
 
 const NO_ITEMS: ItineraryItem[] = []
 const NO_DAYS: ItineraryDay[] = []
 
-const selectClass = 'min-h-touch w-full rounded-md border border-border-strong bg-surface px-3'
-
 function StopSelect({ id, label, value, onChange, items, days }: { id: string; label: string; value: string; onChange: (v: string) => void; items: ItineraryItem[]; days: ItineraryDay[] }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">{label}</label>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className={selectClass}>
-        <option value="">Choose a stop</option>
-        {days.map((d) => {
-          const here = items.filter((i) => i.dayId === d.id)
-          return here.length ? <optgroup key={d.id} label={`Day ${d.dayNumber}`}>{here.map((i) => <option key={i.id} value={i.id}>{i.startTime} · {i.title}</option>)}</optgroup> : null
-        })}
-      </select>
-    </div>
+    <Select
+      id={id} label={label} value={value} onValueChange={onChange} placeholder="Choose a stop"
+      options={days.flatMap((d) => items.filter((i) => i.dayId === d.id).map((i) => ({ value: i.id, label: `${i.startTime} · ${i.title}`, group: `Day ${d.dayNumber}` })))}
+    />
   )
 }
 
@@ -105,12 +98,10 @@ export function LocalOptions() {
           <form onSubmit={(e) => e.preventDefault()} aria-label="Local options search" className="grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-4 lg:grid-cols-1">
             {cities ? (
               (['from', 'to'] as const).map((field) => (
-                <div key={field} className="flex flex-col gap-1.5">
-                  <label htmlFor={`lo-${field}`} className="text-sm font-medium">{field === 'from' ? 'From' : 'To'}</label>
-                  <select id={`lo-${field}`} value={search[field]} onChange={(e) => set({ by: 'cities', [field]: e.target.value })} className={selectClass}>
-                    {TRANSIT_CITIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </select>
-                </div>
+                <Select
+                  key={field} id={`lo-${field}`} label={field === 'from' ? 'From' : 'To'} value={search[field]}
+                  onValueChange={(v) => set({ by: 'cities', [field]: v })} options={TRANSIT_CITIES.map((c) => ({ value: c.id, label: c.name }))}
+                />
               ))
             ) : (
               <>

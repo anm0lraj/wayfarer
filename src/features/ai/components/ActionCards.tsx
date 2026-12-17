@@ -19,6 +19,7 @@ import { useServices } from '@/services'
 import type { AIAction, AIMessage, NewDayInput, Place } from '@/types'
 import { DayPreview } from './DayPreview'
 import { thumbnail } from '@/lib/photos/responsive'
+import { Select } from '@/components/ui/Select'
 
 type ActionState = 'pending' | 'applied' | 'dismissed' | 'undone'
 
@@ -209,12 +210,7 @@ function PlaceSuggestions({ placeIds, kind, trip, plan, hintDay }: { placeIds: s
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">{kind === 'FIND_RESTAURANTS' ? 'Restaurants' : 'Places'}</p>
         {trip && days.length > 0 && (
-          <label className="flex items-center gap-2 text-sm">
-            <span className="text-fg-muted">Add to</span>
-            <select value={targetDay?.id ?? ''} onChange={(e) => setDayId(e.target.value)} className="min-h-touch rounded-md border border-border-strong bg-surface px-2">
-              {days.map((d) => <option key={d.id} value={d.id}>Day {d.dayNumber}</option>)}
-            </select>
-          </label>
+          <Select inline label="Add to" value={targetDay?.id ?? ''} onValueChange={setDayId} options={days.map((d) => ({ value: d.id, label: `Day ${d.dayNumber}` }))} />
         )}
       </div>
       <ul className="space-y-2">

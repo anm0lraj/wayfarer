@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { Link, useOutletContext } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import { Check, ExternalLink, Globe, Link2, Lock, Share2 } from 'lucide-react'
 import { ErrorState } from '@/components/feedback/States'
 import { toast } from '@/components/feedback/toast'
 import { Button } from '@/components/ui/Button'
 import { Skeleton } from '@/components/ui/Skeleton'
-import { usePublishTrip } from '@/data/queries/publicTrips'
+import { usePublishTrip, usePublishedPage } from '@/data/queries/publicTrips'
 import type { TripWithState } from '@/data/queries/trips'
-import { publicTripRepo } from '@/data/repositories'
 import { useSession } from '@/app/providers/session'
 import { shareLink } from '@/lib/share'
 import type { PublicTrip, Visibility } from '@/types'
@@ -122,10 +120,7 @@ function ShareForm({ trip, published }: { trip: TripWithState; published?: Publi
 export function ShareTrip() {
   const trip = useOutletContext<TripWithState>()
   const session = useSession()
-  const published = useQuery({
-    queryKey: ['public-trip-of', trip.publicTripId ?? null],
-    queryFn: async () => (trip.publicTripId ? (await publicTripRepo.get(trip.publicTripId)) ?? null : null),
-  })
+  const published = usePublishedPage(trip)
   const isOwner = session?.user.id === trip.ownerId
 
   return (

@@ -61,7 +61,7 @@ describe('Add memory', () => {
     const router = renderApp('/trips/trip-goa/memories/new')
     await userEvent.click(await screen.findByRole('button', { name: /Note/ }))
     await userEvent.type(screen.getByLabelText('Your note'), 'The monkeys stole a hat')
-    expect(await screen.findByRole('option', { name: 'Automatic — Basilica of Bom Jesus' })).toBeInTheDocument()
+    expect(await screen.findByRole('combobox', { name: 'Activity' })).toHaveTextContent('Automatic — Basilica of Bom Jesus')
     await userEvent.click(screen.getByRole('button', { name: 'Save memory' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/trips/trip-goa/memories'))
     const saved = (await db.memories.where('tripId').equals('trip-goa').toArray())[0]!
@@ -72,7 +72,7 @@ describe('Add memory', () => {
   it('saves a photo on the device first and uploads it in the background', async () => {
     useClockStore.setState({ simulatedNow: DAY2_MIDMORNING })
     renderApp('/trips/trip-goa/memories/new')
-    await userEvent.upload(await screen.findByLabelText('Choose a photo'), photo())
+    await userEvent.upload(await screen.findByLabelText('Choose photos'), photo())
     await userEvent.type(screen.getByLabelText('Caption (optional)'), 'Sunset at Candolim Beach')
     await userEvent.click(screen.getByRole('button', { name: 'Save memory' }))
     await waitFor(async () => expect(await db.memories.count()).toBe(5)) // 4 seeded Goa + this one
@@ -85,7 +85,7 @@ describe('Add memory', () => {
   it('keeps an offline photo queued, then uploads it when back online', async () => {
     setOnline(false)
     renderApp('/trips/trip-goa/memories/new')
-    await userEvent.upload(await screen.findByLabelText('Choose a photo'), photo())
+    await userEvent.upload(await screen.findByLabelText('Choose photos'), photo())
     await userEvent.click(screen.getByRole('button', { name: 'Save memory' }))
     expect(await screen.findByText('Waiting to upload')).toBeInTheDocument()
     expect(screen.getByText(/waiting to upload — they’ll send when you’re back online/)).toBeInTheDocument()
@@ -100,7 +100,7 @@ describe('Add memory', () => {
 
   it('marks a failed upload and lets you retry', async () => {
     renderApp('/trips/trip-goa/memories/new')
-    await userEvent.upload(await screen.findByLabelText('Choose a photo'), photo())
+    await userEvent.upload(await screen.findByLabelText('Choose photos'), photo())
     await userEvent.click(screen.getByRole('button', { name: 'Save memory' }))
     // The memory is written a moment after the click (more slowly on a busy machine), so wait for it instead of assuming it is there.
     const m = await waitFor(async () => {
