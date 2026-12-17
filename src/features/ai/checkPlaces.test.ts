@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { GeocodingService } from '@/services/geocoding/types'
 import type { Destination, NewItemInput } from '@/types'
-import { checkDraftPlaces } from './checkPlaces'
+import { checkDraftPlaces, placeQueries } from './checkPlaces'
 
 const city = { id: 'cd-hampi-1', name: 'Hampi', country: 'India', location: { lat: 15.335, lng: 76.46 } } as Destination
 const item = (title: string, category: NewItemInput['category']): NewItemInput => ({ title, startTime: '10:00', durationMin: 60, category })
@@ -37,5 +37,22 @@ describe('checkDraftPlaces', () => {
     expect((await checkDraftPlaces([{ items: [item('Stepped Tank', 'sightseeing')] }], city, failing)).days[0]!.items).toEqual([])
     const cancelled = { ...geocoder({}), search: vi.fn(async () => { throw new DOMException('Aborted', 'AbortError') }) }
     await expect(checkDraftPlaces([{ items: [item('Stepped Tank', 'sightseeing')] }], city, cancelled)).rejects.toThrow('Aborted')
+  })
+
+  it('tries the place inside an activity title, and keeps a meal at an unknown restaurant as the plain meal', async () => {
+    const geo = geocoder({ 'Hemakuta Hill': { lat: 15.334, lng: 76.46 } })
+    const { days, dropped } = await checkDraftPlaces(
+      [{ items: [item('Sunset at Hemakuta Hill', 'sightseeing'), item('Lunch at Mango Tree Restaurant', 'food'), item('Coracle ride on Tungabhadra River', 'activity')] }],
+      city, geo,
+    )
+    expect(days[0]!.items.map((i) => [i.title, i.customLocation?.name])).toEqual([['Sunset at Hemakuta Hill', 'Hemakuta Hill'], ['Lunch', undefined]])
+    expect(dropped).toEqual(['Coracle ride on Tungabhadra River'])
+  })
+
+  it('finds the place part of a title', () => {
+    expect(placeQueries('Sunset at Hemakuta Hill')).toEqual(['Sunset at Hemakuta Hill', 'Hemakuta Hill'])
+    expect(placeQueries('Coracle ride on the Tungabhadra River')).toEqual(['Coracle ride on the Tungabhadra River', 'Tungabhadra River'])
+    expect(placeQueries('Explore Hampi Bazaar')).toEqual(['Explore Hampi Bazaar', 'Hampi Bazaar'])
+    expect(placeQueries('Lotus Mahal')).toEqual(['Lotus Mahal'])
   })
 })

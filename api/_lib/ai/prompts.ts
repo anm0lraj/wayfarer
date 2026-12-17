@@ -57,7 +57,7 @@ const ITINERARY_RULES = `You draft day-by-day itineraries. Call propose_days onc
  * A destination outside the app's guide has no place list. The model then names real places, and the app looks every
  * one up on the map and drops what it can't find (features/ai/checkPlaces.ts), so invented places never reach a plan.
  */
-const NO_LIST_RULES = (where: string) => `There is no place list for this destination. Name each stop (other than meals, free time and travel) after one real, well-known place in or near ${where}, exactly as it is named on maps (for example "Virupaksha Temple", not "Morning at the temple"), and put what to do there in the description. Never invent a place, and leave placeId empty. Each place once.`
+const NO_LIST_RULES = (where: string) => `There is no place list for this destination. Name each stop (other than meals, free time and travel) after one real, well-known place in or near ${where}, exactly as it is named on maps (for example "Virupaksha Temple", not "Morning at the temple"), and put what to do there in the description. The title is the place name only, with no activity words such as "Sunset at", "Visit" or "Lunch at"; a meal is titled "Breakfast", "Lunch" or "Dinner" unless it is a well-known restaurant named as on maps. Prefer major sights, which maps know, and plan 3 or 4 stops a day. Never invent a place, and leave placeId empty. Each place once.`
 
 export function itinerarySystemPrompt(b: ItineraryBody): string {
   const where = b.destinationName ?? b.destinationId
