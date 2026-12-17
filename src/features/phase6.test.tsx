@@ -8,6 +8,7 @@ import { installMockApi } from '@/mocks/install'
 import { defaultServices, type Services } from '@/services'
 import { useClockStore } from '@/services/clock/clock'
 import { renderApp } from '@/test/renderApp'
+import { clickToastAction } from '@/test/toast'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
 
@@ -50,7 +51,7 @@ describe('Memories timeline', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Options for Courtyard of the City Palace' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Delete' }))
     await waitFor(async () => expect(await db.memories.get('mem-jaipur-1')).toBeUndefined())
-    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    await clickToastAction()
     await waitFor(async () => expect(await db.memories.get('mem-jaipur-1')).toBeDefined())
   })
 })

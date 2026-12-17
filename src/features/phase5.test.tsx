@@ -7,6 +7,7 @@ import { installMockApi } from '@/mocks/install'
 import { defaultServices, type Services } from '@/services'
 import { useClockStore } from '@/services/clock/clock'
 import { renderApp } from '@/test/renderApp'
+import { clickToastAction } from '@/test/toast'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
 
@@ -62,7 +63,7 @@ describe('Live Trip', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Mark done/ }))
     await waitFor(async () => expect((await db.items.get('item-d2-2'))?.status).toBe('completed'))
     expect(await screen.findByText('Next up')).toBeInTheDocument()
-    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    await clickToastAction()
     await waitFor(async () => expect((await db.items.get('item-d2-2'))?.status).toBe('upcoming'))
   })
 

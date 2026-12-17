@@ -9,6 +9,7 @@ import { useClockStore } from '@/services/clock/clock'
 import { createFakeMap } from '@/test/fakeMap'
 import { settle } from '@/test/settle'
 import { renderApp } from '@/test/renderApp'
+import { clickToastAction } from '@/test/toast'
 import { useAIPanel } from './ai/panelStore'
 import { useTripDraft } from './trips/create/draftStore'
 import { chooseOption } from '@/test/pickers'
@@ -106,7 +107,7 @@ describe('Itinerary: editing', () => {
     await waitFor(async () => expect((await db.items.get('item-d1-6'))?.dayId).toBe('day-2'))
     expect(await screen.findByText('Moved to Day 2')).toBeInTheDocument()
     await waitFor(() => expect(document.body.style.pointerEvents).not.toBe('none')) // Radix releases the page after the menu closes
-    await userEvent.click(screen.getByRole('button', { name: 'Undo' }))
+    await clickToastAction()
     await waitFor(async () => expect((await db.items.get('item-d1-6'))?.dayId).toBe('day-1'))
   })
 
@@ -120,7 +121,7 @@ describe('Itinerary: editing', () => {
     await pick('Delete')
     await waitFor(async () => expect(await db.items.get('item-d1-2')).toBeUndefined())
     const deleted = (await screen.findByText('Activity deleted')).closest('li')! // the duplicate toast has its own Undo
-    await userEvent.click(within(deleted).getByRole('button', { name: 'Undo' }))
+    await clickToastAction('Undo', deleted)
     await waitFor(async () => expect((await dayItems('day-1'))[1]!.id).toBe('item-d1-2'))
   })
 
@@ -318,7 +319,7 @@ describe('AI itinerary generation and day regeneration', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Replace this day' }))
     await waitFor(async () => expect((await dayItems('day-2')).every((i) => i.source === 'ai')).toBe(true))
     expect((await dayItems('day-2')).map((i) => i.id)).not.toEqual(original)
-    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    await clickToastAction()
     await waitFor(async () => expect((await dayItems('day-2')).map((i) => i.id)).toEqual(original))
   })
 })

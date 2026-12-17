@@ -196,7 +196,7 @@ service cloud.firestore {
     }
     function likeDoc(pubId) { return /databases/$(database)/documents/users/$(me())/likedTrips/$('lk_' + me() + '_' + pubId); }
     function saveDoc(pubId) { return /databases/$(database)/documents/users/$(me())/savedTrips/$('sv_' + me() + '_' + pubId); }
-    function bump(pubId, field, doc) {
+    function bump(field, doc) {
       return onlyChanges(field) && (
         (request.resource.data[field] == resource.data[field] + 1 && !exists(doc) && existsAfter(doc))
         || (request.resource.data[field] == resource.data[field] - 1 && exists(doc) && !existsAfter(doc))
@@ -227,8 +227,8 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.ownerId == me() && validPublicTrip(request.resource.data);
       allow update: if signedIn() && (
         (resource.data.ownerId == me() && request.resource.data.ownerId == me() && validPublicTrip(request.resource.data))
-        || bump(id, 'likeCount', likeDoc(id))
-        || bump(id, 'saveCount', saveDoc(id))
+        || bump('likeCount', likeDoc(id))
+        || bump('saveCount', saveDoc(id))
       );
       allow delete: if signedIn() && resource.data.ownerId == me();
 
