@@ -15,3 +15,5 @@ test-results
 
 # Photo curation downloads (scripts/curate-photos.mjs)
 .cache
+# TypeScript incremental build cache (rewritten by every tsc -b)
+*.tsbuildinfo
