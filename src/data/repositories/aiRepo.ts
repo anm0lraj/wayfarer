@@ -1,6 +1,7 @@
 import { db } from '../db'
 import { del, newId, nowIso, put, requireActor } from './shared'
 import { itineraryRepo } from './itineraryRepo'
+import { withoutRepeats } from '@/lib/noRepeats'
 import { aiActionSchema, aiMessageSchema } from '@/types'
 import type { AIAction, AIConversation, AIMessage } from '@/types'
 
@@ -99,8 +100,10 @@ export async function applyAIAction(tripId: string, raw: unknown): Promise<Appli
     case 'CREATE_ITINERARY': {
       // Proposed days beyond the trip's length are left out, so the summary counts the days actually filled. Undo puts the
       // trip's days and items back exactly as they were (titles included), not just removes what was added.
-      const used = action.days.slice(0, days.length)
+      // Nothing the trip already has, and nothing twice: a second draft or one on top of the traveller's own stops
+      // would otherwise list the same places again.
       const before = { days, items: await itineraryRepo.listItems(tripId) }
+      const used = withoutRepeats(action.days.slice(0, days.length), before.items)
       await db.transaction('rw', db.tables, async () => {
         for (const [i, d] of used.entries()) {
           const day = days[i]!

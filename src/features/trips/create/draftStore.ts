@@ -15,6 +15,13 @@ interface DraftState {
 export const useTripDraft = create<DraftState>()(
   persist(
     (set) => ({ draft: DEFAULT_DRAFT, setDraft: (draft) => set({ draft }), clear: () => set({ draft: DEFAULT_DRAFT }) }),
-    { name: 'trip-draft', version: 1 },
+    {
+      name: 'trip-draft', version: 2,
+      // Version 2 added `customDestinations`: older drafts keep their answers and get the new fields' defaults.
+      migrate: (persisted) => {
+        const old = (persisted ?? {}) as { draft?: Partial<TripDraft> }
+        return { draft: { ...DEFAULT_DRAFT, ...old.draft } } as DraftState
+      },
+    },
   ),
 )

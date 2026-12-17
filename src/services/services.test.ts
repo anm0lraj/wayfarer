@@ -47,6 +47,25 @@ describe('AI service (via mocked backend proxy)', () => {
     expect(preview.days).toHaveLength(3)
     expect(preview.days[0]!.items.length).toBeGreaterThan(1)
   })
+
+  it('never repeats a place, even when the trip is longer than the place list', async () => {
+    const preview = await aiService.generateItinerary({ destinationId: 'jaipur', days: 7, interests: [] })
+    const ids = preview.days.flatMap((d) => d.items.flatMap((i) => (i.placeId ? [i.placeId] : [])))
+    expect(ids.length).toBeGreaterThan(0)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(preview.days).toHaveLength(7)
+    expect(preview.days.every((d) => d.items.length > 0)).toBe(true) // days past the list get free time, not repeats
+  })
+
+  it('regenerates a day without bringing back places from other days', async () => {
+    const draft = await aiService.generateItinerary({ destinationId: 'jaipur', days: 2, interests: [] })
+    const [day1, day2] = draft.days
+    const elsewhere = day1!.items.map((i) => ({ title: i.title, placeId: i.placeId }))
+    const diff = await aiService.regenerateDay({ destinationId: 'jaipur', days: 1, interests: [], dayNumber: 2, current: day2!.items.map((i) => i.title), elsewhere })
+    const taken = new Set(elsewhere.map((e) => e.placeId))
+    expect(diff.after.items.length).toBeGreaterThan(0)
+    expect(diff.after.items.filter((i) => i.placeId && taken.has(i.placeId))).toEqual([])
+  })
 })
 
 describe('booking service', () => {

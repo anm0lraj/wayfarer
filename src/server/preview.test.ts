@@ -43,6 +43,9 @@ describe('link preview tags', () => {
     expect(buildHead(trip({ coverImage: 'data:image/svg+xml;utf8,<svg/>' }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/og-default.png"')
     expect(buildHead(trip({ coverImage: '/photos/goa-cover-1280.webp' }), 'x', 'https://w.test').tags).toContain('og:image" content="https://w.test/photos/goa-cover-1280.webp"')
     expect(buildHead(trip({ coverImage: '/photos/../secret-1280.webp' }), 'x', 'https://w.test').tags).toContain('og-default.png')
+    const unsplash = 'https://images.unsplash.com/photo-1?ixid=x&w=1280&fm=webp&q=60&fit=max#photo=goa'
+    expect(buildHead(trip({ coverImage: unsplash }), 'x', 'https://w.test').tags).toContain('og:image" content="https://images.unsplash.com/photo-1?ixid=x&amp;w=1200&amp;fm=jpg&amp;q=75&amp;fit=max"')
+    expect(buildHead(trip({ coverImage: 'https://images.unsplash.com/photo-1?ixid=x' }), 'x', 'https://w.test').tags).toContain('og-default.png') // not a catalogue photo
     expect(coverIsPhoto(JPEG_COVER)).toBe(true)
     expect(coverIsPhoto('data:image/svg+xml;utf8,<svg/>')).toBe(false)
     expect(decodeCover(JPEG_COVER)).toMatchObject({ type: 'image/jpeg' })

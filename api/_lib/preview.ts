@@ -47,6 +47,20 @@ export const coverIsPhoto = (cover: string) => /^data:image\/(jpeg|png|webp);bas
 /** A self-hosted stock photo (`/photos/<id>-1280.webp`, see src/lib/photos) is already a file on the site. */
 export const stockCover = (cover: string) => /^\/photos\/[a-z0-9-]+-1280\.webp$/.test(cover)
 
+/**
+ * A catalogue photo hotlinked from Unsplash (`https://images.unsplash.com/…#photo=<id>`): link previews get it from
+ * Unsplash's CDN as a 1200 px JPEG (not every crawler reads WebP), without the fragment.
+ */
+export function unsplashCover(cover: string): string | undefined {
+  if (!/^https:\/\/images\.unsplash\.com\/[^\s"'<>]+#photo=[a-z0-9-]+$/.test(cover)) return undefined
+  const u = new URL(cover)
+  u.hash = ''
+  u.searchParams.set('w', '1200')
+  u.searchParams.set('fm', 'jpg')
+  u.searchParams.set('q', '75')
+  return u.toString()
+}
+
 export function decodeCover(cover: string): { type: string; bytes: Uint8Array } | undefined {
   const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(cover)
   return m ? { type: m[1]!, bytes: Uint8Array.from(Buffer.from(m[2]!, 'base64')) } : undefined
@@ -62,7 +76,7 @@ export function buildHead(t: PreviewTrip, slug: string, origin: string): { title
   const title = `${t.title} · Wayfarer`
   const url = `${origin}/t/${encodeURIComponent(slug)}`
   const image = coverIsPhoto(t.coverImage) ? `${origin}/api/og-image?slug=${encodeURIComponent(slug)}`
-    : stockCover(t.coverImage) ? `${origin}${t.coverImage}` : `${origin}/og-default.png`
+    : stockCover(t.coverImage) ? `${origin}${t.coverImage}` : unsplashCover(t.coverImage) ?? `${origin}/og-default.png`
   const description = previewDescription(t)
   const tags = [
     `<meta name="description" content="${escapeHtml(description)}" />`,

@@ -10,7 +10,7 @@ export type NewTripInput = Pick<
   Trip,
   'title' | 'destinationIds' | 'startDate' | 'endDate' | 'timezone' | 'travellers' | 'budget' | 'interests' | 'planningStyle'
 > &
-  Partial<Pick<Trip, 'coverImage' | 'copiedFromPublicTripId'>>
+  Partial<Pick<Trip, 'coverImage' | 'copiedFromPublicTripId' | 'customDestinations'>>
 
 const DEFAULT_CHECKLIST: Array<Pick<ChecklistItem, 'label' | 'autoRule'>> = [
   { label: 'Flight booked', autoRule: 'flight_booked' },

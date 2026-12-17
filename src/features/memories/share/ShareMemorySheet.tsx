@@ -5,6 +5,7 @@ import { ResponsiveSheet } from '@/components/layout/ResponsiveSheet'
 import { Button } from '@/components/ui/Button'
 import { Skeleton, SkeletonGroup } from '@/components/ui/Skeleton'
 import { useDestinations } from '@/data/queries/catalog'
+import { resolveDestinations } from '@/lib/customDestinations'
 import { usePublishedPage } from '@/data/queries/publicTrips'
 import type { TripWithState } from '@/data/queries/trips'
 import { useOnline } from '@/lib/hooks/useOnline'
@@ -66,7 +67,7 @@ export function ShareMemorySheet({ trip, post, activity, justSaved, onClose }: P
   const [tried, setTried] = useState(false)
 
   const link = page.data ? `${window.location.origin}/t/${page.data.slug}` : undefined
-  const names = (destinations.data ?? []).filter((d) => trip.destinationIds.includes(d.id)).map((d) => d.name)
+  const names = resolveDestinations(trip.destinationIds, destinations.data, trip.customDestinations).map((d) => d.name)
   const text = composeCaption({ body, place: withPlace ? place : undefined, hashtags: withTags ? names : [], link: withLink ? link : undefined })
 
   const all = useMemo(() => media.data?.files ?? [], [media.data])

@@ -8,14 +8,23 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { itineraryRepo } from '@/data/repositories'
 import { useServices } from '@/services'
 import { AIQuotaError, AIUnavailableError } from '@/services/ai/types'
-import { newDayInputSchema, type ItineraryDay, type ItineraryItem, type NewDayInput, type Trip } from '@/types'
+import { isCustomDestinationId, newDayInputSchema, type ItineraryDay, type ItineraryItem, type NewDayInput, type Trip } from '@/types'
 import { DayPreview } from './DayPreview'
+import { checkDraftPlaces } from '../checkPlaces'
+import { useDestination } from '@/data/queries/catalog'
 
 type State = { status: 'loading' } | { status: 'error'; unavailable: boolean; quota?: boolean } | { status: 'preview'; after: NewDayInput }
 
 /** Regenerate one day: shows the current day beside the proposal, and only replaces it when you confirm. */
-export function RegenerateDaySheet({ trip, day, items, open, onClose }: { trip: Trip; day: ItineraryDay; items: ItineraryItem[]; open: boolean; onClose: () => void }) {
-  const { ai } = useServices()
+export function RegenerateDaySheet({ trip, day, items, otherItems = [], open, onClose }: {
+  trip: Trip; day: ItineraryDay; items: ItineraryItem[]
+  /** Activities on the trip's other days: the new day must not repeat them. */
+  otherItems?: ItineraryItem[]
+  open: boolean; onClose: () => void
+}) {
+  const { ai, geocoding } = useServices()
+  const destinationId = day.destinationId ?? trip.destinationIds[0]!
+  const destination = useDestination(destinationId).data
   const qc = useQueryClient()
   const [state, setState] = useState<State>({ status: 'loading' })
   const [applying, setApplying] = useState(false)
@@ -31,21 +40,26 @@ export function RegenerateDaySheet({ trip, day, items, open, onClose }: { trip: 
     setState({ status: 'loading' })
     try {
       const diff = await ai.regenerateDay(
-        { destinationId: day.destinationId ?? trip.destinationIds[0]!, days: 1, interests: trip.interests, dayNumber: day.dayNumber, current: items.map((i) => i.title) },
+        { destinationId, destinationName: destination ? [destination.name, destination.region, destination.country].filter(Boolean).join(', ') : undefined, days: 1, interests: trip.interests, dayNumber: day.dayNumber, current: items.map((i) => i.title),
+          elsewhere: otherItems.map((i) => ({ title: i.title, ...(i.placeId ? { placeId: i.placeId } : {}) })) },
         ctrl.signal,
       )
-      if (!ctrl.signal.aborted) setState({ status: 'preview', after: newDayInputSchema.parse(diff.after) })
+      let after = newDayInputSchema.parse(diff.after)
+      // A city outside the guide: keep only suggested places that really exist near it (see checkDraftPlaces).
+      if (isCustomDestinationId(destinationId) && destination) after = (await checkDraftPlaces([after], destination, geocoding, { signal: ctrl.signal })).days[0]!
+      if (!ctrl.signal.aborted) setState({ status: 'preview', after })
     } catch (e) {
       if (!ctrl.signal.aborted) setState({ status: 'error', unavailable: e instanceof AIUnavailableError, quota: e instanceof AIQuotaError })
     }
   }
 
+  const ready = !isCustomDestinationId(destinationId) || !!destination // a city outside the guide needs its details first
   useEffect(() => {
-    if (open) void run()
+    if (open && ready) void run()
     return () => abort.current?.abort()
     // one request per opening
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
+  }, [open, ready])
 
   const apply = async (after: NewDayInput) => {
     setApplying(true)

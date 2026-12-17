@@ -66,6 +66,8 @@ export const publicTripRepo = {
       tripId, ownerId: trip.ownerId, ownerName: user?.name ?? 'Traveller',
       visibility: opts.visibility, title: trip.title, description: opts.description, coverImage: trip.coverImage ?? '',
       destinationIds: trip.destinationIds, durationDays: tripLengthDays(trip.startDate, trip.endDate),
+      // A city's name, centre and timezone are public facts; its found photo carries its own credit.
+      ...(trip.customDestinations?.length ? { customDestinations: trip.customDestinations } : {}),
       budgetRange: [{ amount: Math.round(total * 0.85), currency: trip.budget.total?.currency ?? 'INR' }, { amount: Math.round(total * 1.15), currency: trip.budget.total?.currency ?? 'INR' }],
       travelStyle: trip.budget.tier, tips: opts.tips ?? [],
       snapshot: {
@@ -100,9 +102,11 @@ export const publicTripRepo = {
   async useItinerary(publicTripId: string, dates: { startDate: string; endDate: string }): Promise<Trip> {
     const pub = (await db.publicTrips.get(publicTripId)) ?? (env.backend === 'firebase' ? await (await import('../remote/publicTrips')).getPublicTrip(publicTripId) : undefined)
     if (!pub) throw new Error('Itinerary not found')
-    const dest = await db.destinations.get(pub.destinationIds[0] ?? '')
+    const first = pub.destinationIds[0] ?? ''
+    const timezone = (await db.destinations.get(first))?.timezone ?? pub.customDestinations?.find((c) => c.id === first)?.timezone ?? 'UTC'
     const trip = await tripRepo.create({
-      title: `${pub.title} (copy)`, destinationIds: pub.destinationIds, ...dates, timezone: dest?.timezone ?? 'UTC',
+      title: `${pub.title} (copy)`, destinationIds: pub.destinationIds, ...dates, timezone,
+      ...(pub.customDestinations?.length ? { customDestinations: pub.customDestinations } : {}),
       travellers: { group: 'couple', count: 2 }, budget: { tier: 'comfort' }, interests: [], planningStyle: 'hybrid',
       coverImage: pub.coverImage, copiedFromPublicTripId: pub.id,
     })

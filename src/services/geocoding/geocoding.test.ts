@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseEnv } from '@/config/env'
 import { mockGeocoding } from './mock'
-import { createNominatim, MIN_GAP_MS, parseRows } from './nominatim'
+import { createNominatim, MIN_GAP_MS, parseCityRows, parseRows } from './nominatim'
 
 const bali = { lat: -8.65, lng: 115.2 }
 const candolim = { lat: 15.52, lng: 73.76 }
@@ -178,5 +178,34 @@ describe('choosing the geocoder by environment', () => {
     expect(parseEnv({}).geocoding).toBe('mock')
     expect(parseEnv({ VITE_GEOCODING: 'live' }).geocoding).toBe('live')
     expect(() => parseEnv({ VITE_GEOCODING: 'google' })).toThrow('Invalid environment configuration')
+  })
+})
+
+describe('city search', () => {
+  it('reads towns with their state and country, and skips rows without a country or a name', () => {
+    const rows = [
+      { place_id: 1, lat: '15.335', lon: '76.46', name: 'Hampi', address: { village: 'Hampi', state: 'Karnataka', country: 'India' } },
+      { place_id: 2, lat: '15.3', lon: '76.4', name: 'Hampi', address: { village: 'Hampi', state: 'Karnataka', country: 'India' } }, // same town twice
+      { place_id: 3, lat: '27.7', lon: '85.3', address: { city: 'Kathmandu', country: 'Nepal' } },
+      { place_id: 4, lat: '1', lon: '1', name: 'Nowhere', address: {} },
+      { place_id: 5, lat: 'x', lon: '1', name: 'Bad', address: { country: 'India' } },
+    ]
+    expect(parseCityRows(rows)).toEqual([
+      { id: 'osm:1', name: 'Hampi', region: 'Karnataka', country: 'India', point: { lat: 15.335, lng: 76.46 } },
+      { id: 'osm:3', name: 'Kathmandu', region: undefined, country: 'Nepal', point: { lat: 27.7, lng: 85.3 } },
+    ])
+    expect(parseCityRows(null)).toEqual([])
+  })
+
+  it('asks Nominatim for settlements with addresses, and Open-Meteo for the timezone', async () => {
+    const fetch = vi.fn(async (url: string) => new Response(JSON.stringify(url.includes('open-meteo') ? { timezone: 'Asia/Kolkata' } : []), { status: 200 }))
+    const geo = createNominatim({ fetch: fetch as unknown as typeof globalThis.fetch, language: () => 'en', minGapMs: 0 })
+    await geo.searchCities('hampi')
+    const search = new URL(fetch.mock.calls[0]![0])
+    expect(search.searchParams.get('featureType')).toBe('settlement')
+    expect(search.searchParams.get('addressdetails')).toBe('1')
+    expect(await geo.timezoneAt({ lat: 15.335, lng: 76.46 })).toBe('Asia/Kolkata')
+    expect(fetch.mock.calls[1]![0]).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=15\.3350&longitude=76\.4600&timezone=auto/)
+    expect(await mockGeocoding.timezoneAt({ lat: 27.7172, lng: 85.324 })).toBe('Asia/Kathmandu')
   })
 })

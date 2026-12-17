@@ -25,14 +25,21 @@ async function placesFor(destinationId: string): Promise<Place[]> {
 
 const score = (p: Place, interests: string[]) => p.tags.filter((t) => interests.includes(t)).length * 2 + (p.rating ?? 0)
 
+const FREE_DAY: NewItemInput = { title: 'Free time to explore', startTime: '10:00', durationMin: 180, category: 'free_time', description: 'Nothing planned: wander, rest, or add a place you find.' }
+
+/**
+ * Each place at most once across the days (most relevant first, `offset` rotates the choice). With fewer places than
+ * slots, days get fewer stops and a day with none left gets free time: never the same place twice.
+ */
 function buildDays(places: Place[], days: number, interests: string[], offset = 0): NewDayInput[] {
-  if (places.length === 0) return []
-  const ranked = [...places].sort((a, b) => score(b, interests) - score(a, interests))
-  const per = Math.max(2, Math.min(4, Math.ceil(ranked.length / Math.max(days, 1))))
-  return Array.from({ length: days }, (_, d) => ({
-    title: `Day ${d + 1}`,
-    items: Array.from({ length: per }, (_, i) => ranked[(d * per + i + offset) % ranked.length]!).map((p, i) => toItem(p, SLOTS[i] ?? '18:00')),
-  }))
+  const sorted = [...places].sort((a, b) => score(b, interests) - score(a, interests))
+  const start = sorted.length ? offset % sorted.length : 0
+  const ranked = [...sorted.slice(start), ...sorted.slice(0, start)]
+  const per = Math.min(4, Math.max(1, Math.ceil(ranked.length / Math.max(days, 1))))
+  return Array.from({ length: days }, (_, d) => {
+    const picks = ranked.slice(d * per, d * per + per)
+    return { title: `Day ${d + 1}`, items: picks.length ? picks.map((p, i) => toItem(p, SLOTS[i] ?? '18:00')) : [FREE_DAY] }
+  })
 }
 
 /** "day 3", "tomorrow" (the day after today's trip day), otherwise the day the user is on. */
@@ -142,6 +149,7 @@ async function reply(prompt: string, ctx?: TripContext): Promise<Reply> {
   if (/plan|itinerary|create|generate|days|trip to|what should i do/.test(q) && !/next/.test(q)) {
     const m = /(\d+)[- ]day/.exec(q) ?? /for (\d+) days/.exec(q)
     const n = Math.min(m ? Number(m[1]) : ctx?.days ?? 3, 7)
+    if (places.length === 0) return { text: `I don’t have place data for ${where} yet, so I can’t draft days.`, actions: [] }
     const preview = buildDays(places, n, ctx?.trip.interests ?? [])
     if (preview.length === 0) return { text: `I don’t have place data for ${where} yet, so I can’t draft days.`, actions: [] }
     return { text: `Here’s a ${preview.length}-day draft for ${where}${ctx ? ' built around your interests' : ''}. Review it, then add it to your trip — I won’t change anything until you do.`, actions: ctx ? [{ type: 'CREATE_ITINERARY', days: preview }] : [] }
@@ -192,10 +200,11 @@ export const aiHandlers = [
   http.post('*/api/ai/regenerate-day', async ({ request }) => {
     await delay(700)
     if (unavailable()) return HttpResponse.json({ error: 'unavailable' }, { status: 503 })
-    const b = (await request.json()) as { destinationId: string; dayNumber: number; interests: string[]; current: string[] }
-    const all = await placesFor(b.destinationId)
-    const fresh = all.filter((p) => !b.current.includes(p.name))
-    const [after] = buildDays(fresh.length >= 3 ? fresh : all, 1, b.interests, b.dayNumber)
+    const b = (await request.json()) as { destinationId: string; dayNumber: number; interests: string[]; current: string[]; elsewhere?: { title: string; placeId?: string }[] }
+    const taken = new Set((b.elsewhere ?? []).flatMap((e) => [e.placeId, e.title]))
+    const free = (await placesFor(b.destinationId)).filter((p) => !taken.has(p.id) && !taken.has(p.name)) // never a place from another day
+    const fresh = free.filter((p) => !b.current.includes(p.name))
+    const [after] = buildDays(fresh.length ? fresh : free, 1, b.interests, b.dayNumber)
     return HttpResponse.json({ dayNumber: b.dayNumber, before: b.current, after: after ?? { items: [] } })
   }),
 ]

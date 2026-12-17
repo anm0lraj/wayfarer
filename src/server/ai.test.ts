@@ -109,6 +109,18 @@ describe('what the assistant may propose', () => {
     expect(groundedDays('nonsense', catalogue, 3)).toEqual([])
     expect(DAYS_TOOL.function.name).toBe('propose_days')
   })
+
+  it('drops a place the model repeats, or one the trip already has, but keeps plain meals and free time', () => {
+    const it = (title: string, category: string, placeId?: string) => ({ title, startTime: '10:00', durationMin: 60, category, placeId })
+    const days = groundedDays([
+      { items: [it('Basilica', 'sightseeing', 'p-bom-jesus'), it('Lunch', 'food'), it('Beach walk', 'beach')] },
+      { items: [it('Basilica again', 'sightseeing', 'p-bom-jesus'), it('Lunch', 'food'), it('beach  walk!', 'beach'), it('Free time', 'free_time'), it('Free time', 'free_time')] },
+    ], catalogue, 2)
+    expect(days[0]!.items.map((i) => i.title)).toEqual(['Basilica', 'Lunch', 'Beach walk'])
+    expect(days[1]!.items.map((i) => i.title)).toEqual(['Lunch', 'Free time', 'Free time'])
+    const [again] = groundedDays([{ items: [it('Basilica', 'sightseeing', 'p-bom-jesus'), it('Sunset point', 'sunset')] }], catalogue, 1, [{ title: 'Old church', placeId: 'p-bom-jesus' }])
+    expect(again!.items.map((i) => i.title)).toEqual(['Sunset point'])
+  })
 })
 
 describe('the instructions the model gets', () => {
@@ -136,6 +148,13 @@ describe('the instructions the model gets', () => {
     const p = itinerarySystemPrompt({ destinationId: 'goa', destinationName: 'Goa', days: 4, interests: ['food', 'beaches'], budgetTotal: 60000, catalogue })
     expect(p).toContain('Days wanted: 4')
     expect(p).toContain('food, beaches')
+  })
+
+  it('asks for real, map-named places when the destination has no place list', () => {
+    const p = itinerarySystemPrompt({ destinationId: 'cd-hampi-1', destinationName: 'Hampi, Karnataka, India', days: 2, interests: [], catalogue: [] })
+    expect(p).toContain('Destination: Hampi, Karnataka, India')
+    expect(p).toContain('exactly as it is named on maps')
+    expect(p).toContain('Never invent a place')
   })
 
   it('bounds what a chat request may contain', () => {

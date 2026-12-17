@@ -10,6 +10,8 @@ import { useDestinations } from '@/data/queries/catalog'
 import type { TripPlan } from '@/data/queries/plan'
 import { applyAIAction } from '@/data/repositories'
 import { tripLengthDays } from '@/lib/dates'
+import { withoutRepeats } from '@/lib/noRepeats'
+import { resolveDestinations } from '@/lib/customDestinations'
 import { useServices } from '@/services'
 import { AIQuotaError, AIUnavailableError } from '@/services/ai/types'
 import type { NewDayInput, Trip } from '@/types'
@@ -20,7 +22,8 @@ type State = { status: 'idle' } | { status: 'loading' } | { status: 'error'; una
 
 /** Draft a whole itinerary. Nothing is saved until you press Apply, and Apply can be undone. */
 export function GenerateItinerarySheet({ trip, plan, open, onClose }: { trip: Trip; plan?: TripPlan; open: boolean; onClose: () => void }) {
-  const { ai } = useServices()
+  const { ai, geocoding } = useServices()
+  const [progress, setProgress] = useState('')
   const qc = useQueryClient()
   const destinations = useDestinations()
   const [state, setState] = useState<State>({ status: 'idle' })
@@ -33,10 +36,11 @@ export function GenerateItinerarySheet({ trip, plan, open, onClose }: { trip: Tr
     abort.current?.abort()
     const ctrl = (abort.current = new AbortController())
     setState({ status: 'loading' })
+    setProgress('')
     try {
-      const chosen = trip.destinationIds.map((id) => destinations.data?.find((d) => d.id === id)).filter((d) => !!d)
-      const { days } = await generateDays(ai, chosen, { totalDays: tripLengthDays(trip.startDate, trip.endDate), interests: trip.interests, budgetTotal: trip.budget.total?.amount }, ctrl.signal)
-      if (!ctrl.signal.aborted) setState({ status: 'preview', days })
+      const chosen = resolveDestinations(trip.destinationIds, destinations.data, trip.customDestinations)
+      const { days } = await generateDays(ai, chosen, { totalDays: tripLengthDays(trip.startDate, trip.endDate), interests: trip.interests, budgetTotal: trip.budget.total?.amount, geocoding, onProgress: setProgress }, ctrl.signal)
+      if (!ctrl.signal.aborted) setState({ status: 'preview', days: withoutRepeats(days, plan?.items) })
     } catch (e) {
       if (!ctrl.signal.aborted) setState({ status: 'error', unavailable: e instanceof AIUnavailableError, quota: e instanceof AIQuotaError })
     }
@@ -67,7 +71,7 @@ export function GenerateItinerarySheet({ trip, plan, open, onClose }: { trip: Tr
     <ResponsiveSheet open={open} onOpenChange={(o) => !o && onClose()} title="Draft an itinerary" description={`A day-by-day plan for ${trip.title}, based on your interests.`} wide="dialog">
       {(state.status === 'idle' || state.status === 'loading') && (
         <div role="status" aria-label="Drafting your itinerary" className="space-y-3 py-2">
-          <p className="flex items-center gap-2 text-fg-muted"><Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> Drafting your itinerary…</p>
+          <p className="flex items-center gap-2 text-fg-muted"><Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> {progress || 'Drafting your itinerary…'}</p>
           <Skeleton className="h-24" /><Skeleton className="h-24" />
         </div>
       )}
@@ -85,7 +89,7 @@ export function GenerateItinerarySheet({ trip, plan, open, onClose }: { trip: Tr
             <p className="py-4 text-fg-muted">We don’t have place suggestions for this destination yet. You can still add your own stops.</p>
           ) : (
             <>
-              {existing > 0 && <p role="note" className="rounded-md bg-warning/15 px-3 py-2 text-sm text-warning">Your trip already has {existing} {existing === 1 ? 'activity' : 'activities'}. These will be added after them.</p>}
+              {existing > 0 && <p role="note" className="rounded-md bg-warning/15 px-3 py-2 text-sm text-warning">Your trip already has {existing} {existing === 1 ? 'activity' : 'activities'}. These will be added after them, leaving out places you already have.</p>}
               <div className="max-h-[50dvh] space-y-2 overflow-y-auto pr-1">
                 {state.days.map((d, i) => <DayPreview key={i} day={d} title={`Day ${i + 1}${d.title && d.title !== `Day ${i + 1}` ? ` · ${d.title}` : ''}`} />)}
               </div>

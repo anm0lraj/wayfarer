@@ -18,6 +18,8 @@ function stubGeocoder(overrides: Partial<GeocodingService> = {}) {
     attribution: 'Test attribution',
     search: vi.fn<GeocodingService['search']>(async () => [petitenget, monkeyForest]),
     reverse: vi.fn<GeocodingService['reverse']>(async (point) => ({ id: 'r', name: 'Warung Sari', address: 'Ubud, Goa', point })),
+    searchCities: vi.fn<GeocodingService['searchCities']>(async () => []),
+    timezoneAt: vi.fn<GeocodingService['timezoneAt']>(async () => undefined),
     ...overrides,
   }
 }

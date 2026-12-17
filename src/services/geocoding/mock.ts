@@ -1,6 +1,6 @@
 import { haversineKm } from '@/lib/geo'
 import type { GeoPoint } from '@/types'
-import type { GeocodeResult, GeocodingService } from './types'
+import type { CityResult, GeocodeResult, GeocodingService } from './types'
 
 /** A small fixed catalogue so the picker works in the demo and in tests. `area` holds extra words people may type. */
 const PLACES: Array<GeocodeResult & { area: string }> = [
@@ -22,6 +22,19 @@ const PLACES: Array<GeocodeResult & { area: string }> = [
   { id: 'mock:india-gate', name: 'India Gate', address: 'Rajpath, New Delhi, India', area: 'delhi new delhi', point: { lat: 28.6129, lng: 77.2295 } },
   { id: 'mock:humayun', name: 'Humayun’s Tomb', address: 'Nizamuddin, New Delhi, India', area: 'delhi new delhi nizamuddin', point: { lat: 28.5933, lng: 77.2507 } },
   { id: 'mock:city-palace-udaipur', name: 'City Palace Udaipur', address: 'Lake Pichola, Udaipur, Rajasthan, India', area: 'udaipur rajasthan', point: { lat: 24.5764, lng: 73.6835 } },
+]
+
+/** Towns outside the built-in guide, so choosing "any city" works in the demo and in tests. */
+const CITIES: Array<CityResult & { timezone: string }> = [
+  { id: 'mock-city:hampi', name: 'Hampi', region: 'Karnataka', country: 'India', point: { lat: 15.335, lng: 76.46 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:gangtok', name: 'Gangtok', region: 'Sikkim', country: 'India', point: { lat: 27.3389, lng: 88.6065 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:shillong', name: 'Shillong', region: 'Meghalaya', country: 'India', point: { lat: 25.5788, lng: 91.8933 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:leh', name: 'Leh', region: 'Ladakh', country: 'India', point: { lat: 34.1526, lng: 77.5771 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:rishikesh', name: 'Rishikesh', region: 'Uttarakhand', country: 'India', point: { lat: 30.0869, lng: 78.2676 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:darjeeling', name: 'Darjeeling', region: 'West Bengal', country: 'India', point: { lat: 27.041, lng: 88.2663 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:amritsar', name: 'Amritsar', region: 'Punjab', country: 'India', point: { lat: 31.634, lng: 74.8723 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:madikeri', name: 'Madikeri (Coorg)', region: 'Karnataka', country: 'India', point: { lat: 12.4244, lng: 75.7382 }, timezone: 'Asia/Kolkata' },
+  { id: 'mock-city:kathmandu', name: 'Kathmandu', region: 'Bagmati', country: 'Nepal', point: { lat: 27.7172, lng: 85.324 }, timezone: 'Asia/Kathmandu' },
 ]
 
 /** Accents don't get in the way of typing ("cafe" finds "Café"). */
@@ -46,6 +59,18 @@ export const mockGeocoding: GeocodingService = {
       .sort((a, b) => distance(a.point) - distance(b.point) || a.name.localeCompare(b.name))
       .slice(0, 5)
       .map(result)
+  },
+
+  async searchCities(query, signal) {
+    throwIfAborted(signal)
+    const q = fold(query.trim())
+    if (q.length < 2) return []
+    return CITIES.filter((c) => fold(`${c.name} ${c.region ?? ''} ${c.country}`).includes(q)).slice(0, 6).map(({ timezone: _t, ...c }) => c)
+  },
+
+  async timezoneAt(point, signal) {
+    throwIfAborted(signal)
+    return CITIES.find((c) => haversineKm(c.point, point) < 30)?.timezone
   },
 
   async reverse(point, signal) {

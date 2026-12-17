@@ -25,3 +25,17 @@ export function useGeocodeSearch(query: string, near: GeoPoint | undefined, onli
     queryFn: ({ signal }) => geocoding.search(q, near, signal),
   })
 }
+
+/** Town and city search for choosing a trip destination outside the guide. Same rules as place search, from 2 characters. */
+export function useCitySearch(query: string, online = true) {
+  const { geocoding } = useServices()
+  const q = query.trim()
+  return useQuery({
+    queryKey: ['geocode-city', q.toLowerCase()],
+    enabled: online && q.length >= 2,
+    staleTime: FIVE_MINUTES,
+    gcTime: FIVE_MINUTES,
+    retry: false,
+    queryFn: ({ signal }) => geocoding.searchCities(q, signal),
+  })
+}

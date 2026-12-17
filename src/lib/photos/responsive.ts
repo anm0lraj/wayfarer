@@ -12,9 +12,26 @@ export const FEED_SIZES = '(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, (
 
 export const photoPath = (id: string, width: (typeof PHOTO_WIDTHS)[number] = 1280) => `/photos/${id}-${width}.webp`
 
-/** The photo id behind a `/photos/…` URL, or undefined for anything else (illustrations, the traveller's own photos). */
+/** A catalogue photo on Unsplash: the 1280 px WebP rendition, with the catalogue id kept in the fragment. */
+export function unsplashPhotoUrl(raw: string, id: string): string {
+  const u = new URL(raw)
+  u.searchParams.set('w', '1280')
+  u.searchParams.set('fm', 'webp')
+  u.searchParams.set('q', '60')
+  u.searchParams.set('fit', 'max')
+  u.hash = `photo=${id}`
+  return u.toString()
+}
+const CATALOGUE_HASH = /#photo=([a-z0-9-]+)$/
+
+/**
+ * The catalogue id behind a photo URL: a self-hosted `/photos/…` file, or an Unsplash address marked `#photo=<id>`.
+ * Undefined for anything else (illustrations, the traveller's own photos, photos found for custom places).
+ */
 export function photoIdOf(src: string | undefined | null): string | undefined {
   if (!src) return undefined
+  const marked = CATALOGUE_HASH.exec(src)?.[1]
+  if (marked && isUnsplash(src)) return marked
   const path = src.startsWith('/') ? src : src.startsWith('http') ? (() => { try { return new URL(src).pathname } catch { return '' } })() : ''
   return PHOTO.exec(path)?.[1]
 }

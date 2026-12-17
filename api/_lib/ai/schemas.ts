@@ -91,5 +91,9 @@ export const itineraryBody = z.object({
 })
 export type ItineraryBody = z.infer<typeof itineraryBody>
 
-export const regenerateBody = itineraryBody.extend({ dayNumber: z.number().int().positive(), current: z.array(z.string().max(200)).max(30) })
+/** `elsewhere`: the activities already on the trip's other days, so a regenerated day doesn't bring them back. */
+export const plannedActivity = z.object({ title: z.string().max(200), placeId: id.optional() })
+export const regenerateBody = itineraryBody.extend({
+  dayNumber: z.number().int().positive(), current: z.array(z.string().max(200)).max(30), elsewhere: z.array(plannedActivity).max(200).optional(),
+})
 export type RegenerateBody = z.infer<typeof regenerateBody>

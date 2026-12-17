@@ -49,6 +49,8 @@ export interface ChatRequest {
 
 export interface ItineraryRequest {
   destinationId: string
+  /** "Hampi, Karnataka, India": the model needs a name for a city outside the guide, whose id says nothing. */
+  destinationName?: string
   days: number
   interests: string[]
   budgetTotal?: number
@@ -59,6 +61,9 @@ export interface ItineraryPreview {
   days: NewDayInput[]
   summary: string
 }
+
+/** `current`: the day's activity titles; `elsewhere`: what the other days already hold, so the new day doesn't repeat it. */
+export type RegenerateRequest = ItineraryRequest & { dayNumber: number; current: string[]; elsewhere?: { title: string; placeId?: string }[] }
 
 export interface DayDiff {
   dayNumber: number
@@ -71,7 +76,7 @@ export interface AIService {
   streamChat(req: ChatRequest): AsyncIterable<AIStreamEvent>
   generateItinerary(req: ItineraryRequest, signal?: AbortSignal): Promise<ItineraryPreview>
   /** Returns a preview; the caller shows before/after and applies it through repositories only on confirm. */
-  regenerateDay(req: ItineraryRequest & { dayNumber: number; current: string[] }, signal?: AbortSignal): Promise<DayDiff>
+  regenerateDay(req: RegenerateRequest, signal?: AbortSignal): Promise<DayDiff>
 }
 
 export class AIUnavailableError extends Error {

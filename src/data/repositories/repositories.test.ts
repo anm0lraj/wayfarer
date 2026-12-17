@@ -3,7 +3,7 @@ import { db } from '../db'
 import { DEMO_USER_ID, setActorId } from '../actor'
 import { resetDemoData, seedIfNeeded } from '../seed'
 import { buildSeed } from '../seedData'
-import { bookingRepo, checklistRepo, itineraryRepo, publicTripRepo, tripRepo, applyAIAction, collaboratorRepo } from './index'
+import { bookingRepo, checklistRepo, itineraryRepo, publicTripRepo, tripRepo, applyAIAction, catalogRepo, collaboratorRepo } from './index'
 import { pendingCount } from '../syncQueue'
 import { PermissionError } from '@/lib/permissions'
 import { computeTripState } from '@/features/trips/tripState'
@@ -179,8 +179,8 @@ describe('AI actions go through repositories', () => {
       return { days: strip(await itineraryRepo.listDays('trip-goa')), items: strip(await itineraryRepo.listItems('trip-goa')) }
     }
     const before = await plan()
-    const item = { title: 'Rice terrace walk', startTime: '16:00', durationMin: 60, category: 'sightseeing' as const }
-    const days = Array.from({ length: 7 }, (_, i) => ({ title: `New day ${i + 1}`, items: [item] })) // the trip has 5 days
+    const item = (n: number) => ({ title: `Rice terrace walk ${n}`, startTime: '16:00', durationMin: 60, category: 'sightseeing' as const })
+    const days = Array.from({ length: 7 }, (_, i) => ({ title: `New day ${i + 1}`, items: [item(i + 1)] })) // the trip has 5 days
     const res = await applyAIAction('trip-goa', { type: 'CREATE_ITINERARY', days })
     expect(res.summary).toBe('Created a 5-day itinerary')
     const after = await plan()
@@ -188,6 +188,17 @@ describe('AI actions go through repositories', () => {
     expect(after.items).toHaveLength(before.items.length + 5)
     await res.undo()
     expect(await plan()).toEqual(before)
+  })
+  it('CREATE_ITINERARY never adds a place the trip already has, or the same place twice', async () => {
+    const existing = (await itineraryRepo.listItems('trip-goa')).find((i) => i.placeId)!
+    const stop = (title: string, placeId?: string) => ({ title, startTime: '10:00', durationMin: 60, category: 'sightseeing' as const, placeId })
+    const days = [{ items: [stop('Again', existing.placeId), stop('Fort walk'), stop('Lunch')] }, { items: [stop('Fort walk'), stop('Lunch')] }]
+    const count = async () => (await itineraryRepo.listItems('trip-goa')).length
+    const before = await count()
+    await applyAIAction('trip-goa', { type: 'CREATE_ITINERARY', days })
+    expect(await count()).toBe(before + 3) // Fort walk once, Lunch (a plain meal) on both days
+    await applyAIAction('trip-goa', { type: 'CREATE_ITINERARY', days }) // the same draft again
+    expect(await count()).toBe(before + 5) // only the two plain lunches
   })
   it('rejects malformed model output', async () => {
     await expect(applyAIAction('trip-goa', { type: 'DROP_TABLE' })).rejects.toThrow()
@@ -230,6 +241,16 @@ describe('trips & public trips', () => {
     expect(copy.copiedFromPublicTripId).toBe(pub.id)
     expect((await itineraryRepo.listItems(copy.id)).length).toBe(pub.snapshot.items.length)
     expect((await db.publicTrips.get(pub.id))?.title).toBe(pub.title)
+  })
+  it('carries a town from outside the guide onto the published page and into a copy', async () => {
+    const hampi = { id: 'cd-hampi-1', name: 'Hampi', country: 'India', location: { lat: 15.335, lng: 76.46 }, timezone: 'Asia/Kolkata' }
+    await tripRepo.update('trip-goa', { destinationIds: ['goa', hampi.id], customDestinations: [hampi] })
+    const pub = await publicTripRepo.publish('trip-goa', { description: 'Test', visibility: 'public' })
+    expect(pub.customDestinations).toEqual([hampi])
+    expect((await catalogRepo.getDestination(hampi.id))?.name).toBe('Hampi')
+    const copy = await publicTripRepo.useItinerary(pub.id, { startDate: '2027-01-10', endDate: '2027-01-14' })
+    expect(copy.customDestinations).toEqual([hampi])
+    expect(copy.destinationIds).toEqual(['goa', hampi.id])
   })
   it('never puts day notes (or any field not chosen for the page) into the published snapshot', async () => {
     await itineraryRepo.updateDay('day-2', { title: 'Temples', notes: 'PRIVATE: driver Wayan +62 812 5550 1234' })

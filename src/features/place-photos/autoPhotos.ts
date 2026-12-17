@@ -1,11 +1,12 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { db } from '@/data/db'
-import { catalogRepo, itineraryRepo } from '@/data/repositories'
+import { catalogRepo, itineraryRepo, tripRepo } from '@/data/repositories'
+import { customIllustration } from '@/lib/customDestinations'
 import { getRole } from '@/data/repositories/shared'
 import { can } from '@/lib/permissions'
 import { photoIdOf } from '@/lib/photos/responsive'
 import { PlacePhotoError, type PlacePhotoQuery, type PlacePhotoResult, type PlacePhotoService } from '@/services/placePhotos/types'
-import type { ItemCategory, ItineraryDay, ItineraryItem } from '@/types'
+import type { CustomDestination, ItemCategory, ItineraryDay, ItineraryItem } from '@/types'
 
 /**
  * Automatic photos for custom places (an activity whose pin was chosen by search or on the map, so it has no catalogue
@@ -84,6 +85,7 @@ async function areaFinder(tripId: string, days: ItineraryDay[]) {
  */
 export async function attachPlacePhotos({ tripId, service, qc, online = () => navigator.onLine }: AttachOptions): Promise<number> {
   if (!can(await getRole(tripId), 'edit')) return 0
+  await attachDestinationPhotos({ tripId, service, qc, online })
   const [days, items] = await Promise.all([itineraryRepo.listDays(tripId), itineraryRepo.listItems(tripId)])
   const areaOf = await areaFinder(tripId, days)
   let changed = 0
@@ -110,6 +112,53 @@ export async function attachPlacePhotos({ tripId, service, qc, online = () => na
     }
   }
   if (changed) await qc.invalidateQueries({ queryKey: ['trips', tripId, 'plan'] })
+  return changed
+}
+
+/** The search for a city outside the guide: its name and country ("Hampi, India"). */
+export function destinationPhotoQuery(c: CustomDestination): PhotoQuery {
+  return { name: c.name, area: c.country, key: `${c.name}, ${c.country}`.slice(0, 200) }
+}
+
+/**
+ * A cover photo for each of the trip's cities outside the guide, searched once and stored on the city (so it syncs and
+ * goes onto a published page). The trip cover follows when it is still that city's illustration (the traveller hasn't
+ * chosen their own).
+ */
+export async function attachDestinationPhotos({ tripId, service, qc, online = () => navigator.onLine }: AttachOptions): Promise<number> {
+  let changed = 0
+  for (const c of (await db.trips.get(tripId))?.customDestinations ?? []) {
+    const q = destinationPhotoQuery(c)
+    if (same(c.autoPhoto?.query, q.key) || failed.has(q.key.toLowerCase())) continue
+    if (!online()) break
+    let result: PlacePhotoResult | null
+    try {
+      result = await searchOnce(qc, service, q)
+    } catch (e) {
+      if (e instanceof PlacePhotoError && e.retryable) break
+      failed.add(q.key.toLowerCase())
+      continue
+    }
+    const trip = await db.trips.get(tripId) // re-read: the trip may have changed while we searched
+    const list = trip?.customDestinations ?? []
+    const current = list.find((x) => x.id === c.id)
+    if (!trip || !current || same(current.autoPhoto?.query, q.key)) continue
+    const photo = result ? (({ downloadLocation: _d, ...p }) => p)(result) : undefined
+    const coverIsIllustration = trip.destinationIds[0] === c.id && trip.coverImage === customIllustration(c)
+    try {
+      await tripRepo.update(tripId, {
+        customDestinations: list.map((x) => (x.id === c.id ? { ...x, autoPhoto: { query: q.key, photo } } : x)),
+        ...(photo && coverIsIllustration ? { coverImage: photo.url } : {}),
+      })
+    } catch {
+      failed.add(q.key.toLowerCase())
+      continue
+    }
+    changed++
+    if (result) void service.track(result)
+    await qc.invalidateQueries({ queryKey: ['destinations', c.id] })
+  }
+  if (changed) await qc.invalidateQueries({ queryKey: ['trips'] })
   return changed
 }
 

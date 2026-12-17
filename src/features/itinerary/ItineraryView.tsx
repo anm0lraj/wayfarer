@@ -72,6 +72,7 @@ export function ItineraryView() {
   const detailItem = parsed && 'itemId' in parsed ? allItems.find((i) => i.id === parsed.itemId) : undefined
   const day = parsed ? ('itemId' in parsed ? days.find((d) => d.id === detailItem?.dayId) : days.find((d) => d.dayNumber === parsed.dayNumber)) : undefined
   const items = useMemo(() => (day ? allItems.filter((i) => i.dayId === day.id).sort((a, b) => a.position - b.position) : []), [allItems, day])
+  const otherDayItems = useMemo(() => (day ? allItems.filter((i) => i.dayId !== day.id) : NO_ITEMS), [allItems, day])
 
   const points = useItemPoints(items)
   const hotelMarkers = useHotelMarkers(plan.data?.bookings ?? [])
@@ -264,7 +265,7 @@ export function ItineraryView() {
         point={detailItem ? points.get(detailItem.id) : undefined}
       />
       <GenerateItinerarySheet trip={trip} plan={plan.data} open={generating} onClose={() => setGenerating(false)} />
-      <RegenerateDaySheet trip={trip} day={day} items={items} open={regenerating} onClose={() => setRegenerating(false)} />
+      <RegenerateDaySheet trip={trip} day={day} items={items} otherItems={otherDayItems} open={regenerating} onClose={() => setRegenerating(false)} />
     </>
   )
 }

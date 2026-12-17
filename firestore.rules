@@ -207,13 +207,14 @@ service cloud.firestore {
     // list entry, so the app also drops unknown fields when it reads a page; see data/remote/publicTrips.ts.)
     function validPublicTrip(d) {
       return d.keys().hasOnly(['id', 'slug', 'tripId', 'ownerId', 'ownerName', 'visibility', 'title', 'description', 'coverImage',
-                               'destinationIds', 'durationDays', 'budgetRange', 'travelStyle', 'tips', 'snapshot', 'likeCount', 'saveCount', 'publishedAt'])
+                               'destinationIds', 'customDestinations', 'durationDays', 'budgetRange', 'travelStyle', 'tips', 'snapshot', 'likeCount', 'saveCount', 'publishedAt'])
         && d.visibility in ['link', 'public']
         && d.title is string && d.title.size() <= 200
         && d.description is string && d.description.size() <= 2000
         && d.coverImage is string && d.coverImage.size() <= 400000
         && d.tips.size() <= 8
         && d.destinationIds.size() <= 10
+        && (!('customDestinations' in d) || (d.customDestinations is list && d.customDestinations.size() <= 10))
         && d.snapshot.keys().hasOnly(['days', 'items', 'places', 'memories'])
         && d.snapshot.days.size() <= 60 && d.snapshot.items.size() <= 500
         && d.snapshot.places.size() <= 300 && d.snapshot.memories.size() <= 100

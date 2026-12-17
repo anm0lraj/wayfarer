@@ -2,7 +2,8 @@ import { QueryClient } from '@tanstack/react-query'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEMO_USER_ID, setActorId } from '@/data/actor'
 import { db } from '@/data/db'
-import { itineraryRepo } from '@/data/repositories'
+import { itineraryRepo, tripRepo } from '@/data/repositories'
+import { customIllustration } from '@/lib/customDestinations'
 import { resetDemoData } from '@/data/seed'
 import { mockPlacePhotos } from '@/services/placePhotos/mock'
 import { PlacePhotoError, type PlacePhotoResult, type PlacePhotoService } from '@/services/placePhotos/types'
@@ -158,5 +159,28 @@ describe('attaching photos in the background', () => {
     const item = await addCustom('Shri Mangueshi Temple', 'sightseeing')
     await run(mockPlacePhotos)
     expect((await db.items.get(item.id))!.autoPhoto?.photo).toMatchObject({ url: '/photos/p-mangueshi-1280.webp', credit: { provider: 'Wikimedia Commons' } })
+  })
+})
+
+describe('cover photos for towns outside the guide', () => {
+  const hampi = { id: 'cd-hampi-1', name: 'Hampi', country: 'India', location: { lat: 15.335, lng: 76.46 }, timezone: 'Asia/Kolkata' }
+
+  it('searches the town once, stores the photo on it, and makes it the cover while the cover is still its illustration', async () => {
+    await tripRepo.update(TRIP, { destinationIds: [hampi.id], customDestinations: [hampi], coverImage: customIllustration(hampi) })
+    const service = fakeService()
+    await run(service)
+    const trip = (await db.trips.get(TRIP))!
+    expect(service.search).toHaveBeenCalledWith({ name: 'Hampi', area: 'India' }, expect.anything())
+    expect(trip.customDestinations![0]!.autoPhoto).toEqual({ query: 'Hampi, India', photo: expect.objectContaining({ url: unsplash.url }) })
+    expect(trip.coverImage).toBe(unsplash.url)
+    expect(service.track).toHaveBeenCalledTimes(1)
+    await run(service)
+    expect(service.search).toHaveBeenCalledTimes(1) // never searched again
+  })
+
+  it('leaves a cover the traveller chose', async () => {
+    await tripRepo.update(TRIP, { destinationIds: [hampi.id], customDestinations: [hampi], coverImage: 'data:image/jpeg;base64,AAAA' })
+    await run(fakeService())
+    expect((await db.trips.get(TRIP))!.coverImage).toBe('data:image/jpeg;base64,AAAA')
   })
 })

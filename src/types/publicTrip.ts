@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { idSchema, isoDateTimeSchema, moneySchema } from './common'
 import { itineraryDaySchema, itineraryItemSchema } from './trip'
 import { placeSchema } from './place'
+import { customDestinationSchema } from './destination'
 
 /** Sanitised copy of a trip: no private notes, bookings, confirmation numbers or exact memory locations. */
 export const sanitizedTripSnapshotSchema = z.object({
@@ -26,6 +27,8 @@ export const publicTripSchema = z.object({
   description: z.string(),
   coverImage: z.string(),
   destinationIds: z.array(idSchema),
+  /** The trip's cities from outside the built-in guide, so readers can show them without a catalogue record. */
+  customDestinations: z.array(customDestinationSchema).max(10).optional(),
   durationDays: z.number().int(),
   budgetRange: z.tuple([moneySchema, moneySchema]),
   travelStyle: z.string(),

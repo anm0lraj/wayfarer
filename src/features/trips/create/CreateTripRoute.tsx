@@ -8,6 +8,7 @@ import { toast } from '@/components/feedback/toast'
 import { Button } from '@/components/ui/Button'
 import { Stepper } from '@/components/ui/Stepper'
 import { useDestinations } from '@/data/queries/catalog'
+import { resolveDestinations } from '@/lib/customDestinations'
 import { applyAIAction, itineraryRepo, tripRepo } from '@/data/repositories'
 import { dateInTimezone, tripLengthDays } from '@/lib/dates'
 import { useServices } from '@/services'
@@ -25,11 +26,12 @@ export function CreateTrip() {
   const { step } = useParams()
   const navigate = useNavigate()
   const qc = useQueryClient()
-  const { ai } = useServices()
+  const { ai, geocoding } = useServices()
   const [params] = useSearchParams()
   const destinations = useDestinations()
   const { draft, setDraft, clear } = useTripDraft()
   const [creating, setCreating] = useState(false)
+  const [progress, setProgress] = useState('')
 
   const today = dateInTimezone(clock.now(), 'UTC')
   const schema = useMemo(() => makeDraftSchema(today), [today])
@@ -66,14 +68,16 @@ export function CreateTrip() {
   const create = methods.handleSubmit(async (v) => {
     setCreating(true)
     try {
-      const chosen = v.destinationIds.map((id) => destinations.data?.find((d) => d.id === id)).filter((d): d is Destination => !!d)
+      const chosen = resolveDestinations(v.destinationIds, destinations.data, v.customDestinations)
       if (chosen.length === 0) throw new Error('Destinations are still loading — try again in a moment.')
+      const customDestinations = (v.customDestinations ?? []).filter((c) => chosen.some((d) => d.id === c.id))
       const length = tripLengthDays(v.start, v.end)
       const trip = await tripRepo.create({
         title: tripTitle(chosen.map((d) => d.name), length), destinationIds: chosen.map((d) => d.id), startDate: v.start, endDate: v.end,
         timezone: chosen[0]!.timezone, travellers: { group: v.group, count: v.count },
         budget: { tier: v.tier, total: v.customBudget.trim() ? { amount: Number(v.customBudget), currency: 'INR' } : undefined },
         interests: v.interests, planningStyle: v.style, coverImage: chosen[0]!.heroImage,
+        ...(customDestinations.length ? { customDestinations } : {}),
       })
       const outcome = v.style === 'manual' ? 'manual' : await draftItinerary(trip, chosen, v)
       clear()
@@ -90,12 +94,13 @@ export function CreateTrip() {
       toast({ title: 'Couldn’t create the trip', description: e instanceof Error ? e.message : undefined })
     } finally {
       setCreating(false)
+      setProgress('')
     }
   })
 
   async function draftItinerary(trip: Trip, chosen: Destination[], v: TripDraft): Promise<'drafted' | 'unavailable' | 'no-suggestions'> {
     try {
-      const { days, dayDestinations } = await generateDays(ai, chosen, { totalDays: tripLengthDays(v.start, v.end), interests: v.interests, budgetTotal: Number(v.customBudget) || undefined })
+      const { days, dayDestinations } = await generateDays(ai, chosen, { totalDays: tripLengthDays(v.start, v.end), interests: v.interests, budgetTotal: Number(v.customBudget) || undefined, geocoding, onProgress: setProgress })
       if (days.length === 0) return 'no-suggestions'
       await applyAIAction(trip.id, { type: 'CREATE_ITINERARY', days })
       if (chosen.length > 1) {
@@ -115,6 +120,7 @@ export function CreateTrip() {
           <Stepper steps={STEPS.map((s) => s.label)} current={index} className="mb-6" />
           <form noValidate onSubmit={(e) => { e.preventDefault(); void (last ? create() : next()) }} className="flex flex-1 flex-col">
             <div className="flex-1" key={step}><Body /></div>
+            {creating && progress && <p role="status" className="mt-4 text-sm text-fg-muted">{progress}</p>}
             <div className="sticky bottom-0 -mx-5 mt-6 flex gap-3 border-t border-border bg-surface px-5 py-3">
               <Button type="button" variant="secondary" className="flex-1 sm:flex-none" disabled={creating} onClick={() => (index === 0 ? close() : goTo(index - 1))}>{index === 0 ? 'Cancel' : 'Back'}</Button>
               <Button type="submit" className="flex-1 sm:ml-auto sm:min-w-40 sm:flex-none" disabled={creating}>{creating ? 'Creating your trip…' : last ? 'Create trip' : 'Next'}</Button>

@@ -4,6 +4,7 @@ import {
   timeSchema, timestampsSchema, travelerGroupSchema, visibilitySchema,
 } from './common'
 import { autoPhotoSchema } from './placePhoto'
+import { customDestinationSchema } from './destination'
 
 /** States that are persisted. `upcoming`, `active`, `completed` are derived from dates (see features/trips/tripState). */
 export const storedTripStateSchema = z.enum(['draft', 'planning', 'ready', 'archived'])
@@ -17,6 +18,8 @@ export const tripSchema = z
     ownerId: idSchema,
     title: z.string().min(1),
     destinationIds: z.array(idSchema).min(1),
+    /** Cities in `destinationIds` that are not in the built-in guide (`cd-…` ids). */
+    customDestinations: z.array(customDestinationSchema).max(6).optional(),
     startDate: isoDateSchema,
     endDate: isoDateSchema,
     timezone: z.string(),

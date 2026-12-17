@@ -12,7 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import { useTripPlaces } from '@/data/queries/catalog'
 import { LocationPicker } from '@/features/map/LocationPicker'
 import { formatMoney } from '@/lib/money'
-import { itemCategorySchema, timeSchema, type CustomLocation, type GeoPoint, type ItineraryDay, type ItineraryItem, type Place, type Trip } from '@/types'
+import { itemCategorySchema, timeSchema, type CustomLocation, type GeoPoint, type ItineraryDay, type ItineraryItem, type Place, type Trip, isCustomDestinationId } from '@/types'
 import { CATEGORY_META } from '../categoryMeta'
 import { itemCategoryForPlace } from '../placeCategory'
 import { suggestNextStart } from '../schedule'
@@ -92,7 +92,8 @@ export function AddActivitySheet({ trip, day, dayItems, open, onClose, actions, 
 
   return (
     <ResponsiveSheet open={open} onOpenChange={(o) => !o && onClose()} title={`Add to Day ${day.dayNumber}`} description="Pick a place or enter your own." wide="panel">
-      <Tabs defaultValue="places">
+      {/* A trip only to cities outside the guide has no listed places: start on Custom, which searches the map. */}
+      <Tabs defaultValue={trip.destinationIds.every((id) => isCustomDestinationId(id)) ? 'custom' : 'places'}>
         <TabsList aria-label="How to add">
           <TabsTrigger value="places">Places</TabsTrigger>
           <TabsTrigger value="custom">Custom</TabsTrigger>

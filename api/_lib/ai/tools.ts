@@ -117,14 +117,33 @@ export function groundedAction(name: string, args: Json, g: Grounding): AIAction
   }
 }
 
-/** Days returned by the itinerary endpoints: validated, with unknown place ids removed. */
-export function groundedDays(raw: unknown, catalogue: CatalogPlace[], wanted: number): NewDay[] {
+/** Activities that may sensibly happen more than once in a trip: meals with no named place, rest, travel, the hotel. */
+const REPEATABLE = new Set(['free_time', 'transport', 'lodging'])
+const GENERIC_MEAL = /^(breakfast|brunch|lunch|dinner|snacks?|coffee|tea|drinks)$/i
+const titleKey = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
+/**
+ * Days returned by the itinerary endpoints: validated, with unknown place ids removed and nothing repeated. A place
+ * (or an activity with the same title) appears once across the whole draft, and not at all if it is already planned
+ * (`planned`: what the trip's other days hold). The prompt asks for this too, but a model can't be trusted to obey.
+ */
+export function groundedDays(raw: unknown, catalogue: CatalogPlace[], wanted: number, planned: { title: string; placeId?: string }[] = []): NewDay[] {
   const list = Array.isArray(raw) ? days(raw) : []
   const places = new Set(catalogue.map((p) => p.id))
+  const seenPlaces = new Set(planned.flatMap((p) => (p.placeId ? [p.placeId] : [])))
+  const seenTitles = new Set(planned.map((p) => titleKey(p.title)))
+  const fresh = (i: NewDay['items'][number]) => {
+    if (REPEATABLE.has(i.category) || (!i.placeId && GENERIC_MEAL.test(i.title.trim()))) return true
+    const key = titleKey(i.title)
+    if ((i.placeId && seenPlaces.has(i.placeId)) || seenTitles.has(key)) return false
+    if (i.placeId) seenPlaces.add(i.placeId)
+    seenTitles.add(key)
+    return true
+  }
   const out: NewDay[] = []
   for (const d of list as unknown[]) {
     const parsed = newDay.safeParse(d)
-    if (parsed.success) out.push({ ...parsed.data, items: parsed.data.items.map((i) => groundItem(i, places)) })
+    if (parsed.success) out.push({ ...parsed.data, items: parsed.data.items.map((i) => groundItem(i, places)).filter(fresh) })
   }
   return out.slice(0, wanted)
 }

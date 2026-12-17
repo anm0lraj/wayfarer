@@ -166,6 +166,41 @@ describe('Create trip', () => {
     expect(await screen.findByText('Trip created')).toBeInTheDocument()
   }, 30000)
 
+  it('plans a trip to a town outside the guide: found by search, kept on the trip, shown in the workspace', async () => {
+    const router = renderApp('/trips/new/destination')
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search destinations' }), 'hampi')
+    const others = await screen.findByRole('list', { name: 'Other towns and cities' })
+    await userEvent.click(within(others).getByRole('button', { name: /Add Hampi/ }))
+    await waitFor(() => expect(screen.getByRole('list', { name: 'Your route' })).toHaveTextContent('Hampi'))
+    expect(screen.getByRole('list', { name: 'Your route' })).toHaveTextContent('Karnataka, India · not in our guide')
+    await next()
+    expect(await screen.findByRole('heading', { name: 'When are you travelling?' })).toBeInTheDocument()
+    await pickDate('Start date', '2027-01-10')
+    await pickDate('End date', '2027-01-11')
+    await next()
+    for (const heading of ['Who’s coming?', 'What’s your budget style?', 'What do you love doing?']) {
+      expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
+      await next()
+    }
+    await userEvent.click(await screen.findByRole('radio', { name: /Build it manually/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Create trip' }))
+
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/trips\/trip_/), { timeout: 8000 })
+    const trip = (await db.trips.toArray()).find((t) => t.title.includes('Hampi'))!
+    expect(trip.destinationIds).toEqual([trip.customDestinations![0]!.id])
+    expect(trip.customDestinations![0]).toMatchObject({ name: 'Hampi', region: 'Karnataka', country: 'India', timezone: 'Asia/Kolkata' })
+    expect(trip.timezone).toBe('Asia/Kolkata')
+    expect(await screen.findByText(/Hampi, India/)).toBeInTheDocument() // the workspace header
+    // The demo photo service knows no photo for Hampi: searched once and remembered, the illustration stays.
+    await waitFor(async () => expect((await db.trips.get(trip.id))!.customDestinations![0]!.autoPhoto).toEqual({ query: 'Hampi, India' }))
+  }, 30000)
+
+  it('says plainly when nothing matches, in the guide or outside it', async () => {
+    renderApp('/trips/new/destination')
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Search destinations' }), 'zzqx')
+    expect(await screen.findByText('No places match “zzqx”')).toBeInTheDocument()
+  })
+
   it('pre-fills the destination from the destination page and skips to dates', async () => {
     const router = renderApp('/trips/new/destination?destination=goa')
     expect(await screen.findByRole('heading', { name: 'When are you travelling?' })).toBeInTheDocument()

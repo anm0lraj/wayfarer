@@ -20,7 +20,7 @@ export async function POST(request: Request): Promise<Response> {
       messages: [{ role: 'system', content: regenerateSystemPrompt(b) }, { role: 'user', content: `Propose a new plan for day ${b.dayNumber}.` }],
       tool: DAYS_TOOL, maxTokens: 1500, reasoning: reasoningFor('plan'), signal: request.signal,
     })
-    const [after] = groundedDays(args.days, b.catalogue ?? [], 1)
+    const [after] = groundedDays(args.days, b.catalogue ?? [], 1, b.elsewhere)
     if (!after) throw new HttpError(502, 'no_plan')
     await chargeCredits(who, 2) // only for a plan that was actually delivered
     return json({ dayNumber: b.dayNumber, before: b.current, after })

@@ -9,9 +9,9 @@ function useCatalogueCredit(id: string | undefined) {
   return useQuery({
     queryKey: ['photo-credit', id], enabled: !!id, staleTime: Infinity,
     queryFn: async () => {
-      const { PHOTOS, commonsCredit } = await import('@/lib/photos')
+      const { PHOTOS, photoCredit } = await import('@/lib/photos')
       const p = PHOTOS[id!]
-      return p ? { credit: commonsCredit(p), alt: p.title } : null
+      return p ? { credit: photoCredit(p), alt: p.title } : null
     },
   }).data
 }

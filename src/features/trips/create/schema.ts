@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { budgetTierSchema, interestSchema, travelerGroupSchema } from '@/types'
+import { budgetTierSchema, customDestinationSchema, interestSchema, travelerGroupSchema } from '@/types'
 import { daysBetween, tripLengthDays } from '@/lib/dates'
 
 export const MAX_TRIP_DAYS = 30
@@ -21,6 +21,8 @@ export const makeDraftSchema = (today: string) =>
   z
     .object({
       destinationIds: z.array(z.string()).min(1, 'Choose at least one destination').max(6, 'Up to 6 destinations'),
+      /** Cities chosen from outside the guide (their ids are in `destinationIds` too, in route order). */
+      customDestinations: z.array(customDestinationSchema),
       start: dateString('Pick a start date'),
       end: dateString('Pick an end date'),
       group: travelerGroupSchema,
@@ -41,7 +43,7 @@ export const makeDraftSchema = (today: string) =>
 export type TripDraft = z.infer<ReturnType<typeof makeDraftSchema>>
 
 export const DEFAULT_DRAFT: TripDraft = {
-  destinationIds: [], start: '', end: '', group: 'couple', count: 2, tier: 'comfort', customBudget: '', interests: [], style: 'hybrid',
+  destinationIds: [], customDestinations: [], start: '', end: '', group: 'couple', count: 2, tier: 'comfort', customBudget: '', interests: [], style: 'hybrid',
 }
 
 /** Typical group sizes; solo and couple are fixed, the rest are editable. */

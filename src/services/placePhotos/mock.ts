@@ -28,12 +28,12 @@ export const mockPlacePhotos: PlacePhotoService = {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
     const id = mockPhotoId(query)
     if (!id) return null
-    const [{ PHOTOS, commonsCredit }, { photoPath }] = await Promise.all([import('@/lib/photos'), import('@/lib/photos/responsive')])
+    const { PHOTOS, photoCredit, photoSrc } = await import('@/lib/photos')
     const p = PHOTOS[id]
     if (!p) return null
     const result: PlacePhotoResult = {
-      url: photoPath(id), width: p.width, height: p.height, alt: p.title,
-      credit: commonsCredit(p),
+      url: photoSrc(id, p), width: p.width, height: p.height, alt: p.title,
+      credit: photoCredit(p),
     }
     return result
   },

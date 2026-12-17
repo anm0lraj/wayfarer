@@ -174,6 +174,13 @@ describe('what a published page may contain', () => {
     await assertSucceeds(owner().doc('publicTrips/ok').update({ description: 'Edited.' }))
   })
 
+  it('accepts the trip’s towns from outside the guide, up to ten', async () => {
+    const town = (i: number) => ({ id: `cd-town-${i}`, name: 'Town', country: 'India', location: { lat: 15, lng: 76 }, timezone: 'Asia/Kolkata' })
+    await assertSucceeds(owner().doc('publicTrips/towns').set(page('towns', { customDestinations: [town(1)] })))
+    await assertFails(owner().doc('publicTrips/towns-many').set(page('towns-many', { customDestinations: Array.from({ length: 11 }, (_, i) => town(i)) })))
+    await assertFails(owner().doc('publicTrips/towns-bad').set(page('towns-bad', { customDestinations: 'Hampi' })))
+  })
+
   it('refuses fields the app does not define, at the top and inside the snapshot', async () => {
     await assertFails(owner().doc('publicTrips/x1').set(page('x1', { privateNotes: 'gate code 4821' })))
     await assertFails(owner().doc('publicTrips/x2').set(page('x2', { snapshot: { days: [], items: [], places: [], memories: [], bookings: [{ confirmation: 'ABC123' }] } })))
