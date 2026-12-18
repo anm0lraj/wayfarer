@@ -132,6 +132,13 @@ describe('Public trip page', () => {
   })
 })
 
+/** Publishing offers to share straight away ("Published. Share it too?"); these tests decline it. */
+async function closeShareOffer() {
+  const offer = await screen.findByRole('dialog', { name: 'Published. Share it too?' })
+  await userEvent.click(within(offer).getByRole('button', { name: 'Not now' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+}
+
 describe('Sharing a trip', () => {
   it('publishes a sanitised copy: link-only is reachable but unlisted; public is listed', async () => {
     // Private details that must never leave the trip.
@@ -141,6 +148,7 @@ describe('Sharing a trip', () => {
     await userEvent.type(screen.getByLabelText('Description'), 'Three beach days with friends in Goa.')
     await userEvent.click(screen.getByRole('button', { name: 'Publish trip' }))
     expect(await screen.findByText('Your trip is live')).toBeInTheDocument()
+    await closeShareOffer()
 
     const pub = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-jaipur')!
     expect(pub.visibility).toBe('link')
@@ -171,6 +179,7 @@ describe('Sharing a trip', () => {
     await userEvent.type(screen.getByLabelText('Description'), 'A long weekend in Goa with friends.')
     await userEvent.click(screen.getByRole('button', { name: 'Publish trip' }))
     await screen.findByText('Your trip is live')
+    await closeShareOffer()
     const slug = (await db.publicTrips.toArray()).find((p) => p.tripId === 'trip-jaipur')!.slug
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)

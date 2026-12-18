@@ -69,6 +69,20 @@ export function zonedIso(date: string, time: string, timeZone: string): string {
   return new Date(instant).toISOString()
 }
 
+/**
+ * Like `zonedIso`, but written with the zone's own offset ("2026-10-12T09:30:00+05:30") so its wall clock can be read
+ * straight from the string, as flight, train and bus times are.
+ */
+export function zonedOffsetIso(date: string, time: string, timeZone: string): string {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number]
+  const [hh, mm] = time.split(':').map(Number) as [number, number]
+  const instant = Date.parse(zonedIso(date, time, timeZone))
+  const off = Math.round((Date.UTC(y, m - 1, d, hh, mm) - instant) / 60000)
+  const local = new Date(instant + off * 60000).toISOString().slice(0, 19)
+  const abs = Math.abs(off)
+  return `${local}${off < 0 ? '-' : '+'}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 /**

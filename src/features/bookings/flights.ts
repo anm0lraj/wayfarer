@@ -1,15 +1,21 @@
+import { nearestAirport } from '@/data/airports'
+import { transitCity } from '@/data/transitCities'
 import type { Trip } from '@/types'
 
 export type FlightLeg = 'outbound' | 'return'
 
-/** Home airport for the demo user; the trip's own airport by destination. Only Goa has demo flights. */
+/** Home airport for the demo traveller (Delhi when the trip itself is near Mumbai). Only Mumbai ⇄ Goa has demo flights. */
 const HOME = 'BOM'
-const DESTINATION_AIRPORT: Record<string, string> = { goa: 'GOI' }
+const OTHER_HOME = 'DEL'
 
-/** Sensible first search: outbound arrives by day 1, return leaves on the last day. */
-export function flightDefaults(trip: Pick<Trip, 'destinationIds' | 'startDate' | 'endDate'>, leg: FlightLeg) {
-  const away = DESTINATION_AIRPORT[trip.destinationIds[0] ?? ''] ?? 'GOI'
-  return leg === 'outbound' ? { from: HOME, to: away, date: trip.startDate } : { from: away, to: HOME, date: trip.endDate }
+/** Sensible first search: from home to the airport nearest the trip's first stop (a guide destination or a town outside
+ * the guide); outbound arrives by day 1, return leaves on the last day. */
+export function flightDefaults(trip: Pick<Trip, 'destinationIds' | 'startDate' | 'endDate' | 'customDestinations'>, leg: FlightLeg) {
+  const first = trip.destinationIds[0]
+  const point = transitCity(first)?.centre ?? trip.customDestinations?.find((d) => d.id === first)?.location
+  const away = point ? nearestAirport(point).code : 'GOI'
+  const home = away === HOME ? OTHER_HOME : HOME
+  return leg === 'outbound' ? { from: home, to: away, date: trip.startDate } : { from: away, to: home, date: trip.endDate }
 }
 
 /** Wall-clock parts straight from the ISO string, which carries the stop's own offset (airport, station or bus stand) — so no timezone maths. */

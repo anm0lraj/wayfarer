@@ -25,6 +25,9 @@ import type { ItemStatus } from '@/types'
 import { EmergencySheet } from './EmergencySheet'
 import { LocationCard } from './LocationCard'
 import { StatusSheet } from './StatusSheet'
+import { todaysBookings } from './todaysBookings'
+import { bookingWhen } from '@/features/bookings/bookingWhen'
+import { referenceLabel } from '@/features/bookings/own'
 import { STATUS_ICON } from './statusIcons'
 import {
   ARRIVED_KM, STATUS_LABEL, formatClock, greetingFor, humanMinutes, isNear, liveItems, liveSnapshot, minutesUntil, type LiveItem,
@@ -60,6 +63,7 @@ export function LiveDashboard({ trip, plan }: { trip: TripWithState; plan: TripP
   const snap = useMemo(() => liveSnapshot(list), [list])
   const stay = plan.bookings.find((b) => b.type === 'hotel')
   const stayHotel = useHotel(stay?.refId).data
+  const booked = useMemo(() => todaysBookings(plan.bookings, today, trip.timezone), [plan.bookings, today, trip.timezone])
 
   const setStatus = (item: LiveItem['item'], status: ItemStatus) => {
     const previous = item.status
@@ -232,6 +236,21 @@ export function LiveDashboard({ trip, plan }: { trip: TripWithState; plan: TripP
             <p className="text-fg-muted">Local emergency numbers and where you’re staying — saved on this device.</p>
             <Button variant="secondary" onClick={() => setEmergencyOpen(true)}><Phone aria-hidden className="size-4" /> Open emergency info</Button>
           </Card>
+          {booked.length > 0 && (
+            <Card className="space-y-2 p-4">
+              <h2 className="font-semibold">Your bookings today</h2>
+              <ul className="divide-y divide-border">
+                {booked.map((b) => (
+                  <li key={b.id} className="space-y-0.5 py-2">
+                    <p className="font-medium">{b.title}</p>
+                    <p className="text-sm text-fg-muted">{bookingWhen(b, trip.timezone)}{b.status === 'pending' ? ' · pending' : ''}</p>
+                    {b.confirmationNumber && <p className="text-sm">{referenceLabel(b.type)} <span className="font-mono font-semibold tracking-wide">{b.confirmationNumber}</span></p>}
+                    {b.bookingNote && <p className="text-sm">{b.bookingNote}</p>}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
           <Button asChild variant="secondary" className="w-full"><Link to={`/trips/${trip.id}/memories/new${snap.current ? `?item=${snap.current.item.id}` : ""}`}><Camera aria-hidden className="size-4" /> Add memory</Link></Button>
           <Button asChild variant="ghost" className="w-full"><Link to={`/trips/${trip.id}/itinerary/day/${day.dayNumber}`}>View full itinerary</Link></Button>
         </aside>

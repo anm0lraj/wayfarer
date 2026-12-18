@@ -18,6 +18,7 @@ import { OfflineCard } from '@/features/offline/OfflineCard'
 import { PushPermissionCard } from '@/features/notifications/PushPermissionCard'
 import { ReadyToggle } from './ReadyToggle'
 import { TripActions } from './TripActions'
+import { bookingCost, isRealBooking } from '@/features/bookings/own'
 
 function StatePanel({ trip, plan }: { trip: TripWithState; plan: TripPlan }) {
   const now = useNow()
@@ -86,9 +87,11 @@ function StatePanel({ trip, plan }: { trip: TripWithState; plan: TripPlan }) {
       return (
         <Card className="space-y-3 p-5">
           <h2 className="flex items-center gap-2 text-xl font-semibold"><CheckCircle2 aria-hidden className="size-5 text-success" /> Your {trip.title} is complete</h2>
-          <p className="text-fg-muted">Turn your memories into a shareable trip?</p>
+          <p className="text-fg-muted">{trip.publicTripId ? 'Your trip has its own page. Share it with friends, or post it on social media.' : 'Turn your memories into a shareable trip?'}</p>
           <div className="flex flex-wrap gap-2">
-            <Button asChild><Link to={`${base}/share`}>Share this trip</Link></Button>
+            {trip.publicTripId
+              ? <Button asChild><Link to={`${base}/share?social=1`}>Share to social media</Link></Button>
+              : <Button asChild><Link to={`${base}/share`}>Share this trip</Link></Button>}
             <Button asChild variant="secondary"><Link to={`${base}/memories`}>See memories</Link></Button>
           </div>
         </Card>
@@ -116,9 +119,9 @@ function TaskList({ tasks }: { tasks: TripPlan['progress']['tasks'] }) {
 function Costs({ trip, plan }: { trip: TripWithState; plan: TripPlan }) {
   const sum = (amounts: number[]) => amounts.reduce((a, b) => a + b, 0)
   const activities = sum(plan.items.map((i) => i.estimatedCost?.amount ?? 0))
-  const hotels = sum(plan.bookings.filter((b) => b.type === 'hotel' && b.status !== 'cancelled').map((b) => b.price.amount))
-  const flights = sum(plan.bookings.filter((b) => b.type === 'flight' && b.status !== 'cancelled').map((b) => b.price.amount))
-  const overland = sum(plan.bookings.filter((b) => (b.type === 'train' || b.type === 'bus') && b.status !== 'cancelled').map((b) => b.price.amount))
+  const hotels = sum(plan.bookings.filter((b) => b.type === 'hotel' && b.status !== 'cancelled').map((b) => bookingCost(b).amount))
+  const flights = sum(plan.bookings.filter((b) => b.type === 'flight' && b.status !== 'cancelled').map((b) => bookingCost(b).amount))
+  const overland = sum(plan.bookings.filter((b) => (b.type === 'train' || b.type === 'bus') && b.status !== 'cancelled').map((b) => bookingCost(b).amount))
   const total = activities + hotels + flights + overland
   const budget = trip.budget.total?.amount
   const rows: Array<[string, number]> = [['Activities & food', activities], ['Stays', hotels], ['Flights', flights], ['Trains & buses', overland]]
@@ -136,7 +139,11 @@ function Costs({ trip, plan }: { trip: TripWithState; plan: TripPlan }) {
       <dl className="space-y-1 text-sm">
         {rows.map(([label, amount]) => <div key={label} className="flex justify-between"><dt className="text-fg-muted">{label}</dt><dd>{formatMoney({ amount, currency: 'INR' })}</dd></div>)}
       </dl>
-      <p className="text-xs text-fg-muted">Flights, trains, buses and stays are saved to the trip as demo entries — nothing is booked.</p>
+      <p className="text-xs text-fg-muted">
+        {plan.bookings.some(isRealBooking)
+          ? 'Bookings you marked as booked use the price you paid; the rest are demo entries saved to the trip, not booked.'
+          : 'Flights, trains, buses and stays are saved to the trip as demo entries — nothing is booked.'}
+      </p>
     </Card>
   )
 }

@@ -65,6 +65,8 @@ describe('terms of use', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Terms of use' })).toBeInTheDocument()
     expect(document.body.textContent).toMatch(/does not book flights, hotels or activities/)
     expect(document.body.textContent).toMatch(/not a reservation/)
+    // bookings the traveller made elsewhere are theirs, under the other company's terms
+    expect(document.body.textContent).toMatch(/recording a booking you made with someone else, under their terms/)
   })
 })
 

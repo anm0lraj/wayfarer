@@ -84,8 +84,11 @@ export type TransitDetails = z.infer<typeof transitDetailsSchema>
 
 export const bookingTypeSchema = z.enum(['flight', 'hotel', 'activity', 'transport', 'train', 'bus'])
 export const bookingStatusSchema = z.enum(['saved', 'pending', 'confirmed', 'cancelled'])
-/** `demo` bookings are never real. Only a real provider adapter may emit `live`. */
-export const bookingModeSchema = z.enum(['demo', 'live'])
+/**
+ * `demo` bookings are never real. `own` is a booking the traveller made elsewhere and reported (their own words and
+ * confirmation number, so it may be confirmed). Only a real in-app provider adapter may emit `live`.
+ */
+export const bookingModeSchema = z.enum(['demo', 'own', 'live'])
 
 export const bookingSchema = z
   .object({
@@ -98,8 +101,14 @@ export const bookingSchema = z
     price: moneySchema,
     startAt: isoDateTimeSchema,
     endAt: isoDateTimeSchema.optional(),
-    confirmationNumber: z.string().optional(),
+    confirmationNumber: z.string().trim().max(40).optional(),
     status: bookingStatusSchema,
+    /** Own bookings: where the traveller booked ("IRCTC", "IndiGo website"). */
+    bookedWith: z.string().trim().max(60).optional(),
+    /** Own bookings: what was actually paid, which the budget uses instead of the sample price. */
+    pricePaid: moneySchema.optional(),
+    /** Own bookings: seat, coach and berth, room, terminal, waitlist position… Private: never published. */
+    bookingNote: z.string().trim().max(200).optional(),
     mode: bookingModeSchema,
     details: z.record(z.unknown()).default({}),
   })
@@ -107,9 +116,15 @@ export const bookingSchema = z
   .refine((b) => !(b.mode === 'demo' && b.status === 'confirmed'), {
     message: 'A demo booking can never be confirmed',
   })
+  .refine((b) => !(b.mode === 'own' && b.status === 'saved'), {
+    message: 'A booking you made is confirmed, pending or cancelled',
+    path: ['status'],
+  })
   .superRefine((b, ctx) => {
     // Trains and buses carry typed details; the other types keep their free-form ones.
     if (b.type !== 'train' && b.type !== 'bus') return
+    // a train or bus the traveller added by hand has no timetable row behind it
+    if (b.mode === 'own' && !('operator' in b.details)) return
     const r = transitDetailsSchema.safeParse(b.details)
     if (!r.success) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['details'], message: `Details don’t match a ${b.type} booking` })
   })

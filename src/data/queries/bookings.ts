@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { bookingRepo, checklistRepo } from '../repositories'
-import type { NewBookingInput } from '../repositories/bookingRepo'
+import type { NewBookingInput, NewOwnBookingInput, OwnBookingDetails } from '../repositories/bookingRepo'
 import { useServices } from '@/services'
 import type { FlightQuery, HotelQuery, TransitQuery } from '@/services/bookings/types'
 import type { Booking, TransitMode } from '@/types'
@@ -50,6 +50,18 @@ export function useRemoveBooking() {
     mutationFn: (id: string) => bookingRepo.remove(id),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['trips'] }),
   })
+}
+
+/** Bookings the traveller made elsewhere: mark a saved item as booked (or edit it), undo that, add one by hand, restore after Remove. */
+export function useOwnBookingActions() {
+  const qc = useQueryClient()
+  const done = () => qc.invalidateQueries({ queryKey: ['trips'] })
+  return {
+    mark: useMutation({ mutationFn: ({ id, details }: { id: string; details: OwnBookingDetails }) => bookingRepo.markBooked(id, details), onSuccess: done }),
+    unmark: useMutation({ mutationFn: (id: string) => bookingRepo.unmarkBooked(id), onSuccess: done }),
+    add: useMutation({ mutationFn: (input: NewOwnBookingInput) => bookingRepo.addOwn(input), onSuccess: done }),
+    restore: useMutation({ mutationFn: (b: Booking) => bookingRepo.restore(b), onSuccess: done }),
+  }
 }
 
 export const useChecklist = (tripId: string | undefined) =>

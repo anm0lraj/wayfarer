@@ -36,7 +36,7 @@ export function PrivacyPage() {
       <H>What we keep</H>
       <List items={[
         <><strong>Your Google account details</strong>: name, email address and profile picture, when you sign in with Google. We never see your Google password.</>,
-        <><strong>What you create</strong>: trips, itineraries, saved places, bookings you note down (these are plans, not purchases), checklists, memories (photos, voice notes, text), stories, and your settings and travel preferences.</>,
+        <><strong>What you create</strong>: trips, itineraries, saved places, bookings you note down (saved plans, and bookings you made elsewhere with the PNR, confirmation number, price paid and details you enter), checklists, memories (photos, voice notes, text), stories, and your settings and travel preferences.</>,
         <><strong>Your assistant chats</strong> with the travel assistant, and a daily count of how much you have used it.</>,
         <><strong>A device record</strong> if you turn on reminders: a token that lets our server send notifications to that browser, and its time zone.</>,
         <><strong>Feedback</strong> you choose to send from Settings: your message with your account id, the page you were on and the app version.</>,
@@ -93,7 +93,7 @@ export function TermsPage() {
       <p>By using Wayfarer you agree to these terms. They are short because the product is simple.</p>
 
       <H>What Wayfarer is</H>
-      <p>A planner and companion for your trips. It is a tool to help you organise: it does not book flights, hotels or activities. Anything saved in the Bookings area is a note of your plan, labelled as such, and is not a reservation. Always confirm with the airline, property or provider.</p>
+      <p>A planner and companion for your trips. It is a tool to help you organise: it does not book flights, hotels or activities. Anything saved in the Bookings area is a note of your plan, labelled as such, and is not a reservation. When you mark something as booked, you are recording a booking you made with someone else, under their terms: we don’t check it, and we can’t change or cancel it. Always confirm with the airline, railway, property or provider.</p>
 
       <H>Suggestions can be wrong</H>
       <p>Itineraries, travel times, weather, opening hours and anything the assistant says are suggestions, and may be out of date or mistaken. Check what matters (visas, health, safety, transport, opening hours) with official sources before you rely on it. Use your own judgement, especially about safety.</p>

@@ -249,6 +249,9 @@ describe('LocationPicker: coordinates', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Use these coordinates' }))
     expect(screen.getByText('Enter a latitude')).toBeInTheDocument()
     expect(screen.getByText('Enter a longitude')).toBeInTheDocument()
+    // the examples are the trip area, not a fixed place
+    expect(screen.getByLabelText('Latitude')).toHaveAttribute('placeholder', near.lat.toFixed(2))
+    expect(screen.getByLabelText('Longitude')).toHaveAttribute('placeholder', near.lng.toFixed(2))
     await userEvent.type(screen.getByLabelText('Latitude'), '95')
     await userEvent.type(screen.getByLabelText('Longitude'), '200')
     await userEvent.click(screen.getByRole('button', { name: 'Use these coordinates' }))

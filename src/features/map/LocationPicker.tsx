@@ -246,8 +246,8 @@ export function LocationPicker({ value, onChange, near, nameOnly, onNameOnlyChan
           {coordsOpen && (
             <div id={`${ids}-coords`} role="group" aria-label="Coordinates" className="space-y-3 rounded-lg border border-border p-3">
               <div className="grid grid-cols-2 gap-3">
-                <Input label="Latitude" inputMode="decimal" placeholder="-8.69" value={coords.lat} error={parsed.latError} onKeyDown={onCoordKey} onChange={(e) => setCoords({ ...coords, lat: e.target.value })} />
-                <Input label="Longitude" inputMode="decimal" placeholder="115.16" value={coords.lng} error={parsed.lngError} onKeyDown={onCoordKey} onChange={(e) => setCoords({ ...coords, lng: e.target.value })} />
+                <Input label="Latitude" inputMode="decimal" placeholder={near.lat.toFixed(2)} value={coords.lat} error={parsed.latError} onKeyDown={onCoordKey} onChange={(e) => setCoords({ ...coords, lat: e.target.value })} />
+                <Input label="Longitude" inputMode="decimal" placeholder={near.lng.toFixed(2)} value={coords.lng} error={parsed.lngError} onKeyDown={onCoordKey} onChange={(e) => setCoords({ ...coords, lng: e.target.value })} />
               </div>
               <Input label="Name for this pin (optional)" value={coords.name} onKeyDown={onCoordKey} onChange={(e) => setCoords({ ...coords, name: e.target.value })} />
               <Button size="sm" onClick={applyCoords}>Use these coordinates</Button>

@@ -36,6 +36,13 @@ describe('flight defaults', () => {
   it('searches outbound on day 1 and return on the last day', () => {
     expect(flightDefaults(trip, 'outbound')).toEqual({ from: 'BOM', to: 'GOI', date: '2026-10-12' })
     expect(flightDefaults(trip, 'return')).toEqual({ from: 'GOI', to: 'BOM', date: '2026-10-16' })
+    // anywhere else: the airport nearest the first stop, a guide destination or a town outside the guide
+    expect(flightDefaults({ ...trip, destinationIds: ['jaipur'] }, 'outbound')).toMatchObject({ from: 'BOM', to: 'JAI' })
+    expect(flightDefaults({ ...trip, destinationIds: ['manali'] }, 'outbound')).toMatchObject({ to: 'KUU' })
+    const hampi = { id: 'cd-hampi-1a2b', name: 'Hampi', country: 'India', location: { lat: 15.335, lng: 76.46 }, timezone: 'Asia/Kolkata' }
+    expect(flightDefaults({ ...trip, destinationIds: [hampi.id], customDestinations: [hampi] }, 'return')).toMatchObject({ from: 'BLR', to: 'BOM' })
+    // a trip near Mumbai flies from Delhi, so the two airports differ
+    expect(flightDefaults({ ...trip, destinationIds: ['mumbai'] }, 'outbound')).toMatchObject({ from: 'DEL', to: 'BOM' })
   })
 })
 

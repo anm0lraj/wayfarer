@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useOutletContext } from 'react-router-dom'
-import { Check, ExternalLink, Globe, Link2, Lock, Share2 } from 'lucide-react'
+import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
+import { Check, Copy, ExternalLink, Globe, Link2, Lock, Share2 } from 'lucide-react'
 import { ErrorState } from '@/components/feedback/States'
 import { toast } from '@/components/feedback/toast'
 import { Button } from '@/components/ui/Button'
@@ -8,7 +8,8 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { usePublishTrip, usePublishedPage } from '@/data/queries/publicTrips'
 import type { TripWithState } from '@/data/queries/trips'
 import { useSession } from '@/app/providers/session'
-import { shareLink } from '@/lib/share'
+import { copyText } from '../memories/share/shareFiles'
+import { ShareTripSheet } from './ShareTripSheet'
 import type { PublicTrip, Visibility } from '@/types'
 
 const OPTIONS: Array<{ value: Visibility; label: string; hint: string; icon: typeof Lock }> = [
@@ -20,6 +21,8 @@ const field = 'w-full rounded-md border border-border-strong bg-surface px-3 py-
 
 function ShareForm({ trip, published }: { trip: TripWithState; published?: PublicTrip }) {
   const { publish, unpublish } = usePublishTrip(trip.id)
+  const [params, setParams] = useSearchParams()
+  const openSocial = (first: boolean) => setParams(first ? { social: '1', new: '1' } : { social: '1' }, { replace: true })
   const [visibility, setVisibility] = useState<Visibility>(trip.visibility)
   const [description, setDescription] = useState(published?.description ?? '')
   const [tips, setTips] = useState((published?.tips ?? []).join('\n'))
@@ -41,7 +44,8 @@ function ShareForm({ trip, published }: { trip: TripWithState; published?: Publi
         visibility, description: description.trim(), includeMemories: photos,
         tips: tips.split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 8),
       })
-      toast({ title: published ? 'Public page updated' : 'Trip published' })
+      if (published) toast({ title: 'Public page updated' })
+      else openSocial(true) // "Published. Share it too?"; sharing itself needs its own tap
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Couldn’t publish this trip.')
     }
@@ -91,10 +95,14 @@ function ShareForm({ trip, published }: { trip: TripWithState; published?: Publi
             <h2 id="live-h" className="flex items-center gap-2 font-semibold"><Check aria-hidden className="size-5 text-success" /> Your trip is live</h2>
             <p className="break-all rounded-md bg-surface px-3 py-2 font-mono text-sm">{link}</p>
             <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" onClick={() => void shareLink({ title: published.title, text: published.description, url: link })}><Share2 aria-hidden className="size-4" /> Share link</Button>
+              <Button onClick={() => openSocial(false)}><Share2 aria-hidden className="size-4" /> Share to social media</Button>
+              <Button variant="secondary" onClick={() => void copyText(link).then((ok) => toast({ title: ok ? 'Link copied' : 'Couldn’t copy the link', description: ok ? undefined : 'Select it above and copy it yourself.' }))}><Copy aria-hidden className="size-4" /> Copy link</Button>
               <Button asChild variant="secondary"><Link to={`/t/${published.slug}`}><ExternalLink aria-hidden className="size-4" /> View public page</Link></Button>
             </div>
           </section>
+        )}
+        {published && params.get('social') === '1' && (
+          <ShareTripSheet trip={trip} page={published} justPublished={params.get('new') === '1'} onClose={() => setParams({}, { replace: true })} />
         )}
       </div>
 

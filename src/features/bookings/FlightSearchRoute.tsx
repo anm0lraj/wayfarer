@@ -12,14 +12,13 @@ import { useTripPlan } from '@/data/queries/plan'
 import type { TripWithState } from '@/data/queries/trips'
 import { formatMoney } from '@/lib/money'
 import { DemoBadge } from './BookingCard'
+import { AIRPORTS, airportLabel } from '@/data/airports'
 import { duration, flightDefaults, wall, type FlightLeg } from './flights'
 import type { Flight } from '@/types'
 import { Select } from '@/components/ui/Select'
 import { DateField } from '@/components/ui/DateField'
 
-const AIRPORTS = [
-  { code: 'BOM', label: 'Mumbai (BOM)' }, { code: 'DEL', label: 'Delhi (DEL)' }, { code: 'BLR', label: 'Bengaluru (BLR)' }, { code: 'GOI', label: 'Goa (GOI)' },
-]
+const AIRPORT_OPTIONS = AIRPORTS.map((a) => ({ value: a.code, label: airportLabel(a) }))
 
 function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flight: Flight; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void }) {
   const dep = wall(flight.departAt)
@@ -102,7 +101,7 @@ export function FlightSearch() {
         {(['from', 'to'] as const).map((field) => (
           <Select
             key={field} id={`fl-${field}`} label={field === 'from' ? 'From' : 'To'} value={field === 'from' ? from : to}
-            onValueChange={(v) => set({ [field]: v })} options={AIRPORTS.map((a) => ({ value: a.code, label: a.label }))}
+            onValueChange={(v) => set({ [field]: v })} options={AIRPORT_OPTIONS}
           />
         ))}
         <DateField label="Date" value={date} onChange={(v) => set({ date: v })} />
@@ -116,7 +115,11 @@ export function FlightSearch() {
       ) : flights.isError ? (
         <ErrorState title="Couldn’t load flights" description="Check your connection and try again." onRetry={() => void flights.refetch()} />
       ) : flights.data.length === 0 ? (
-        <EmptyState art="plane" title="No flights found" description="The demo only has Mumbai ⇄ Goa on the trip dates. Try those, or another date." />
+        <EmptyState
+          art="plane" title="No flights found"
+          description="The demo only has flights between Mumbai and Goa on the trip dates. For other places, try a train or a bus."
+          action={<Button asChild variant="secondary"><Link to={`/trips/${trip.id}/bookings/trains`}>Search trains and buses</Link></Button>}
+        />
       ) : (
         <section aria-label="Flight results" className="space-y-3">
           <p role="status" className="flex items-center gap-1 text-sm text-fg-muted">{flights.data.length} flights · {from} <ArrowRight aria-hidden className="size-3.5" /> {to}</p>

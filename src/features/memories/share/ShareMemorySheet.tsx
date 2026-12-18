@@ -27,6 +27,22 @@ interface Props {
   onClose: () => void
 }
 
+export interface SharePostProps {
+  trip: TripWithState
+  /** Memories whose photos, videos or voice notes are offered (the traveller can leave some out). */
+  post: Memory[]
+  title: string
+  description: string
+  /** The caption to start from. */
+  initialBody: string
+  /** Offered as "📍 place" when given; on by default only when `placeOn`. */
+  place?: string
+  placeOn?: boolean
+  /** Opened straight after saving or publishing: the close button reads "Not now" until something is tried. */
+  justSaved: boolean
+  onClose: () => void
+}
+
 const field = 'w-full rounded-md border border-border-strong bg-surface px-3.5 py-2 text-base text-fg shadow-sm'
 const isVisual = (f: File) => f.type.startsWith('image/') || f.type.startsWith('video/')
 
@@ -44,11 +60,25 @@ function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (
  * The app never posts: it prepares the photos and caption, and the traveller finishes in the other app.
  */
 export function ShareMemorySheet({ trip, post, activity, justSaved, onClose }: Props) {
+  const first = post[0]!
+  const place = activity ?? (first.kind === 'location' ? first.text : undefined)
+  return (
+    <SharePostSheet
+      trip={trip} post={post} justSaved={justSaved} onClose={onClose}
+      title={justSaved ? 'Saved. Share it too?' : 'Share this memory'}
+      description="Pick an app. Nothing is posted until you finish there."
+      initialBody={first.kind === 'text' ? (first.text ?? '') : (first.caption ?? '')}
+      place={place} placeOn={!!place && !first.stripLocationOnPublic}
+    />
+  )
+}
+
+/** The share sheet itself, for a memory or a whole trip: photos to include, caption, extras, then the app to hand it to. */
+export function SharePostSheet({ trip, post, title, description, initialBody, place, placeOn = false, justSaved, onClose }: SharePostProps) {
   const { storage } = useServices()
   const online = useOnline()
   const destinations = useDestinations()
   const page = usePublishedPage(trip)
-  const first = post[0]!
   const captionId = useId()
 
   const media = useQuery({
@@ -57,9 +87,8 @@ export function ShareMemorySheet({ trip, post, activity, justSaved, onClose }: P
     gcTime: 0,
   })
 
-  const place = activity ?? (first.kind === 'location' ? first.text : undefined)
-  const [body, setBody] = useState(first.kind === 'text' ? (first.text ?? '') : (first.caption ?? ''))
-  const [withPlace, setWithPlace] = useState(!!place && !first.stripLocationOnPublic)
+  const [body, setBody] = useState(initialBody)
+  const [withPlace, setWithPlace] = useState(placeOn)
   const [withTags, setWithTags] = useState(false)
   const [withLink, setWithLink] = useState(true)
   const [left, setLeft] = useState<Set<string>>(new Set())
@@ -101,8 +130,7 @@ export function ShareMemorySheet({ trip, post, activity, justSaved, onClose }: P
 
   return (
     <ResponsiveSheet open onOpenChange={(o) => { if (!o) onClose() }} wide="dialog"
-      title={justSaved ? 'Saved. Share it too?' : 'Share this memory'}
-      description="Pick an app. Nothing is posted until you finish there.">
+      title={title} description={description}>
       <div className="space-y-5">
         {post.some((m) => m.mediaKey) && (
           !ready ? <SkeletonGroup label="Preparing photos"><Skeleton className="h-20 w-full" /></SkeletonGroup> : all.length > 1 ? (
