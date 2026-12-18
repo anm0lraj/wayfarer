@@ -1,6 +1,7 @@
+import { BookElsewhereButton } from './BookElsewhere'
 import { SlidersHorizontal } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
+import { useOutletContext, useSearchParams } from 'react-router-dom'
 import { EmptyState, ErrorState } from '@/components/feedback/States'
 import { ResponsiveSheet } from '@/components/layout/ResponsiveSheet'
 import { Button } from '@/components/ui/Button'
@@ -50,8 +51,10 @@ export function HotelSearch() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">Stays in {destination.data?.name ?? 'your destination'}</h2>
-        <Link to={`/trips/${trip.id}/bookings`} className="inline-flex min-h-touch items-center text-sm font-semibold text-primary hover:underline">Back to bookings</Link>
+        <p className="text-fg-muted">In {destination.data?.name ?? 'your destination'}</p>
+        {destination.data && stayOk && (
+          <BookElsewhereButton tripId={trip.id} query={{ kind: 'hotel', place: destination.data.name, checkIn: search.checkIn, checkOut: search.checkOut, guests: search.guests }} title={`Stays in ${destination.data.name}`} label="Check real prices" />
+        )}
       </div>
 
       <form onSubmit={(e) => e.preventDefault()} aria-label="Stay details" className="grid grid-cols-2 gap-3 rounded-lg bg-surface-2 p-4 sm:grid-cols-3">

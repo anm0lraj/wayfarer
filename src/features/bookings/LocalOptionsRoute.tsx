@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
+import { useOutletContext, useSearchParams } from 'react-router-dom'
 import { EmptyState, ErrorState } from '@/components/feedback/States'
 import { Chip } from '@/components/ui/Chip'
 import { Skeleton, SkeletonGroup } from '@/components/ui/Skeleton'
@@ -34,7 +34,6 @@ export function LocalOptions() {
   const plan = useTripPlan(trip.id)
   const points = useItemPoints(plan.data?.items ?? NO_ITEMS)
   const cities = params.has('from') || params.has('to') || params.get('by') === 'cities'
-  const base = `/trips/${trip.id}`
 
   const set = (patch: Record<string, string | null>, replaceAll = false) => {
     const next = new URLSearchParams(replaceAll ? undefined : params)
@@ -84,10 +83,7 @@ export function LocalOptions() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">Local options between stops</h2>
-        <Link to={`${base}/bookings`} className="inline-flex min-h-touch items-center text-sm font-semibold text-primary hover:underline">Back to bookings</Link>
-      </div>
+      <p className="text-fg-muted">Between stops in your itinerary, or between two cities</p>
 
       <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <div className="space-y-4 lg:sticky lg:top-4">

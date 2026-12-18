@@ -35,7 +35,7 @@ export function Toaster() {
           </Toast.Close>
         </Toast.Root>
       ))}
-      <Toast.Viewport className="pointer-events-none fixed bottom-0 left-[var(--toast-left)] right-0 z-[60] mx-auto flex max-w-md flex-col gap-2 px-[max(1rem,var(--safe-right))] pb-[var(--toast-bottom)] pt-2 sm:px-6 lg:mx-0 lg:max-w-sm lg:px-8" />
+      <Toast.Viewport data-toasts="" className="pointer-events-none fixed bottom-0 left-[var(--toast-left)] right-0 z-[60] mx-auto flex max-w-md flex-col gap-2 px-[max(1rem,var(--safe-right))] pb-[var(--toast-bottom)] pt-2 sm:px-6 lg:mx-0 lg:max-w-sm lg:px-8" />
     </Toast.Provider>
   )
 }

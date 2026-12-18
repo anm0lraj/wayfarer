@@ -1,9 +1,20 @@
 # Plan: real bookings without being a travel agency
 
-Status: **Part 2 built** (Dec 2026): the `own` mode, "Mark as booked", "Add a booking", the Booked/Pending badge,
-price paid in budgets, today's bookings on Live Trip, terms and privacy text. Differences from the plan below: per-type
-detail fields became one free-text "Details" line; adding a booking by hand does not add an itinerary stop; there is no
-"Mark as cancelled" (Remove, with Undo, covers it). Part 1 ("Book on …") waits for the partner choice in §2.
+Status: **Parts 1 and 2 built** (Dec 2026). Part 2: the `own` mode, "Mark as booked", "Add a booking", the
+Booked/Pending badge, price paid in budgets, today's bookings on Live Trip. Differences from §4: per-type detail fields
+became one free-text "Details" line; adding a booking by hand does not add an itinerary stop; there is no "Mark as
+cancelled" (Remove, with Undo, covers it).
+
+Part 1: `data/bookingPartners.ts` (Booking.com, Agoda, MakeMyTrip, ixigo, IRCTC, redBus, BookMyShow, District; every
+prefilled link format tried by hand on the real site; Agoda, IRCTC and District take no search in the address, so they
+open their own page and the sheet lists what to type), `features/bookings/handoff.ts`, `BookElsewhere.tsx`. Plain links
+for now; affiliate ids go in `VITE_PARTNER_LINKS` once the programmes approve the app. Not done: an entry point in the
+itinerary's activity details (saved activities on the Bookings page have one).
+
+**Affiliate status (to do by the owner):** join an Indian network (Cuelinks or EarnKaro: MakeMyTrip, redBus,
+BookMyShow, possibly IRCTC) and Agoda / Booking.com directly; no programme was found for District or ixigo. Then set
+`VITE_PARTNER_LINKS`, e.g. `{"booking":"{url}&aid=123","redbus":"https://linksredirect.com/?cid=1&url={encodedUrl}"}`
+(the network's own redirect format replaces the example), in the Vercel scopes and `.env.development.local`.
 
 Today nothing in the app books anything. Searches show sample data (fictional hotels, Mumbai ⇄ Goa flights, a sample
 train and bus timetable) and "Save to trip" stores a note marked "Saved to trip — not booked". This plan makes booking

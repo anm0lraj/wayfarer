@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import { BookElsewhereButton } from './BookElsewhere'
+import { transitHandoff } from './handoff'
 import { ArrowLeftRight, ArrowRight, Bus, MapPinned, TrainFront } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
@@ -22,7 +25,7 @@ import { Select } from '@/components/ui/Select'
 import { DateField } from '@/components/ui/DateField'
 
 
-function ServiceCard({ service: s, travellers, saved, busy, onAdd, onRemove }: { service: TransitService; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void }) {
+function ServiceCard({ service: s, travellers, saved, busy, onAdd, onRemove, book }: { service: TransitService; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void; book: ReactNode }) {
   const dep = wall(s.departAt)
   const arr = wall(s.arriveAt)
   const Icon = s.mode === 'train' ? TrainFront : Bus
@@ -47,6 +50,7 @@ function ServiceCard({ service: s, travellers, saved, busy, onAdd, onRemove }: {
           <span className="block text-xs text-fg-muted">{travellers} traveller{travellers === 1 ? '' : 's'} · {formatMoney(s.price)} each</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-col sm:items-end">
+          {book}
           <DemoBadge />
           {saved ? (
             <span className="flex items-center gap-2"><span role="status" className="text-sm font-semibold text-success">Saved to trip</span><Button variant="ghost" size="sm" disabled={busy} onClick={onRemove}>Remove</Button></span>
@@ -116,7 +120,14 @@ export function TransitSearch({ mode }: { mode: TransitMode }) {
         className="py-6"
         title={`No direct ${copy.plural} found`}
         description={`The sample timetable has no direct ${copy.noun} from ${cityName(q.from)} to ${cityName(q.to)}. Here is how to get around locally instead.`}
-        action={<Button asChild variant="secondary" size="sm"><Link to={`${base}/bookings/${mode === 'train' ? 'buses' : 'trains'}?${new URLSearchParams({ from: q.from, to: q.to, date: q.date, travellers: String(q.travellers) })}`}>Search {mode === 'train' ? 'buses' : 'trains'} instead</Link></Button>}
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            {mode === 'bus' && from && to && (
+              <BookElsewhereButton tripId={trip.id} query={{ kind: 'bus', from: { code: from.id, city: from.name }, to: { code: to.id, city: to.name }, date: q.date, travellers: q.travellers }} title={`Buses ${from.name} → ${to.name}`} label="Search real buses" />
+            )}
+            <Button asChild variant="secondary" size="sm"><Link to={`${base}/bookings/${mode === 'train' ? 'buses' : 'trains'}?${new URLSearchParams({ from: q.from, to: q.to, date: q.date, travellers: String(q.travellers) })}`}>Search {mode === 'train' ? 'buses' : 'trains'} instead</Link></Button>
+          </div>
+        }
       />
       {from && to && <LocalOptionsPanel key={`${from.id}-${to.id}`} trip={trip} from={{ label: from.name, point: from.centre }} to={{ label: to.name, point: to.centre }} placeId={from.id} />}
     </div>
@@ -138,7 +149,8 @@ export function TransitSearch({ mode }: { mode: TransitMode }) {
       <ul className="space-y-3">
         {sorted.map((s) => (
           <ServiceCard key={s.id} service={s} travellers={q.travellers} saved={saved.has(s.id)} busy={save.isPending || remove.isPending}
-            onAdd={() => add(s)} onRemove={() => { const id = saved.get(s.id); if (id) remove.mutate(id) }} />
+            onAdd={() => add(s)} onRemove={() => { const id = saved.get(s.id); if (id) remove.mutate(id) }}
+            book={<BookElsewhereButton tripId={trip.id} query={transitHandoff(s, q.travellers)} title={`${s.name} ${s.number}`} label="Book" variant="ghost" />} />
         ))}
       </ul>
     </section>
@@ -146,10 +158,6 @@ export function TransitSearch({ mode }: { mode: TransitMode }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">{copy.title}</h2>
-        <Link to={`${base}/bookings`} className="inline-flex min-h-touch items-center text-sm font-semibold text-primary hover:underline">Back to bookings</Link>
-      </div>
 
       <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
         <div className="space-y-3 lg:sticky lg:top-4">

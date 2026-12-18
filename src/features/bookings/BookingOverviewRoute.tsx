@@ -6,6 +6,7 @@ import { Section } from '@/components/layout/Section'
 import { Button } from '@/components/ui/Button'
 import { Skeleton, SkeletonGroup } from '@/components/ui/Skeleton'
 import { useOwnBookingActions, useRemoveBooking, useSaveBooking } from '@/data/queries/bookings'
+import { useDestination } from '@/data/queries/catalog'
 import { useTripPlan } from '@/data/queries/plan'
 import type { TripWithState } from '@/data/queries/trips'
 import { zonedIso } from '@/lib/dates'
@@ -14,6 +15,9 @@ import { BookingCard, DemoBadge } from './BookingCard'
 import { bookableItems } from './bookable'
 import { bookingCost, isRealBooking } from './own'
 import { OwnBookingSheet } from './OwnBookingSheet'
+import { HandoffPrompt } from './BookElsewhere'
+import { bookingHandoff } from './handoff'
+import { OWN_KINDS } from './own'
 import type { Booking, ItineraryDay, ItineraryItem } from '@/types'
 
 
@@ -27,7 +31,7 @@ function Empty({ icon: Icon, text, action }: { icon: typeof Plane; text: string;
 }
 
 /** One booking type: what is saved, or a compact empty row with its search link beside it. */
-function Saved({ title, description, bookings, icon, empty, find, tz, onRemove, removing, onMarkBooked }: {
+function Saved({ title, description, bookings, icon, empty, find, ...card }: {
   title: string
   description?: string
   bookings: Booking[]
@@ -38,13 +42,14 @@ function Saved({ title, description, bookings, icon, empty, find, tz, onRemove, 
   onRemove: (b: Booking) => void
   removing: boolean
   onMarkBooked: (b: Booking) => void
+  handoff?: React.ComponentProps<typeof BookingCard>['handoff']
 }) {
   const link = <Button asChild variant="secondary" size="sm">{find}</Button>
   return (
     <Section title={title} description={description}>
       {bookings.length ? (
         <>
-          <ul className="space-y-2">{bookings.map((b) => <BookingCard key={b.id} tz={tz} booking={b} onRemove={onRemove} removing={removing} onMarkBooked={onMarkBooked} />)}</ul>
+          <ul className="space-y-2">{bookings.map((b) => <BookingCard key={b.id} booking={b} {...card} />)}</ul>
           {link}
         </>
       ) : <Empty icon={icon} text={empty} action={link} />}
@@ -55,6 +60,7 @@ function Saved({ title, description, bookings, icon, empty, find, tz, onRemove, 
 /** `/trips/:id/bookings` — everything saved to the trip, by type. All of it is demo: nothing here is purchased. */
 export function BookingOverview() {
   const trip = useOutletContext<TripWithState>()
+  const destinationName = useDestination(trip.destinationIds[0] ?? '').data?.name ?? trip.title
   const plan = useTripPlan(trip.id)
   const save = useSaveBooking()
   const remove = useRemoveBooking()
@@ -95,7 +101,16 @@ export function BookingOverview() {
   }
 
   const suggestions = bookableItems(items, bookings)
-  const cardProps = { tz: trip.timezone, onRemove, removing: remove.isPending, onMarkBooked: (b: Booking) => openSheet({ booked: b.id }) }
+  const cardProps = {
+    tz: trip.timezone, onRemove, removing: remove.isPending, onMarkBooked: (b: Booking) => openSheet({ booked: b.id }),
+    handoff: { tripId: trip.id, query: (b: Booking) => bookingHandoff(b, destinationName, trip.travellers.count) },
+  }
+  const prefill = {
+    type: OWN_KINDS.some((k) => k.value === params.get('kind')) ? (params.get('kind') as Booking['type']) : undefined,
+    title: params.get('title')?.slice(0, 120) || undefined,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') ?? '') ? params.get('date')! : undefined,
+    bookedWith: params.get('with')?.slice(0, 60) || undefined,
+  }
   const marking = params.get('booked') ? bookings.find((b) => b.id === params.get('booked')) : undefined
 
   return (
@@ -115,6 +130,8 @@ export function BookingOverview() {
           </p>
         </div>
       </div>
+
+      <HandoffPrompt tripId={trip.id} bookings={bookings} />
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-4">
         <p className="max-w-prose text-sm text-fg-muted">Booked something yourself, on another site or at the counter? Add it with its PNR or confirmation number, and it stays with your trip offline.</p>
@@ -140,8 +157,8 @@ export function BookingOverview() {
         </Section>
       </div>
 
-      {params.get('add') === '1' && <OwnBookingSheet trip={trip} onClose={closeSheet} />}
-      {marking && <OwnBookingSheet key={marking.id} trip={trip} booking={marking} onClose={closeSheet} />}
+      {params.get('add') === '1' && <OwnBookingSheet trip={trip} prefill={prefill} onClose={closeSheet} />}
+      {marking && <OwnBookingSheet key={marking.id} trip={trip} booking={marking} prefill={prefill} onClose={closeSheet} />}
     </div>
   )
 }

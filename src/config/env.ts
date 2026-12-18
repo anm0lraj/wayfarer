@@ -32,6 +32,11 @@ const schema = z
     VITE_CONTACT_EMAIL: z.string().email().optional().or(z.literal('')),
     /** The public "Web Push certificate" key from Firebase → Cloud Messaging. Without it reminders stay in the app. */
     VITE_FIREBASE_VAPID_KEY: z.string().optional(),
+    /**
+     * Affiliate links for booking partners, as JSON: `{"booking":"{url}&aid=123","redbus":"https://network/?url={encodedUrl}"}`.
+     * Public (they appear in every link). Without it partners get plain links, which work the same for the traveller.
+     */
+    VITE_PARTNER_LINKS: z.string().optional(),
   })
   .superRefine((v, ctx) => {
     if (v.VITE_BACKEND !== 'firebase') return
@@ -57,7 +62,23 @@ export interface AppEnv {
   contactEmail?: string
   /** Public key for web push (see `VITE_FIREBASE_VAPID_KEY`); push is available only with the Firebase backend and this. */
   pushKey?: string
+  /** Affiliate templates by partner id (see `VITE_PARTNER_LINKS`, `data/bookingPartners.ts`). */
+  partnerLinks: Record<string, string>
   firebase?: { apiKey: string; authDomain: string; projectId: string; storageBucket: string; messagingSenderId?: string; appId: string }
+}
+
+const partnerLinksSchema = z.record(
+  z.string().regex(/^[a-z0-9-]+$/),
+  z.string().refine((t) => /^(https:\/\/|\{url\})/.test(t) && /\{(url|encodedUrl)\}/.test(t), 'a partner link must start with https:// or {url} and contain {url} or {encodedUrl}'),
+)
+
+function parsePartnerLinks(raw?: string): Record<string, string> {
+  if (!raw?.trim()) return {}
+  let json: unknown
+  try { json = JSON.parse(raw) } catch { throw new Error('Invalid environment configuration:\n  - VITE_PARTNER_LINKS must be JSON') }
+  const parsed = partnerLinksSchema.safeParse(json)
+  if (!parsed.success) throw new Error(`Invalid environment configuration:\n  - VITE_PARTNER_LINKS: ${parsed.error.issues[0]?.message}`)
+  return parsed.data
 }
 
 /** Validates raw `import.meta.env`-style values. Throws one readable error listing every problem. */
@@ -77,6 +98,7 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
     ai: v.VITE_AI,
     placePhotos: v.VITE_PLACE_PHOTOS,
     contactEmail: v.VITE_CONTACT_EMAIL || undefined,
+    partnerLinks: parsePartnerLinks(v.VITE_PARTNER_LINKS),
     pushKey: v.VITE_BACKEND === 'firebase' ? v.VITE_FIREBASE_VAPID_KEY || undefined : undefined,
     firebase:
       v.VITE_BACKEND === 'firebase'

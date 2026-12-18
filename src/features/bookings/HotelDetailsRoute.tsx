@@ -1,3 +1,4 @@
+import { BookElsewhereButton } from './BookElsewhere'
 import { Check, ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useOutletContext, useParams, useSearchParams } from 'react-router-dom'
@@ -94,7 +95,7 @@ export function HotelDetails() {
 
   return (
     <div className="space-y-8">
-      <Link to={back} className="inline-flex min-h-touch items-center gap-1 text-sm text-fg-muted hover:text-fg"><ChevronLeft aria-hidden className="size-4" /> All stays</Link>
+      <Link to={back} className="-ml-2 inline-flex min-h-touch items-center gap-1 rounded-md px-2 text-sm font-semibold text-primary hover:bg-primary/[0.08]"><ChevronLeft aria-hidden className="size-4" /> All stays</Link>
 
       {/* Phones: photos, name, room choice, then the price and Add button, then the details. Desktop: the price card
           stays beside everything (sticky). */}
@@ -140,6 +141,10 @@ export function HotelDetails() {
               <Button className="w-full" disabled={save.isPending || !stayOk} onClick={add}>Add hotel to trip</Button>
             )}
             <p className="text-xs text-fg-muted">This saves the stay to your plan. Nothing is reserved or charged.</p>
+            {stayOk && (
+              <BookElsewhereButton tripId={trip.id} className="w-full" size="md" label="Check real stays nearby"
+                query={{ kind: 'hotel', place: h.address, checkIn: stay.checkIn, checkOut: stay.checkOut, guests: stay.guests }} title={`Stays near ${h.address}`} />
+            )}
           </div>
         </aside>
 

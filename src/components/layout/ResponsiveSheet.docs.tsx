@@ -27,7 +27,7 @@ export default defineDoc({
   title: 'ResponsiveSheet',
   group: 'containers',
   source: 'src/components/layout/ResponsiveSheet.tsx',
-  summary: 'One API, three presentations: a bottom sheet on phones (or full screen for flows), a right side panel on tablet and desktop, or a centred dialog. Built on Radix Dialog.',
+  summary: 'One API, three presentations: a bottom sheet on phones and tablets (full screen on phones for flows), a right side panel on desktop, or a centred dialog. Built on Radix Dialog.',
   parts: [
     part('ResponsiveSheet', ResponsiveSheet, {
       props: {
@@ -36,14 +36,14 @@ export default defineDoc({
         title: { type: 'string', required: true, description: 'Dialog title (h2, or h1 with headingLevel 1).' },
         description: { type: 'string', required: false, description: 'One line under the title (aria-describedby).' },
         children: { type: 'ReactNode', required: true, description: 'The content; it scrolls inside the sheet.' },
-        wide: { type: "'panel' | 'dialog'", required: false, default: "'panel'", description: 'Tablet/desktop: side panel or centred dialog.' },
+        wide: { type: "'panel' | 'dialog'", required: false, default: "'panel'", description: 'Tablet: bottom sheet or centred dialog. Desktop: side panel or centred dialog.' },
         phone: { type: "'sheet' | 'full'", required: false, default: "'sheet'", description: 'Phone: bottom sheet or full screen (multi-step flows like Create Trip).' },
         headingLevel: { type: '1 | 2', required: false, default: '2', description: '1 when the sheet is the page (it has its own URL).' },
       },
     }),
   ],
   examples: [
-    { id: 'sheet-panel', title: 'Panel (default)', description: 'Bottom sheet below 640 px, side panel above. Switch the width to Phone to see the bottom sheet.', render: () => <SheetDemo /> },
+    { id: 'sheet-panel', title: 'Panel (default)', description: 'Bottom sheet below 1024 px (centred and at most 42rem wide on tablets), side panel on desktop. Switch the width to Phone or Tablet to see the bottom sheet.', render: () => <SheetDemo /> },
     { id: 'sheet-dialog', title: 'Dialog', description: 'Centred dialog on tablet and desktop, bottom sheet on phones.', render: () => <SheetDemo wide="dialog" /> },
     { id: 'sheet-full', title: 'Full screen on phones', render: () => <Cell label="phone: full, wide: dialog"><SheetDemo wide="dialog" phone="full" /></Cell> },
   ],

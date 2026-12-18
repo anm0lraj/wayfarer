@@ -28,7 +28,9 @@ export interface ResponsiveSheetProps {
  */
 export function ResponsiveSheet({ open, onOpenChange, title, description, children, wide = 'panel', phone = 'sheet', headingLevel = 2 }: ResponsiveSheetProps) {
   const layout = useLayoutClass()
-  const placement = layout === 'phone' ? (phone === 'full' ? 'full' : 'bottom') : wide === 'dialog' ? 'center' : 'side'
+  // Phones and tablets: sheets rise from the bottom (thumb reach, and a tablet's side panel felt cramped); only
+  // desktop slides a panel in from the right.
+  const placement = layout === 'phone' ? (phone === 'full' ? 'full' : 'bottom') : wide === 'dialog' ? 'center' : layout === 'tablet' ? 'bottom' : 'side'
   // The sheet is opened from external state (no Dialog.Trigger), so Radix has nothing to return focus to.
   // Remember whatever had focus when it opened and restore it on close.
   const opener = useRef<HTMLElement | null>(null)
@@ -50,7 +52,7 @@ export function ResponsiveSheet({ open, onOpenChange, title, description, childr
           {...(description ? {} : { 'aria-describedby': undefined })}
           className={cn(
             'fixed z-50 flex flex-col bg-surface text-fg shadow-lg outline-none',
-            placement === 'bottom' && 'inset-x-0 bottom-0 max-h-[88dvh] rounded-t-lg pb-safe',
+            placement === 'bottom' && 'inset-x-0 bottom-0 mx-auto max-h-[88dvh] w-full rounded-t-lg pb-safe sm:max-w-2xl',
             placement === 'full' && 'inset-0 pb-safe pt-safe',
             placement === 'side' && 'inset-y-0 right-0 w-[26rem] max-w-full border-l border-border',
             placement === 'center' && 'left-1/2 top-1/2 max-h-[88dvh] w-[min(42rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-lg',

@@ -29,6 +29,7 @@ export function BookingsPage() {
           <>No real booking API is connected. Saving a flight, hotel, train, bus or activity stores a <Code>mode: &apos;demo&apos;</Code>, <Code>status: &apos;saved&apos;</Code> record; the schema rejects a confirmed demo booking.</>,
           <>Every booking card and panel shows <Code>DemoBadge</Code>: “Saved to trip — not booked”, exactly, in the warning tone.</>,
           'Buttons say what happens: “Add hotel to trip”, “Save flight to trip”, never “Book now” or “Pay”.',
+          <>Real booking happens on the partner’s site: “Book on another site” opens <Code>BookElsewhereSheet</Code>, whose links read “Book on ixigo” and open in a new tab. Say where the traveller will pay, and say “We may earn a commission” whenever an affiliate id is set.</>,
           'Local transport prices are ranges and estimates, never quotes, and can’t be booked.',
           <>A booking the traveller made elsewhere is <Code>mode: &apos;own&apos;</Code>: they mark it as booked and add its PNR or confirmation number. Only then does a card say “Booked”, always with “added by you”, because the app didn’t confirm it.</>,
         ]} />

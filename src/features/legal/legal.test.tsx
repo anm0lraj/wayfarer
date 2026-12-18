@@ -17,7 +17,7 @@ describe('privacy notice', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Privacy notice' })).toBeInTheDocument()
     const text = document.body.textContent ?? ''
     // The things a person would want to know before using the app (keep these true when the app changes).
-    for (const fact of ['Google Firebase', 'Mumbai', 'Vercel', 'Gemini', 'OpenStreetMap', 'Nominatim', 'Open-Meteo', 'Unsplash', 'Download your data', 'Delete your account', 'Feedback', 'aged 18']) {
+    for (const fact of ['Google Firebase', 'Mumbai', 'Vercel', 'Gemini', 'OpenStreetMap', 'Nominatim', 'Open-Meteo', 'Unsplash', 'never your name, email or trip', 'Download your data', 'Delete your account', 'Feedback', 'aged 18']) {
       expect(text, fact).toContain(fact)
     }
     expect(text).toMatch(/Last updated \d{1,2} \w+ \d{4}/)
@@ -67,6 +67,8 @@ describe('terms of use', () => {
     expect(document.body.textContent).toMatch(/not a reservation/)
     // bookings the traveller made elsewhere are theirs, under the other company's terms
     expect(document.body.textContent).toMatch(/recording a booking you made with someone else, under their terms/)
+    // "Book on …" links: where you pay, and the commission
+    expect(document.body.textContent).toMatch(/we may earn a commission when you do, at no extra cost to you/)
   })
 })
 

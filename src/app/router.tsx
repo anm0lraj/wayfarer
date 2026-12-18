@@ -62,13 +62,20 @@ export const routes: RouteObject[] = [
                   // /itinerary, /itinerary/day/:n, /itinerary/day/:n/add and /itinerary/items/:id all render one view.
                   { path: 'itinerary/*', lazy: lazyNamed(itinerary, 'Itinerary') },
                   { path: 'map', lazy: lazyDefault(() => import('@/features/map/routes')) },
-                  { path: 'bookings', lazy: lazyNamed(bookings, 'BookingOverview') },
-                  { path: 'bookings/hotels', lazy: lazyNamed(bookings, 'HotelSearch') },
-                  { path: 'bookings/hotels/:hotelId', lazy: lazyNamed(bookings, 'HotelDetails') },
-                  { path: 'bookings/flights', lazy: lazyNamed(bookings, 'FlightSearch') },
-                  { path: 'bookings/trains', lazy: lazyNamed(bookings, 'TrainSearch') },
-                  { path: 'bookings/buses', lazy: lazyNamed(bookings, 'BusSearch') },
-                  { path: 'bookings/local', lazy: lazyNamed(bookings, 'LocalOptions') },
+                  // The list stays in place and searches open over it in a drawer (BookingsLayout).
+                  {
+                    path: 'bookings',
+                    lazy: lazyNamed(bookings, 'BookingsLayout'),
+                    children: [
+                      { index: true, element: null },
+                      { path: 'hotels', lazy: lazyNamed(bookings, 'HotelSearch') },
+                      { path: 'hotels/:hotelId', lazy: lazyNamed(bookings, 'HotelDetails') },
+                      { path: 'flights', lazy: lazyNamed(bookings, 'FlightSearch') },
+                      { path: 'trains', lazy: lazyNamed(bookings, 'TrainSearch') },
+                      { path: 'buses', lazy: lazyNamed(bookings, 'BusSearch') },
+                      { path: 'local', lazy: lazyNamed(bookings, 'LocalOptions') },
+                    ],
+                  },
                   { path: 'checklist', lazy: lazyNamed(trips, 'TripChecklist') },
                   { path: 'memories', lazy: lazyNamed(memories, 'MemoriesTimeline') },
                   { path: 'memories/new', lazy: lazyNamed(memories, 'AddMemory') },

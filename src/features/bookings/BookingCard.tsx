@@ -4,6 +4,8 @@ import { Badge } from '@/components/ui/Chip'
 import { Button } from '@/components/ui/Button'
 import { formatMoney } from '@/lib/money'
 import type { Booking } from '@/types'
+import type { HandoffQuery } from '@/data/bookingPartners'
+import { BookElsewhereButton } from './BookElsewhere'
 import { bookingWhen } from './bookingWhen'
 import { bookingCost, referenceLabel } from './own'
 
@@ -40,14 +42,17 @@ function OwnStatus({ booking }: { booking: Booking }) {
   )
 }
 
-export function BookingCard({ booking, tz, onRemove, removing, onMarkBooked }: {
+export function BookingCard({ booking, tz, onRemove, removing, onMarkBooked, handoff }: {
   booking: Booking
   tz?: string
   onRemove?: (b: Booking) => void
   removing?: boolean
   /** "Mark as booked" on a saved item, "Edit" on one the traveller booked. */
   onMarkBooked?: (b: Booking) => void
+  /** "Book on another site" for a saved item: the trip and the search that would find it for real. */
+  handoff?: { tripId: string; query: (b: Booking) => HandoffQuery | undefined }
 }) {
+  const query = handoff?.query(booking)
   const Icon = icons[booking.type]
   const own = booking.mode === 'own'
   const cost = bookingCost(booking)
@@ -63,6 +68,7 @@ export function BookingCard({ booking, tz, onRemove, removing, onMarkBooked }: {
         <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
           {own ? <OwnStatus booking={booking} /> : <DemoBadge />}
           <div className="flex flex-wrap gap-1">
+            {handoff && query && <BookElsewhereButton tripId={handoff.tripId} query={query} title={booking.type === 'hotel' ? `Stays in ${query.kind === 'hotel' ? query.place : ''}` : booking.title} bookingId={booking.type === 'hotel' ? undefined : booking.id} label="Book" />}
             {onMarkBooked && booking.mode !== 'live' && (
               own
                 ? <Button variant="ghost" size="sm" aria-label={`Edit booking details for ${booking.title}`} onClick={() => onMarkBooked(booking)}><Pencil aria-hidden className="size-4" /> Edit</Button>

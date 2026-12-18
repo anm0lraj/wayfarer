@@ -6,7 +6,7 @@ The written companion to the living library at **`/_design`** (development build
 
 1. **Travel first.** Large real photos, maps where geography matters, AI only where it saves effort. No random gradients, no card in a card, no decoration for its own sake.
 2. **Blue acts, orange is now.** One strong brand colour, Electric Blue, marks what you can do (buttons, links, selection, focus, the current nav item). Orange marks what is happening right now (live trip, In progress, sync, demo clock). Everything else stays calm.
-3. **Three layouts, designed.** Phone (< 640 px): bottom bar, bottom sheets, full-screen flows. Tablet (640–1023 px): navigation rail, two panes, side panels. Desktop (≥ 1024 px): collapsible sidebar, itinerary and map side by side, docked AI panel.
+3. **Three layouts, designed.** Phone (< 640 px): bottom bar, bottom sheets, full-screen flows. Tablet (640–1023 px): navigation rail, two panes, bottom sheets. Desktop (≥ 1024 px): collapsible sidebar, itinerary and map side by side, docked AI panel.
 4. **Accessible by default.** WCAG 2.2 AA in light and dark, 44 × 44 px targets (36 px with a mouse on desktop), full keyboard support, visible focus, reduced motion respected.
 5. **Honest.** Bold, friendly headings and empty states; plain controls, prices, safety information and errors. Demo bookings always say “Saved to trip — not booked”.
 
@@ -128,7 +128,7 @@ Each has a page at `/_design/components/<id>` with live variants and states, a p
 
 - **Forms** (`/_design/patterns/forms`): React Hook Form + Zod (`zodResolver`), validate on blur (`mode: 'onTouched'`), error under the field (`Input error`), focus moves to the first error on submit, button says “Saving…” and is disabled while saving, what was typed is kept.
 - **Screen states** (`states`): every screen has loading (skeletons in a labelled group), empty (EmptyState + next action), error (ErrorState + Try again) and offline (what still works).
-- **Sheets and dialogs** (`overlays`): `ResponsiveSheet` = bottom sheet on phones, side panel on tablet/desktop; `wide="dialog"` for focused decisions; `phone="full"` for multi-step flows; sheets that matter have a URL; confirm only what can’t be undone.
+- **Sheets and dialogs** (`overlays`): `ResponsiveSheet` = bottom sheet on phones and tablets, side panel on desktop; `wide="dialog"` for focused decisions; `phone="full"` for multi-step flows; sheets that matter have a URL; confirm only what can’t be undone.
 - **Toasts and Undo** (`toasts`): act at once, then `toast({ title, action: { label: 'Undo' } })`; optimistic itinerary edits roll back with a toast on failure.
 - **Live trip status** (`live-status`): Upcoming (neutral), On the way (primary), In progress (accent), Completed (success), Skipped (neutral), “Time has passed” (warning). Live panels are `bg-live` + `border-live-border` with normal text. Completed is never inferred.
 - **Booking labels** (`bookings`): every saved booking shows `DemoBadge` “Saved to trip — not booked”; buttons say “Add hotel to trip”, never “Book now”.

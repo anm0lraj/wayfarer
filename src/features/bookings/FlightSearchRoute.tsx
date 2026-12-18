@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+import { BookElsewhereButton } from './BookElsewhere'
 import { ArrowRight, Plane } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
@@ -20,7 +22,7 @@ import { DateField } from '@/components/ui/DateField'
 
 const AIRPORT_OPTIONS = AIRPORTS.map((a) => ({ value: a.code, label: airportLabel(a) }))
 
-function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flight: Flight; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void }) {
+function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove, book }: { flight: Flight; travellers: number; saved: boolean; busy: boolean; onAdd: () => void; onRemove: () => void; book: ReactNode }) {
   const dep = wall(flight.departAt)
   const arr = wall(flight.arriveAt)
   return (
@@ -39,7 +41,8 @@ function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flig
         <div className="text-right"><p className="text-xl font-semibold">{arr.time}</p><p className="text-sm text-fg-muted">{flight.to.code} · {arr.date}</p></div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <DemoBadge />
+        {book}
+          <DemoBadge />
         {saved ? (
           <span className="flex items-center gap-2"><span role="status" className="text-sm font-semibold text-success">Saved to trip</span><Button variant="ghost" size="sm" disabled={busy} onClick={onRemove}>Remove</Button></span>
         ) : (
@@ -51,6 +54,9 @@ function FlightCard({ flight, travellers, saved, busy, onAdd, onRemove }: { flig
 }
 
 /** `/trips/:id/bookings/flights` — outbound and return legs, searched from the URL (`?leg=return&from=GOI&to=BOM&date=…`). */
+/** An airport code as a handoff stop (its city from the airport list). */
+const stopOf = (code: string) => ({ code, city: AIRPORTS.find((a) => a.code === code)?.city ?? code })
+
 export function FlightSearch() {
   const trip = useOutletContext<TripWithState>()
   const [params, setParams] = useSearchParams()
@@ -87,10 +93,6 @@ export function FlightSearch() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold">Flights</h2>
-        <Link to={`/trips/${trip.id}/bookings`} className="inline-flex min-h-touch items-center text-sm font-semibold text-primary hover:underline">Back to bookings</Link>
-      </div>
 
       <div role="group" aria-label="Trip leg" className="flex gap-2">
         <Chip selected={leg === 'outbound'} onClick={() => set({ leg: null, from: null, to: null, date: null }, true)}>Outbound</Chip>
@@ -117,8 +119,13 @@ export function FlightSearch() {
       ) : flights.data.length === 0 ? (
         <EmptyState
           art="plane" title="No flights found"
-          description="The demo only has flights between Mumbai and Goa on the trip dates. For other places, try a train or a bus."
-          action={<Button asChild variant="secondary"><Link to={`/trips/${trip.id}/bookings/trains`}>Search trains and buses</Link></Button>}
+          description="The demo only has flights between Mumbai and Goa on the trip dates. Search real flights on a booking site, or try a train or a bus."
+          action={
+            <div className="flex flex-wrap justify-center gap-2">
+              <BookElsewhereButton tripId={trip.id} query={{ kind: 'flight', from: stopOf(from), to: stopOf(to), date, travellers }} title={`Flights ${from} → ${to}`} label="Search real flights" size="md" />
+              <Button asChild variant="secondary"><Link to={`/trips/${trip.id}/bookings/trains`}>Search trains and buses</Link></Button>
+            </div>
+          }
         />
       ) : (
         <section aria-label="Flight results" className="space-y-3">
@@ -126,7 +133,8 @@ export function FlightSearch() {
           <ul className="space-y-3">
             {flights.data.map((f) => (
               <FlightCard key={f.id} flight={f} travellers={travellers} saved={saved.has(f.id)} busy={save.isPending || remove.isPending}
-                onAdd={() => add(f)} onRemove={() => { const id = saved.get(f.id); if (id) remove.mutate(id) }} />
+                onAdd={() => add(f)} onRemove={() => { const id = saved.get(f.id); if (id) remove.mutate(id) }}
+                book={<BookElsewhereButton tripId={trip.id} query={{ kind: 'flight', from: f.from, to: f.to, date: f.departAt.slice(0, 10), travellers }} title={`${f.airline} ${f.flightNumber} · ${f.from.code} → ${f.to.code}`} label="Book" variant="ghost" />} />
             ))}
           </ul>
         </section>

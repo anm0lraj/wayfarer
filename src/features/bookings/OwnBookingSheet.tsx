@@ -21,6 +21,8 @@ interface Props {
   trip: TripWithState
   /** The saved item being marked as booked, or the own booking being edited. Absent: a new booking added by hand. */
   booking?: Booking
+  /** Values we already know, e.g. after "Book on ixigo": the kind, name, date and the site it was opened on. */
+  prefill?: { type?: Booking['type']; title?: string; date?: string; bookedWith?: string }
   onClose: () => void
 }
 
@@ -28,15 +30,15 @@ interface Props {
  * Records a booking the traveller made on another site: their words, their PNR, what they paid. The app never
  * confirms anything itself; this only notes what the traveller tells it (see docs/BOOKING_PLAN.md).
  */
-export function OwnBookingSheet({ trip, booking, onClose }: Props) {
+export function OwnBookingSheet({ trip, booking, prefill, onClose }: Props) {
   const { mark, unmark, add } = useOwnBookingActions()
   const editing = booking?.mode === 'own'
-  const [type, setType] = useState<Booking['type']>(booking?.type ?? 'flight')
-  const [title, setTitle] = useState('')
-  const [date, setDate] = useState(trip.startDate)
+  const [type, setType] = useState<Booking['type']>(booking?.type ?? prefill?.type ?? 'flight')
+  const [title, setTitle] = useState(prefill?.title ?? '')
+  const [date, setDate] = useState(prefill?.date ?? trip.startDate)
   const [time, setTime] = useState('')
   const [status, setStatus] = useState<Status>(booking?.status === 'pending' ? 'pending' : 'confirmed')
-  const [bookedWith, setBookedWith] = useState(booking?.bookedWith ?? '')
+  const [bookedWith, setBookedWith] = useState(booking?.bookedWith ?? prefill?.bookedWith ?? '')
   const [reference, setReference] = useState(booking?.confirmationNumber ?? '')
   const [paid, setPaid] = useState(booking?.pricePaid ? String(booking.pricePaid.amount) : '')
   const [note, setNote] = useState(booking?.bookingNote ?? '')
