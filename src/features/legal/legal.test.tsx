@@ -82,6 +82,7 @@ describe('photo credits', () => {
     renderApp('/credits')
     expect(await screen.findByRole('heading', { name: 'Photos of your own places' })).toBeInTheDocument()
     expect(document.body.textContent).toMatch(/credited to its photographer wherever it appears/)
-    expect(screen.getByRole('link', { name: 'Unsplash License' })).toHaveAttribute('href', 'https://unsplash.com/license')
+    // catalogue photos from Unsplash each link the licence too (with referral parameters); this section links it plainly
+    expect(screen.getAllByRole('link', { name: 'Unsplash License' }).map((l) => l.getAttribute('href'))).toContain('https://unsplash.com/license')
   })
 })

@@ -45,7 +45,15 @@ function accessKey() {
 }
 
 const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback)
-const writeJson = (file, data) => writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
+/** Windows sometimes refuses a write for a moment (a file watcher or antivirus holds it): try again before giving up. */
+const writeJson = (file, data) => {
+  for (let attempt = 1; ; attempt++) {
+    try { return writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`) } catch (e) {
+      if (attempt >= 10 || !['UNKNOWN', 'EBUSY', 'EPERM', 'EINVAL'].includes(e.code)) throw e
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500 * attempt)
+    }
+  }
+}
 const withUtm = (link) => {
   const u = new URL(link)
   u.searchParams.set('utm_source', APP)
@@ -116,7 +124,7 @@ function sheet() {
   const ids = Object.keys(QUERIES).filter((id) => found[id])
   const rows = ids.map((id) => {
     const current = photos[id]
-    const wiki = current && !current.provider ? `<img src="../../public/photos/${esc(id)}-640.webp" alt="">` : current?.provider === 'unsplash' ? `<img src="${esc(thumb(current.url))}" alt="">` : '<div class="none">none</div>'
+    const wiki = current && !current.provider ? `<img src="data:image/webp;base64,${readFileSync(join("public", "photos", `${id}-640.webp`)).toString("base64")}" alt="">` : current?.provider === 'unsplash' ? `<img src="${esc(thumb(current.url))}" alt="">` : '<div class="none">none</div>'
     const options = found[id].candidates.map((c, n) => `
       <label class="opt"><input type="radio" name="${esc(id)}" value="${n}"><img loading="lazy" src="${esc(thumb(c.raw))}" alt="${esc(c.alt)}"><span>${esc(c.author)}</span></label>`).join('')
     return `
@@ -152,6 +160,8 @@ document.getElementById('save').onclick = () => {
   log(`wrote .cache/unsplash/review.html (${ids.length} ids)`)
 }
 
+const save = (photos) => writeJson(PHOTOS_JSON, Object.fromEntries(Object.entries(photos).sort(([a], [b]) => a.localeCompare(b))))
+
 async function apply(file) {
   if (!file || !existsSync(file)) throw new Error('Pass the choices file saved from the review sheet.')
   const key = accessKey()
@@ -162,6 +172,7 @@ async function apply(file) {
   for (const [id, photoId] of Object.entries(choices)) {
     const c = found[id]?.candidates.find((x) => x.id === photoId)
     if (!c) { log(`skip ${id}: ${photoId} is not one of its candidates`); continue }
+    if (photos[id]?.unsplashId === photoId) continue
     await call(c.downloadLocation, key) // Unsplash's download event: the photo is now used by the app
     photos[id] = {
       provider: 'unsplash', unsplashId: c.id, url: c.raw, title: c.alt || found[id].query,
@@ -171,10 +182,11 @@ async function apply(file) {
     }
     for (const w of [640, 1280]) rmSync(join(ROOT, `public/photos/${id}-${w}.webp`), { force: true })
     switched++
+    save(photos) // after each photo, so a stopped run keeps what it did
     log(`${id} → Unsplash ${c.id} by ${c.author}`)
     await sleep(1500)
   }
-  writeJson(PHOTOS_JSON, Object.fromEntries(Object.entries(photos).sort(([a], [b]) => a.localeCompare(b))))
+  save(photos)
   log(`${switched} photos switched. Bump SEED_VERSION in src/data/seed.ts so devices pick up the new images.`)
 }
 

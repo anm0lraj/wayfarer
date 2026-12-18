@@ -7,6 +7,7 @@ import { installMockApi } from '@/mocks/install'
 import { renderApp } from '@/test/renderApp'
 import { settle } from '@/test/settle'
 import { coverFromFile, MAX_COVER_BYTES } from '@/lib/media/image'
+import { img } from '@/lib/photos'
 
 beforeAll(() => installMockApi())
 beforeEach(async () => {
@@ -29,7 +30,7 @@ describe('trip cover photo', () => {
     const reset = await screen.findByRole('button', { name: 'Use destination photo' })
     await waitFor(() => expect(reset).toBeEnabled()) // disabled while the first change finishes
     await user.click(reset)
-    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.coverImage).toBe('/photos/goa-1280.webp'))
+    await waitFor(async () => expect((await db.trips.get('trip-goa'))?.coverImage).toBe(img('goa')))
     await settle()
   })
 })

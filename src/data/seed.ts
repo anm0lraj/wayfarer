@@ -2,7 +2,7 @@ import type { TravelDB } from './db'
 import { db as defaultDb } from './db'
 
 /** Bump when fixtures change so existing IndexedDB data reseeds. */
-export const SEED_VERSION = 16
+export const SEED_VERSION = 17
 
 /** Seeded trips from earlier seed versions that no longer exist (the Bali demo was replaced by Goa in seed 15). */
 const RETIRED_SEED_TRIPS = ['trip-bali']
