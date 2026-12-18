@@ -37,7 +37,7 @@ async function seedTrip(owner: string, over: Record<string, Plain> = {}) {
 }
 
 const at = (iso: string) => new Date(iso)
-const SEVEN_DAYS_OUT = at('2026-10-05T04:30:00Z') // 10:00 in India, 12:30 in Goa, a week before the trip
+const SEVEN_DAYS_OUT = at('2026-10-05T04:30:00Z') // 10:00 in India, a week before the trip
 const MIDNIGHT_IN_INDIA = at('2026-10-04T21:30:00Z') // 03:00 in India
 
 beforeAll(async () => {
@@ -112,8 +112,10 @@ describe('the push sweep', () => {
 
   it('does send “your next activity starts soon” at any hour', async () => {
     await seedTrip('amy-uid')
+    // an early start: 07:30 on day 2, so its reminder falls inside quiet hours (before 08:00 where the person is)
+    await put('trips/t1/items/i1', { tripId: 't1', dayId: 'd2', startTime: '07:30', durationMin: 60, title: 'Temple visit', status: 'upcoming', position: 1 })
     await put('users/amy-uid/devices/d1', device(TOKEN_A))
-    // 09:40 in Goa on day 2 is 07:10 in India, and 20 minutes before the temple visit
+    // 07:10 in India on day 2: 20 minutes before the temple visit
     expect(await runSweep(at('2026-10-13T01:40:00Z'))).toMatchObject({ sent: 1 })
     expect(sent[0]!.data).toMatchObject({ title: 'Your next activity starts in 20 minutes.', body: 'Temple visit', link: '/trips/t1/live' })
   })
