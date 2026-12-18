@@ -3350,14 +3350,17 @@
     "height": 800
   },
   "rameswaram": {
-    "file": "File:New Pamban Bridge Rameswaram 2024.jpg",
-    "title": "New Pamban Bridge Rameswaram 2024",
-    "author": "Vijaya nanthini",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:New_Pamban_Bridge_Rameswaram_2024.jpg",
+    "provider": "unsplash",
+    "unsplashId": "_Z1NECj4UNY",
+    "url": "https://images.unsplash.com/photo-1706932642959-97cdde19ef0b?ixid=M3wxMTI3NTgzfDB8MXxzZWFyY2h8NHx8RGhhbnVzaGtvZGklMjBSYW1lc3dhcmFtfGVufDF8MHx8fDE3OTc1NDEyNTh8MA&ixlib=rb-4.1.0",
+    "title": "a long bridge over a body of water",
+    "author": "Suriya Narayanan",
+    "authorUrl": "https://unsplash.com/@blacklist_no_14_?utm_source=travel_planner_app&utm_medium=referral",
+    "source": "https://unsplash.com/photos/a-long-bridge-over-a-body-of-water-_Z1NECj4UNY?utm_source=travel_planner_app&utm_medium=referral",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license?utm_source=travel_planner_app&utm_medium=referral",
     "width": 1280,
-    "height": 800
+    "height": 720
   },
   "rameswaram-dhanushkodi": {
     "file": "File:Dhanushkodi 05.jpg",
