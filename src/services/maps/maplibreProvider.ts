@@ -32,8 +32,10 @@ export const maplibreProvider: MapProvider = {
     maplibregl.setWorkerUrl((await import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url')).default)
     await import('maplibre-gl/dist/maplibre-gl.css')
     const map = new maplibregl.Map({
-      container: el, style: TILE_STYLE, center: lngLat(options.center), zoom: options.zoom ?? 10, attributionControl: { compact: true },
+      container: el, style: TILE_STYLE, center: lngLat(options.center), zoom: options.zoom ?? 10, attributionControl: false,
     })
+    // The OpenStreetMap credit sits bottom left: the floating assistant button covers the bottom-right corner.
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
     map.on('error', (e) => options.onError?.(e.error?.message ?? 'Map failed to load'))
     let markers: InstanceType<typeof maplibregl.Marker>[] = []
     let picked: InstanceType<typeof maplibregl.Marker> | null = null

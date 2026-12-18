@@ -1,9 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { Link, Outlet, useMatch, useParams } from 'react-router-dom'
-import { ChevronLeft, Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-
+import { ChevronLeft } from 'lucide-react'
 import { useAIPanel } from '@/features/ai/panelStore'
+import { AssistantFab } from '@/features/ai/AssistantFab'
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery'
 import { ErrorState } from '@/components/feedback/States'
 import { Skeleton, SkeletonGroup } from '@/components/ui/Skeleton'
@@ -54,8 +53,8 @@ function TripHeaderMeta({ trip }: { trip: TripWithState }) {
   )
 }
 
-/** Phone header for every tab but Overview: back, title with dates and state, assistant — one row. */
-function CompactTripHeader({ trip, base }: { trip: TripWithState; base: string }) {
+/** Phone header for every tab but Overview: back, title with dates and state — one row. */
+function CompactTripHeader({ trip }: { trip: TripWithState }) {
   return (
     <header className="-mt-2 flex items-center gap-1 pb-2">
       <Link to="/trips" aria-label="All trips" className="-ml-3 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2 hover:text-fg">
@@ -65,9 +64,6 @@ function CompactTripHeader({ trip, base }: { trip: TripWithState; base: string }
         <h1 className="truncate text-lg font-bold leading-snug">{trip.title}</h1>
         <p className="truncate text-sm text-fg-muted">{formatDateRange(trip.startDate, trip.endDate)} · {stateLabel[trip.effectiveState]}</p>
       </div>
-      <Button asChild variant="secondary" size="icon" className="shrink-0">
-        <Link to={`${base}/ai`} aria-label="Assistant"><Sparkles aria-hidden className="size-5" /></Link>
-      </Button>
     </header>
   )
 }
@@ -114,21 +110,14 @@ function Workspace({ trip }: { trip: TripWithState }) {
   return (
     <div className={docked ? 'flex items-start gap-3' : undefined}>
       <div className="min-w-0 flex-1">
-        {compact ? <CompactTripHeader trip={trip} base={base} /> : (
+        {compact ? <CompactTripHeader trip={trip} /> : (
           <header className="pb-3">
             <Link to="/trips" className="inline-flex min-h-touch items-center gap-1 text-sm text-fg-muted hover:text-fg">
               <ChevronLeft aria-hidden className="size-4" /> Trips
             </Link>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-3xl font-extrabold sm:text-4xl">{trip.title}</h1>
-                <Badge tone={stateTone[trip.effectiveState]}>{stateLabel[trip.effectiveState]}</Badge>
-              </div>
-              {desktop ? (
-                <Button variant={open ? 'primary' : 'secondary'} size="sm" aria-pressed={open} onClick={() => setOpen(!open)}><Sparkles aria-hidden className="size-4" /> Assistant</Button>
-              ) : (
-                <Button asChild variant="secondary" size="sm"><Link to={`${base}/ai`}><Sparkles aria-hidden className="size-4" /> Assistant</Link></Button>
-              )}
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl font-extrabold sm:text-4xl">{trip.title}</h1>
+              <Badge tone={stateTone[trip.effectiveState]}>{stateLabel[trip.effectiveState]}</Badge>
             </div>
             <TripHeaderMeta trip={trip} />
           </header>
@@ -140,8 +129,12 @@ function Workspace({ trip }: { trip: TripWithState }) {
           <TabLink to={`${base}/bookings`}>Bookings</TabLink>
           <TabLink to={`${base}/memories`} current={inStories}>Memories</TabLink>
         </TabNav>
-        <Outlet context={trip} />
+        {/* room under the last card, so the floating assistant button never hides it */}
+        <div className="pb-20">
+          <Outlet context={trip} />
+        </div>
         <PlacePhotoRunner tripId={trip.id} />
+        <AssistantFab to={`${base}/ai`} desktop={desktop} panelOpen={open} onToggle={() => setOpen(!open)} />
       </div>
       {docked && <Suspense fallback={<div className="hidden w-[400px] lg:block" aria-hidden />}><AIPanel trip={trip} /></Suspense>}
     </div>

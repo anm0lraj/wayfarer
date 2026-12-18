@@ -117,3 +117,26 @@
   from { width: 0; }
   to { width: 100%; }
 }
+
+/* Floating assistant button (AssistantFab): bottom right, above the phone bottom nav, clear of the home indicator. */
+.fab-ai {
+  right: calc(env(safe-area-inset-right, 0px) + 1rem);
+  bottom: calc(var(--toast-bottom) + 0.25rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Twice when it appears (under 5 s, WCAG 2.2.2), and for as long as it is hovered. */
+  .fab-ai { animation: fab-ai-glow 2.2s ease-out 0.6s 2; }
+  .fab-ai .fab-ai-icon { animation: fab-ai-twinkle 2.2s ease-in-out 0.6s 2; }
+  .fab-ai:hover { animation: fab-ai-glow 1.6s ease-out infinite; }
+  .fab-ai:hover .fab-ai-icon { animation: fab-ai-twinkle 1.6s ease-in-out infinite; }
+}
+@keyframes fab-ai-glow {
+  0% { box-shadow: 0 0 0 0 rgb(var(--primary) / 0.45), 0 10px 24px -8px rgb(var(--primary) / 0.55); }
+  70% { box-shadow: 0 0 0 14px rgb(var(--primary) / 0), 0 10px 24px -8px rgb(var(--primary) / 0.55); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--primary) / 0), 0 10px 24px -8px rgb(var(--primary) / 0.55); }
+}
+@keyframes fab-ai-twinkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(-12deg) scale(1.15); }
+  70% { transform: rotate(8deg) scale(0.95); }
+}

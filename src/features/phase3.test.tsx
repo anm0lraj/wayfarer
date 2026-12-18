@@ -465,10 +465,10 @@ describe('AI assistant', () => {
   it('docks beside the trip on desktop, remembers it, and resizes from the keyboard', async () => {
     wide()
     renderApp('/trips/trip-goa', { maps: createFakeMap().maps })
-    const toggle = await screen.findByRole('button', { name: 'Assistant' })
-    expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    await userEvent.click(toggle)
+    // the floating button opens the panel and steps aside while it is open
+    await userEvent.click(await screen.findByRole('button', { name: 'Assistant' }))
     expect(await screen.findByRole('complementary', { name: 'AI assistant' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Assistant' })).not.toBeInTheDocument()
     const sep = screen.getByRole('separator', { name: 'Resize assistant panel' })
     expect(sep).toHaveAttribute('aria-valuenow', '400')
     sep.focus()
@@ -477,6 +477,7 @@ describe('AI assistant', () => {
     expect(useAIPanel.getState()).toMatchObject({ open: true, width: 424 })
     await userEvent.click(screen.getByRole('button', { name: 'Close assistant' }))
     await waitFor(() => expect(screen.queryByRole('complementary', { name: 'AI assistant' })).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Assistant' })).toHaveFocus() // back to where the person was
   })
 
   it('on a phone the Assistant button opens the full-screen route', async () => {
